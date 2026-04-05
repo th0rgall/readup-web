@@ -12,6 +12,7 @@ import HttpEndpoint from '../../common/HttpEndpoint';
 
 export interface Config {
 	apiServer: HttpEndpoint;
+	apiServerForWebClient?: HttpEndpoint;
 	chromeExtensionId: string;
 	contentRootPath: string;
 	cookieDomain: string;

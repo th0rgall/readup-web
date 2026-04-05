@@ -557,7 +557,7 @@ server.get<
 	let rootElement: React.ReactElement<any>;
 	let initData: InitData;
 	const commonInitData = {
-		apiServerEndpoint: config.apiServer,
+		apiServerEndpoint: config.apiServerForWebClient ?? config.apiServer,
 		deviceType,
 		exchanges: [] as Exchange[],
 		extensionVersion: extensionVersionString,
