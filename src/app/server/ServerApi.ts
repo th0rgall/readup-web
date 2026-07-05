@@ -8,7 +8,6 @@
 //
 // You should have received a copy of the GNU Affero General Public License version 3 along with Foobar. If not, see <https://www.gnu.org/licenses/>.
 
-import * as request from 'request';
 import Fetchable from '../../common/Fetchable';
 import Request from '../common/serverApi/Request';
 import RequestStore from '../common/serverApi/RequestStore';
@@ -32,46 +31,45 @@ export default class extends ServerApi {
 		this._authCookie = authCookie;
 	}
 	public fetchJson<T>(method: 'GET' | 'POST', params: Request) {
-		return new Promise<T>((resolve, reject) => {
-			let url = createUrl(this._endpoint, params.path);
-			if (method === 'GET') {
-				url += createQueryString(params.data);
-			}
-			const options:
-				| (request.UriOptions & request.CoreOptions)
-				| (request.UrlOptions & request.CoreOptions) = {
-				method,
-				uri: url,
-				headers: {
-					'X-Readup-Client': this.getClientHeaderValue(),
-				},
-				json: true,
-				callback: (error, res, body) => {
-					switch (res.statusCode) {
-						case 200:
-							resolve(body);
-							break;
-						case 400:
-							reject(body);
-							break;
-						case 401:
-							reject(['Unauthenticated']);
-							break;
-						default:
-							reject([]);
-							break;
-					}
-				},
-			};
-			if (this.hasAuthCookie() && this.shouldIncludeCredentials) {
-				options.headers['Cookie'] =
-					this._authCookie.key + '=' + this._authCookie.value;
-			}
-			if (method === 'POST') {
-				options.body = params.data;
-			}
-			return request(options);
-		});
+		let url = createUrl(this._endpoint, params.path);
+		if (method === 'GET') {
+			url += createQueryString(params.data);
+		}
+		const headers: { [key: string]: string } = {
+			'X-Readup-Client': this.getClientHeaderValue(),
+			Accept: 'application/json',
+		};
+		const options: RequestInit = {
+			method,
+			headers,
+		};
+		if (this.hasAuthCookie() && this.shouldIncludeCredentials) {
+			headers['Cookie'] = this._authCookie.key + '=' + this._authCookie.value;
+		}
+		if (method === 'POST') {
+			headers['Content-Type'] = 'application/json';
+			options.body = JSON.stringify(params.data);
+		}
+		return fetch(url, options).then((res) =>
+			res.text().then((text) => {
+				let body: any;
+				try {
+					body = text ? JSON.parse(text) : undefined;
+				} catch {
+					body = text;
+				}
+				switch (res.status) {
+					case 200:
+						return body as T;
+					case 400:
+						return Promise.reject(body);
+					case 401:
+						return Promise.reject(['Unauthenticated']);
+					default:
+						return Promise.reject([]);
+				}
+			})
+		);
 	}
 	public getClientHeaderValue() {
 		return `web/app/server#${this._clientType}@${this._clientVersion}`;

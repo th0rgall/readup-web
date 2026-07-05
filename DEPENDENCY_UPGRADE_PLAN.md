@@ -94,6 +94,19 @@ Notes:
   was a workaround for webpack 4's md4 hashing on Node 17+. Webpack 5 no longer
   needs it, so it can be dropped from `~/dev-layout.kdl` once verified.
 
+### Also done: `request` → native `fetch` (removed `request` + `@types/request`)
+
+Not a numbered cluster, but a related cleanup: the deprecated `request` library
+(unmaintained since 2020, with known transitive advisories) was used in exactly
+one place — `fetchJson` in `src/app/server/ServerApi.ts` — so it was replaced
+with Node's built-in global `fetch` and both `request` and `@types/request` were
+removed. Feasible because the server runs on Node 22 (global `fetch`) and
+type-checks with the DOM lib (so `fetch`/`Response`/`RequestInit` are already
+typed). Verified against the real API (via the prod proxy):
+- `Cookie` header **is** forwarded by Node's undici fetch (auth-critical; tested).
+- 200 → resolves parsed JSON; 401 → `reject(['Unauthenticated'])`; 400 → reject
+  body; else → reject `[]` — identical to the old `request` contract.
+
 ### 3. React 17 → 19  ·  `react-dom` 17 → 19  ·  `@types/react(-dom)` 17 → 19  ·  `react-schemaorg` 1 → 2  ·  `schema-dts` 0 → 2
 **Why bigger:** React 19 removes/changes legacy APIs (`ReactDOM.render` →
 `createRoot`/`hydrateRoot`, the new JSX transform, changes to refs, event types,
