@@ -94,13 +94,13 @@ export default class ServerApi {
 					) {
 						return response.json().then((object) => ({
 							response,
-							responseText: undefined,
+							responseText: undefined as string | undefined,
 							responseObject: object,
 						}));
 					}
 					return response.text().then((text) => ({
 						response,
-						responseObject: undefined,
+						responseObject: undefined as any,
 						responseText: text,
 					}));
 				})

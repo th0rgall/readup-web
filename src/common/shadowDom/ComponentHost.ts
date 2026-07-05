@@ -76,7 +76,7 @@ export default abstract class ComponentHost<Services, State> {
 		this._domAttachmentDelegate(this._shadowHost);
 	}
 	public setState(nextState: Partial<State>) {
-		return new Promise((resolve) => {
+		return new Promise<void>((resolve) => {
 			ReactDOM.render(
 				React.createElement(this._component, {
 					...this._services,

@@ -23,10 +23,10 @@ import AuthenticationError, {
 } from '../common/models/auth/AuthenticationError';
 import { isAuthServiceBrowserLinkSuccessResponse } from '../common/models/auth/AuthServiceBrowserLinkResponse';
 import AuthServiceProvider from '../common/models/auth/AuthServiceProvider';
+import BrowserPopupResponseResponse from '../common/models/auth/BrowserPopupResponseResponse';
 import {
 	InitializationAction,
 	InitializationActivationResponse,
-	InitializationResponse,
 } from '../common/models/embed/InitializationResponse';
 import { createCommentThread } from '../common/models/social/Post';
 import UserAccount from '../common/models/UserAccount';
@@ -486,7 +486,7 @@ function activate(initializationResponse: InitializationActivationResponse) {
 														authServiceToken: null,
 														error: AuthenticationError.Cancelled,
 														userProfile: null,
-													};
+													} as BrowserPopupResponseResponse;
 												}
 												throw reason;
 											})
@@ -599,8 +599,8 @@ function activate(initializationResponse: InitializationActivationResponse) {
 	});
 }
 
-Promise.all<void, InitializationResponse>([
-	new Promise((resolve) => {
+Promise.all([
+	new Promise<void>((resolve) => {
 		window.addEventListener('DOMContentLoaded', () => {
 			resolve();
 		});

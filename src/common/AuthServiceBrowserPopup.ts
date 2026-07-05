@@ -15,7 +15,7 @@ export default class AuthServiceBrowserPopup {
 			return Promise.reject(new Error('Popup has not been opened.'));
 		}
 		this._popup.location.href = url;
-		return new Promise((resolve, reject) => {
+		return new Promise<void>((resolve, reject) => {
 			const onClosePollingInterval = window.setInterval(() => {
 				if (!this._popup.closed) {
 					return;

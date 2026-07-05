@@ -1148,7 +1148,7 @@ export default class extends Root<Props, State, RootSharedState, Events> {
 		this.enterReaderView(article);
 	}
 	protected reloadWindow() {
-		window.location.reload(true);
+		window.location.reload();
 	}
 	protected renderBody() {
 		const sharedState = this.getSharedState(),

@@ -38,14 +38,29 @@ Grouped into clusters because these upgrades are entangled: doing one usually
 forces several others. Ordered roughly by dependency (do the top clusters
 first).
 
-### 1. TypeScript 3.9 → 6  ·  `@types/node` 12 → 26
-**Why bigger:** TS is the foundation the whole build sits on. Four majors of new
-stricter checks (`useUnknownInCatchVariables`, stricter `this`, template-literal
-types, etc.) will surface type errors across the ~500 `.ts`/`.tsx` files.
-`@types/node` 26 already uses `.d.ts` syntax (named tuple members, variadic
-tuples) that TS 3.9 can't parse, so the two must move together. Also interacts
-with `ts-loader` (below). This is the single largest item and unblocks most of
-the others.
+### 1. TypeScript 3.9 → 5.9  ·  `@types/node` 12 → 22 — ✅ DONE
+
+Completed on branch `chore/typescript-upgrade`. Landed on TypeScript **5.9.3**
+(last 5.x; 6.0 is a further, separate step) and `@types/node` **22.20.0** (tracks
+the Node 22 runtime — not 26). Turned out far smaller than feared because the
+tsconfig does **not** enable `strict`/`strictNullChecks`, so the whole strict-null
+error class never appeared — only ~10 real source errors across all targets.
+
+Supporting changes made as part of this cluster:
+- **`@types/express` 4.17.11 → 4.17.25** — stays Express 4, just makes the
+  Express types compatible with `@types/node` 22 (fixed a `Response` vs
+  `ServerResponse` conflict). Does **not** touch Express itself (still cluster 7).
+- **`skipLibCheck: true`** added to `tsconfig.json` — suppresses declaration
+  conflicts *inside* third-party `.d.ts` (e.g. `@types/chrome` 0.0.203 vs TS 5's
+  newer `lib.dom`), not project source. Standard practice; also speeds builds.
+- Source fixes: `Promise<void>` type args where `resolve()` is called with no
+  value; `location.reload(true)` → `reload()` (non-standard arg removed from
+  lib.dom); dropped the removed `Promise.all<T1, T2>` numbered overload; a few
+  explicit type annotations for implicit-`any` spots.
+
+**Note:** `ts-loader` 6.2.2 on webpack 4 drives TS 5.9 fine, so the TS upgrade did
+**not** require the webpack cluster first. TS 6.0 and `@types/node` 26 remain a
+future step (6.0 removes deprecated APIs; worth doing alongside the webpack work).
 
 ### 2. Webpack 4 → 5  ·  `ts-loader` 6 → 9  ·  `source-map-loader` 0 → 5  ·  `ajv` 6 → 8
 **Why bigger:** Webpack 5 is a config-model overhaul — removed automatic Node

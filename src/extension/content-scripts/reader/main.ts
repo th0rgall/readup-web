@@ -107,7 +107,7 @@ function render(
 	callback?: () => void
 ) {
 	Promise.all([
-		new Promise((resolve) => {
+		new Promise<void>((resolve) => {
 			ReactDOM.render(
 				React.createElement(ReaderUIEmbed, {
 					...(embedProps = {
@@ -125,7 +125,7 @@ function render(
 				resolve
 			);
 		}),
-		new Promise((resolve) => {
+		new Promise<void>((resolve) => {
 			ReactDOM.render(
 				React.createElement(ReaderReminder, {
 					...reminderProps,

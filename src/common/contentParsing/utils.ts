@@ -115,6 +115,6 @@ export function zipLineages(lineages: ReadonlyArray<ReadonlyArray<Node>>) {
 		},
 		Array.from(
 			new Array(Math.max(...lineages.map((lineage) => lineage.length)))
-		).map(() => [])
+		).map((): Node[] => [])
 	);
 }

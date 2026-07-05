@@ -58,7 +58,7 @@ export default class extends ServerApi {
 					if (object) {
 						resolve(object);
 					} else {
-						resolve();
+						resolve(undefined as any);
 					}
 				} else {
 					if (this.status === 401) {

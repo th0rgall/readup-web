@@ -1,6 +1,7 @@
 {
 	"compilerOptions": {
 		"downlevelIteration": true,
+		"skipLibCheck": true,
 		"jsx": "react",
 		"target": "ES2017",
 		"moduleResolution": "node",
