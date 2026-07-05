@@ -234,9 +234,7 @@ class HomeScreen extends React.Component<Props, State> {
 	}
 	public render() {
 		if (this.state.communityReads && this.state.communityReads.isLoading) {
-			return (
-				<LoadingOverlay />
-			);
+			return <LoadingOverlay />;
 		}
 		return (
 			<div className="home-screen_1sjipy">
@@ -249,8 +247,7 @@ class HomeScreen extends React.Component<Props, State> {
 				) : null}
 				<CommunityReadsList
 					aotd={
-						this.state.communityReads &&
-						this.state.communityReads.value.aotd
+						this.state.communityReads && this.state.communityReads.value.aotd
 					}
 					aotdHasAlert={
 						this.state.communityReads &&
@@ -283,9 +280,7 @@ class HomeScreen extends React.Component<Props, State> {
 				/>
 				{!this.state.isLoading ? (
 					<PageSelector
-						pageNumber={
-							this.state.communityReads.value.articles.pageNumber
-						}
+						pageNumber={this.state.communityReads.value.articles.pageNumber}
 						pageCount={this.state.communityReads.value.articles.pageCount}
 						onChange={this._changePage}
 					/>
@@ -298,7 +293,13 @@ export default function createScreenFactory<TScreenKey>(
 	key: TScreenKey,
 	deps: Pick<
 		Props,
-		Exclude<keyof Props, 'location' | 'isExtensionInstalled' | 'showTrackingAnimationPrompt' | 'user'>
+		Exclude<
+			keyof Props,
+			| 'location'
+			| 'isExtensionInstalled'
+			| 'showTrackingAnimationPrompt'
+			| 'user'
+		>
 	>
 ) {
 	return {
@@ -312,7 +313,7 @@ export default function createScreenFactory<TScreenKey>(
 			location,
 			title: {
 				default: 'Article of the Day',
-				seo: 'Readup: Social Reading'
+				seo: 'Readup: Social Reading',
 			},
 		}),
 		render: (screenState: Screen, sharedState: SharedState) => (

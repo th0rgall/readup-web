@@ -1,12 +1,13 @@
 import * as React from 'react';
-import Flow, { BaseProps } from '../../../../common/components/Flow';import ExtensionInstalledStep from './ExtensionInstalledFlow/ExtensionInstalledStep';
+import Flow, { BaseProps } from '../../../../common/components/Flow';
+import ExtensionInstalledStep from './ExtensionInstalledFlow/ExtensionInstalledStep';
 import ButtonTutorialStep from './ExtensionInstalledFlow/ButtonTutorialStep';
 import UserAccount from '../../../../common/models/UserAccount';
 import { DeviceType } from '../../../../common/DeviceType';
 
 enum Step {
 	ExtensionInstalled,
-	ButtonTutorial
+	ButtonTutorial,
 }
 
 interface Props extends BaseProps {
@@ -34,7 +35,7 @@ export default class ExtensionInstalledFlow extends Flow<Props> {
 		super(props);
 		this.state = {
 			...this.state,
-			step: Step.ExtensionInstalled
+			step: Step.ExtensionInstalled,
 		};
 	}
 	protected getStepRenderer(step: Step) {

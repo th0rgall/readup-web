@@ -92,8 +92,8 @@ export default class RatingControl extends React.PureComponent<
 							{count === 0
 								? 'A reader has yet to rate this article.'
 								: count === 1
-								? '1 reader has rated this article.'
-								: `${count} readers have rated this article.`}
+									? '1 reader has rated this article.'
+									: `${count} readers have rated this article.`}
 						</div>
 						{this.props.article.isRead ? (
 							<>

@@ -11,9 +11,7 @@
 import * as React from 'react';
 import FormDialog from './FormDialog';
 
-export default (props: {
-	onClose: () => void;
-}) => (
+export default (props: { onClose: () => void }) => (
 	<FormDialog
 		className="markdown-dialog_1fmodc"
 		closeButtonText="Ok"

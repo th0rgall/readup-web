@@ -312,13 +312,12 @@ function activate(initializationResponse: InitializationActivationResponse) {
 			dialogService,
 			onOpenProgressInfoDialog: () => {
 				dialogService.openDialog(
-					React.createElement(
-						ProgressIndicatorInfoDialog,
-						{
-							onClose: dialogService.closeDialog,
-							showLearnMoreLink: state.article.slug !== 'blogreadupcom_how-readup-knows-whether-or-not-youve-read-an-article'
-						}
-					)
+					React.createElement(ProgressIndicatorInfoDialog, {
+						onClose: dialogService.closeDialog,
+						showLearnMoreLink:
+							state.article.slug !==
+							'blogreadupcom_how-readup-knows-whether-or-not-youve-read-an-article',
+					})
 				);
 			},
 			toasterService,
@@ -373,129 +372,129 @@ function activate(initializationResponse: InitializationActivationResponse) {
 		services: {
 			dialogService,
 			onAuthenticationRequired: (analyticsAction, delegate) => {
-				dialogService.openDialog(
-					sharedState => React.createElement(
-						OnboardingFlow,
-						{
-							analyticsAction,
-							captcha: new Captcha(null, (handler) => {
-								// no captcha
-							}),
-							onClose: (reason) => {
-								dialogService.closeDialog();
-								if (reason !== ExitReason.Aborted) {
-									eventManager.triggerEvent('onOnboardingCompleted', null);
-								}
-								eventManager.removeListeners('onOnboardingCompleted');
-							},
-							onCreateAccount: (req) => {
-								return apiServer
-									.createUserAccount({
-										name: req.name,
-										email: req.email,
-										password: req.password,
-										captchaResponse: req.captchaResponse,
-										timeZoneName: DateTime.local().zoneName,
-										theme: getClientPreferredColorScheme(),
-										analytics: {
-											action: req.analyticsAction,
-											currentPath: window.location.pathname,
-											initialPath: window.location.pathname,
-											referrerUrl: window.document.referrer,
-										},
-										pushDevice: null,
-									})
-									.then((profile) => {
-										browserApi.userSignedIn(profile);
-										return setState({
-											user: profile.userAccount,
-										});
+				dialogService.openDialog((sharedState) =>
+					React.createElement(OnboardingFlow, {
+						analyticsAction,
+						captcha: new Captcha(null, (handler) => {
+							// no captcha
+						}),
+						onClose: (reason) => {
+							dialogService.closeDialog();
+							if (reason !== ExitReason.Aborted) {
+								eventManager.triggerEvent('onOnboardingCompleted', null);
+							}
+							eventManager.removeListeners('onOnboardingCompleted');
+						},
+						onCreateAccount: (req) => {
+							return apiServer
+								.createUserAccount({
+									name: req.name,
+									email: req.email,
+									password: req.password,
+									captchaResponse: req.captchaResponse,
+									timeZoneName: DateTime.local().zoneName,
+									theme: getClientPreferredColorScheme(),
+									analytics: {
+										action: req.analyticsAction,
+										currentPath: window.location.pathname,
+										initialPath: window.location.pathname,
+										referrerUrl: window.document.referrer,
+									},
+									pushDevice: null,
+								})
+								.then((profile) => {
+									browserApi.userSignedIn(profile);
+									return setState({
+										user: profile.userAccount,
 									});
-							},
-							onCreateAuthServiceAccount: (req) => {
-								return apiServer
-									.createAuthServiceAccount({
-										name: req.name,
-										pushDevice: null,
-										theme: getClientPreferredColorScheme(),
-										timeZoneName: DateTime.local().zoneName,
-										analytics: {
-											action: req.analyticsAction,
-											currentPath: window.location.pathname,
-											initialPath: window.location.pathname,
-											referrerUrl: window.document.referrer,
-										},
-										token: req.token,
-									})
-									.then((profile) => {
-										browserApi.userSignedIn(profile);
-										return setState({
-											user: profile.userAccount,
-										});
+								});
+						},
+						onCreateAuthServiceAccount: (req) => {
+							return apiServer
+								.createAuthServiceAccount({
+									name: req.name,
+									pushDevice: null,
+									theme: getClientPreferredColorScheme(),
+									timeZoneName: DateTime.local().zoneName,
+									analytics: {
+										action: req.analyticsAction,
+										currentPath: window.location.pathname,
+										initialPath: window.location.pathname,
+										referrerUrl: window.document.referrer,
+									},
+									token: req.token,
+								})
+								.then((profile) => {
+									browserApi.userSignedIn(profile);
+									return setState({
+										user: profile.userAccount,
 									});
-							},
-							onRequestPasswordReset: (req) => {
-								return apiServer.requestPasswordReset(req);
-							},
-							onShowToast: (content, intent) => {
-								toasterService.addToast(content, intent);
-							},
-							onSignIn: (req) => {
-								return apiServer
-									.signIn({
-										authServiceToken: req.authServiceToken,
-										email: req.email,
-										password: req.password,
-										pushDevice: null,
-									})
-									.then((profile) => {
-										browserApi.userSignedIn(profile);
-										return setState({
-											user: profile.userAccount,
-										});
+								});
+						},
+						onRequestPasswordReset: (req) => {
+							return apiServer.requestPasswordReset(req);
+						},
+						onShowToast: (content, intent) => {
+							toasterService.addToast(content, intent);
+						},
+						onSignIn: (req) => {
+							return apiServer
+								.signIn({
+									authServiceToken: req.authServiceToken,
+									email: req.email,
+									password: req.password,
+									pushDevice: null,
+								})
+								.then((profile) => {
+									browserApi.userSignedIn(profile);
+									return setState({
+										user: profile.userAccount,
 									});
-							},
-							onSignInWithAuthService: (provider) => {
-								const popup = new AuthServiceBrowserPopup();
-								// open window synchronously to avoid being blocked by popup blockers
-								popup.open();
-								return apiServer
-									.requestAuthServiceBrowserPopupRequest({
-										provider,
-									})
-									.then((response) =>
-										popup.load(response.popupUrl).then(() =>
-											apiServer
-												.getAuthServiceBrowserPopupResponse({
-													requestId: response.requestId,
-												})
-												.then((popupResponse) => {
-													if (popupResponse.userProfile) {
-														browserApi.userSignedIn(popupResponse.userProfile);
-														return setState({
-															user: popupResponse.userProfile.userAccount,
-														}).then(() => popupResponse);
-													} else {
-														return popupResponse;
-													}
-												})
-												.catch((reason) => {
-													if (isHttpProblemDetails(reason) && reason.status === 404) {
-														return {
-															association: null,
-															authServiceToken: null,
-															error: AuthenticationError.Cancelled,
-															userProfile: null,
-														};
-													}
-													throw reason;
-												})
-										)
-									);
-							},
-							user: sharedState.user
-						}
-					)
+								});
+						},
+						onSignInWithAuthService: (provider) => {
+							const popup = new AuthServiceBrowserPopup();
+							// open window synchronously to avoid being blocked by popup blockers
+							popup.open();
+							return apiServer
+								.requestAuthServiceBrowserPopupRequest({
+									provider,
+								})
+								.then((response) =>
+									popup.load(response.popupUrl).then(() =>
+										apiServer
+											.getAuthServiceBrowserPopupResponse({
+												requestId: response.requestId,
+											})
+											.then((popupResponse) => {
+												if (popupResponse.userProfile) {
+													browserApi.userSignedIn(popupResponse.userProfile);
+													return setState({
+														user: popupResponse.userProfile.userAccount,
+													}).then(() => popupResponse);
+												} else {
+													return popupResponse;
+												}
+											})
+											.catch((reason) => {
+												if (
+													isHttpProblemDetails(reason) &&
+													reason.status === 404
+												) {
+													return {
+														association: null,
+														authServiceToken: null,
+														error: AuthenticationError.Cancelled,
+														userProfile: null,
+													};
+												}
+												throw reason;
+											})
+									)
+								);
+						},
+						user: sharedState.user,
+					})
 				);
 				return eventManager.addListener('onOnboardingCompleted', delegate);
 			},

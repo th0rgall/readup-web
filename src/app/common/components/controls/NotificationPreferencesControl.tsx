@@ -31,10 +31,7 @@ interface State extends NotificationPreference {
 	isFollowerEnabled: boolean;
 }
 function isEnabled(preference: AlertPreference) {
-	return (
-		preference.email !== AlertEmailPreference.None ||
-		preference.push
-	);
+	return preference.email !== AlertEmailPreference.None || preference.push;
 }
 function coalesce<T>(a: T | null, b: T) {
 	return a != null ? a : b;

@@ -1,10 +1,10 @@
 root = true
 
 [*]
-# Unconfigurable Rome/Prettier behavior
+# Unconfigurable Biome behavior
 insert_final_newline = true
 charset = utf-8
-# Configurable Rome/Prettier behavior
+# Configurable Biome behavior
 max_line_length = 80
 indent_style = tab
 trim_trailing_whitespace = true

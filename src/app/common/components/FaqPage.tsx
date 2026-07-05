@@ -91,10 +91,8 @@ const faqs: FaqCategory[] = [
 				answer: (
 					<p>
 						Get the{' '}
-						<Link onClick={props.onOpenExtensionStore}>
-							browser extesion
-						</Link>
-						{' '}for your browser.
+						<Link onClick={props.onOpenExtensionStore}>browser extesion</Link>{' '}
+						for your browser.
 					</p>
 				),
 			},
@@ -215,12 +213,10 @@ const faqs: FaqCategory[] = [
 				answer: (
 					<p>
 						First, get the{' '}
-						<Link onClick={props.onOpenExtensionStore}>
-							browser extesion
-						</Link>
-						{' '}for your browser. Then just click the browser extension button. When you view an
-						article in Reader Mode, it will automatically be saved to the
-						History section of My Reads.
+						<Link onClick={props.onOpenExtensionStore}>browser extesion</Link>{' '}
+						for your browser. Then just click the browser extension button. When
+						you view an article in Reader Mode, it will automatically be saved
+						to the History section of My Reads.
 					</p>
 				),
 			},
@@ -418,7 +414,10 @@ const faqs: FaqCategory[] = [
 ];
 
 const mapToId = (text: string) =>
-	text.toLowerCase().replace(/\s/g, '-').replace(/[?"'@*]/g, '');
+	text
+		.toLowerCase()
+		.replace(/\s/g, '-')
+		.replace(/[?"'@*]/g, '');
 
 const renderFaq = (
 	onOpenNewPlatformNotificationRequestDialog: () => void,
@@ -469,8 +468,11 @@ type Props = {
 	user: UserAccount;
 };
 
-type Services = Pick<Props, Exclude<keyof Props, 'location' | 'onOpenExtensionStore' | 'user'>> & {
-	onShowToast: (text: string, intent: Intent) => void
+type Services = Pick<
+	Props,
+	Exclude<keyof Props, 'location' | 'onOpenExtensionStore' | 'user'>
+> & {
+	onShowToast: (text: string, intent: Intent) => void;
 };
 
 const renderSettings = (props: Props): React.ReactElement<Link> | string => {
@@ -589,7 +591,7 @@ export function createScreenFactory<TScreenKey>(
 			location,
 			title: {
 				default: 'Help',
-				seo: 'Frequently Asked Questions'
+				seo: 'Frequently Asked Questions',
 			},
 		}),
 		render: (screen: Screen, sharedState: SharedState) => (
@@ -597,16 +599,17 @@ export function createScreenFactory<TScreenKey>(
 				location={screen.location}
 				onCreateStaticContentUrl={services.onCreateStaticContentUrl}
 				onNavTo={services.onNavTo}
-				onOpenExtensionStore={
-					() => {
-						const url = getStoreUrl();
-						if (!url) {
-							services.onShowToast('Sorry, this browser is not supported.', Intent.Neutral);
-							return;
-						}
-						window.open(url);
+				onOpenExtensionStore={() => {
+					const url = getStoreUrl();
+					if (!url) {
+						services.onShowToast(
+							'Sorry, this browser is not supported.',
+							Intent.Neutral
+						);
+						return;
 					}
-				}
+					window.open(url);
+				}}
 				onOpenNewPlatformNotificationRequestDialog={
 					services.onOpenNewPlatformNotificationRequestDialog
 				}

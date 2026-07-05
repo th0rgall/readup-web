@@ -189,7 +189,7 @@ const findTextContainers = (function () {
 			const transpositionRule = config
 				? config.transpositions.find((rule) =>
 						rule.elements.some((element) => element === containerElement)
-				  )
+					)
 				: null;
 			if (transpositionRule) {
 				containerLineage = transpositionRule.lineage.concat(containerElement);

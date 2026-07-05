@@ -16,9 +16,7 @@ import Fetchable from '../../../../common/Fetchable';
 import PublisherArticleQuery from '../../../../common/models/articles/PublisherArticleQuery';
 import PageResult from '../../../../common/models/PageResult';
 import UserArticle from '../../../../common/models/UserArticle';
-import {
-	FetchFunctionWithParams,
-} from '../../serverApi/ServerApi';
+import { FetchFunctionWithParams } from '../../serverApi/ServerApi';
 import HomePanel from '../HomePanel';
 import ImageAndText from './MarketingScreen/ImageAndText';
 import QuoteCard from './MarketingScreen/QuoteCard';
@@ -209,7 +207,10 @@ class MarketingScreen extends React.Component<
 			<div className="marketing-screen_n5a6wc">
 				<HomePanel className="home-hero-image">
 					<div className="home-hero-image__intro-text">
-						<h1 className="heading-small">Readup is a social reading platform that respects your time and rewards your attention.</h1>
+						<h1 className="heading-small">
+							Readup is a social reading platform that respects your time and
+							rewards your attention.
+						</h1>
 					</div>
 					<img
 						className="home-hero-image__image"
@@ -323,26 +324,16 @@ class MarketingScreen extends React.Component<
 		);
 	}
 }
-export function createScreenFactory<TScreenKey>(
-	key: TScreenKey,
-	deps: Props
-) {
+export function createScreenFactory<TScreenKey>(key: TScreenKey, deps: Props) {
 	return {
-		create: (
-			id: number,
-			location: RouteLocation,
-		) => ({
+		create: (id: number, location: RouteLocation) => ({
 			id,
 			key,
 			location,
 			title: {
-				default: 'What is Readup?'
+				default: 'What is Readup?',
 			},
 		}),
-		render: () => (
-			<MarketingScreen
-				{...deps}
-			/>
-		),
+		render: () => <MarketingScreen {...deps} />,
 	};
 }

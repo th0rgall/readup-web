@@ -15,30 +15,40 @@ import RouteLocation from '../../../../common/routing/RouteLocation';
 import { createUrl } from '../../../../common/HttpEndpoint';
 import { deviceTypeQueryStringKey } from '../../../../common/routing/queryString';
 import { Intent } from '../../../../common/components/Toaster';
-import { getStoreUrl, isIosDevice, isAndroidDevice } from '../../../../common/stores';
+import {
+	getStoreUrl,
+	isIosDevice,
+	isAndroidDevice,
+} from '../../../../common/stores';
 
 type Props = {
 	analyticsAction: string;
 	location: RouteLocation;
 	onCopyAppReferrerTextToClipboard?: (analyticsAction: string) => void;
-	onOpenNewPlatformNotificationRequestDialog: () => void,
+	onOpenNewPlatformNotificationRequestDialog: () => void;
 	onShowToast: (text: string, intent: Intent) => void;
 };
 
-type State = {
-	isSupported: 'unknown'
-} | {
-	isSupported: 'false'
-} | {
-	isSupported: 'true',
-	storeUrl: string | null,
-	isApp: boolean
-};
+type State =
+	| {
+			isSupported: 'unknown';
+	  }
+	| {
+			isSupported: 'false';
+	  }
+	| {
+			isSupported: 'true';
+			storeUrl: string | null;
+			isApp: boolean;
+	  };
 
 export default class DownloadButton extends React.Component<Props, State> {
 	private readonly _openExtensionStore = () => {
 		if (this.state.isSupported !== 'true' || !this.state.storeUrl) {
-			this.props.onShowToast('Sorry, this browser is not supported.', Intent.Neutral);
+			this.props.onShowToast(
+				'Sorry, this browser is not supported.',
+				Intent.Neutral
+			);
 			return;
 		}
 		window.open(this.state.storeUrl);
@@ -62,13 +72,13 @@ export default class DownloadButton extends React.Component<Props, State> {
 		let state: State;
 		if (isAndroidDevice()) {
 			state = {
-				isSupported: 'false'
+				isSupported: 'false',
 			};
 		} else {
 			state = {
 				isSupported: 'true',
 				storeUrl: getStoreUrl(),
-				isApp: isIosDevice()
+				isApp: isIosDevice(),
 			};
 		}
 		this.setState(state);
@@ -77,7 +87,7 @@ export default class DownloadButton extends React.Component<Props, State> {
 	constructor(props: Props) {
 		super(props);
 		this.state = {
-			isSupported: null
+			isSupported: null,
 		};
 	}
 
@@ -116,10 +126,6 @@ export default class DownloadButton extends React.Component<Props, State> {
 				</>
 			);
 		}
-		return (
-			<div className="download-button_twjkoi">
-				{content}
-			</div>
-		);
+		return <div className="download-button_twjkoi">{content}</div>;
 	}
 }

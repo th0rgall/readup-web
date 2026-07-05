@@ -64,7 +64,7 @@ type AbstractState = {};
  */
 export default abstract class AbstractFollowable<
 	Props extends AbstractProps,
-	State extends AbstractState
+	State extends AbstractState,
 > extends React.Component<Props, State> {
 	protected readonly _asyncTracker = new AsyncTracker();
 
@@ -194,7 +194,7 @@ export default abstract class AbstractFollowable<
 			this.props.userName !== prevProps.userName ||
 			(this.props.userAccount
 				? !prevProps.userAccount ||
-				  prevProps.userAccount.id !== this.props.userAccount.id
+					prevProps.userAccount.id !== this.props.userAccount.id
 				: !!prevProps.userAccount)
 		);
 	}

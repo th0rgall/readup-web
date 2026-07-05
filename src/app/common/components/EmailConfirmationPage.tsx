@@ -47,7 +47,7 @@ export function createScreenFactory<TScreenKey>(key: TScreenKey) {
 			key,
 			location,
 			title: {
-				default: 'Email Confirmation'
+				default: 'Email Confirmation',
 			},
 		}),
 		render: (state: Screen) => (

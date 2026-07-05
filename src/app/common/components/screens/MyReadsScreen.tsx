@@ -152,7 +152,10 @@ class MyReadsScreen extends React.Component<Props, State> {
 	private readonly _openExtensionStore = () => {
 		const url = getStoreUrl();
 		if (!url) {
-			this.props.onShowToast('Sorry, this browser is not supported.', Intent.Neutral);
+			this.props.onShowToast(
+				'Sorry, this browser is not supported.',
+				Intent.Neutral
+			);
 			return;
 		}
 		window.open(url);
@@ -161,18 +164,18 @@ class MyReadsScreen extends React.Component<Props, State> {
 		super(props);
 		const minLength: number | null = null,
 			maxLength: number | null = null,
-			articles = props.user ?
-				this.fetchArticles(props.view, 1, minLength, maxLength) :
-				{
-					isLoading: false,
-					value: {
-						items: [] as UserArticle[],
-						totalCount: 0,
-						pageNumber: 0,
-						pageSize: 0,
-						pageCount: 0
-					}
-				};
+			articles = props.user
+				? this.fetchArticles(props.view, 1, minLength, maxLength)
+				: {
+						isLoading: false,
+						value: {
+							items: [] as UserArticle[],
+							totalCount: 0,
+							pageNumber: 0,
+							pageSize: 0,
+							pageCount: 0,
+						},
+					};
 		this.state = {
 			articles,
 			isChangingList: false,
@@ -225,8 +228,8 @@ class MyReadsScreen extends React.Component<Props, State> {
 							existingIndex !== -1
 								? existingIndex
 								: articles.length === 40
-								? articles.length - 1
-								: null;
+									? articles.length - 1
+									: null;
 						if (spliceIndex != null) {
 							articles.splice(spliceIndex, 1);
 						}
@@ -334,15 +337,14 @@ class MyReadsScreen extends React.Component<Props, State> {
 			return (
 				<InfoBox style="normal">
 					<p>
-						<Link onClick={this._openSignInPrompt}>Log in</Link> to view your saved articles and reading history.
+						<Link onClick={this._openSignInPrompt}>Log in</Link> to view your
+						saved articles and reading history.
 					</p>
 				</InfoBox>
 			);
 		}
 		if (this.state.isScreenLoading) {
-			return (
-				<LoadingOverlay />
-			);
+			return <LoadingOverlay />;
 		}
 		return (
 			<div className="my-reads-screen_56ihtk">
@@ -414,7 +416,7 @@ export default function createScreenFactory<TScreenKey>(
 			key,
 			location,
 			title: {
-				default: 'My Reads'
+				default: 'My Reads',
 			},
 		}),
 		render: (screen: Screen, sharedState: SharedState) => (

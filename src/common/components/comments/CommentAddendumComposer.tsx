@@ -84,8 +84,8 @@ export default class CommentAddendumComposer extends React.PureComponent<
 								this.state.isPosting
 									? 'busy'
 									: this.state.text.trim()
-									? 'normal'
-									: 'disabled'
+										? 'normal'
+										: 'disabled'
 							}
 							onClick={this._postAddendum}
 						/>

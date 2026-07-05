@@ -49,11 +49,16 @@ import UserPage from '../../common/models/UserPage';
 import UserAccount from '../../common/models/UserAccount';
 import ScrollService from '../../common/services/ScrollService';
 import ArticleIssueReportRequest from '../../common/models/analytics/ArticleIssueReportRequest';
-import DisplayPreference, { getClientDefaultDisplayPreference } from '../../common/models/userAccounts/DisplayPreference';
+import DisplayPreference, {
+	getClientDefaultDisplayPreference,
+} from '../../common/models/userAccounts/DisplayPreference';
 import { Message } from '../../common/MessagingContext';
 import { parseUrlForRoute } from '../../common/routing/Route';
 import ScreenKey from '../../common/routing/ScreenKey';
-import { ProblemDetails, HttpProblemDetails } from '../../common/ProblemDetails';
+import {
+	ProblemDetails,
+	HttpProblemDetails,
+} from '../../common/ProblemDetails';
 import { Result, ResultType } from '../../common/Result';
 import { createArticleSlug } from '../../common/routing/routes';
 import { parseQueryString } from '../../common/routing/queryString';
@@ -118,7 +123,8 @@ messagingContext.addListener(
 );
 
 let article: UserArticle,
-	displayPreference = initData.displayPreference || getClientDefaultDisplayPreference(),
+	displayPreference =
+		initData.displayPreference || getClientDefaultDisplayPreference(),
 	page: Page | null,
 	userPage: UserPage | null,
 	user: UserAccount | null;
@@ -279,26 +285,26 @@ const reminderProps = {
 		messagingContext.sendMessage({
 			type: 'authenticate',
 			data: {
-				method: AuthenticationMethod.SignIn
-			}
+				method: AuthenticationMethod.SignIn,
+			},
 		});
 	},
 	onDismiss: async (disableReminder: boolean) => {
 		reminderState.isDismissed = true;
 		if (disableReminder) {
 			messagingContext.sendMessage({
-				type: 'disableSignInReminder'
+				type: 'disableSignInReminder',
 			});
 			reminderState.isDisabled = true;
 		}
 		render();
-	}
+	},
 };
 let reminderState = {
 	// This is the in-memory ephemeral preference for this reader view.
 	isDismissed: false,
 	// This is synced from the preference persisted to device storage.
-	isDisabled: initData.isSignInReminderDisabled
+	isDisabled: initData.isSignInReminderDisabled,
 };
 let reminderRootElement: HTMLDivElement;
 
@@ -355,43 +361,39 @@ function render(
 	>,
 	callback?: () => void
 ) {
-	Promise
-		.all([
-			new Promise(resolve => {
-				ReactDOM.render(
-					React.createElement(ReaderUIEmbed, {
-						...(embedProps = {
-							...embedProps,
-							...props,
-						}),
-						article: {
-							isLoading: !article,
-							value: article,
-						},
-						displayPreference,
-						user,
+	Promise.all([
+		new Promise((resolve) => {
+			ReactDOM.render(
+				React.createElement(ReaderUIEmbed, {
+					...(embedProps = {
+						...embedProps,
+						...props,
 					}),
-					embedRootElement,
-					callback
-				);
-			}),
-			new Promise(
-				resolve => {
-					ReactDOM.render(
-						React.createElement(
-							ReaderReminder,
-							{
-								...reminderProps,
-								isActive: !initData.isAuthenticated && !reminderState.isDismissed && !reminderState.isDisabled
-							}
-						),
-						reminderRootElement,
-						resolve
-					);
-				}
-			)
-		])
-		.then(callback);
+					article: {
+						isLoading: !article,
+						value: article,
+					},
+					displayPreference,
+					user,
+				}),
+				embedRootElement,
+				callback
+			);
+		}),
+		new Promise((resolve) => {
+			ReactDOM.render(
+				React.createElement(ReaderReminder, {
+					...reminderProps,
+					isActive:
+						!initData.isAuthenticated &&
+						!reminderState.isDismissed &&
+						!reminderState.isDisabled,
+				}),
+				reminderRootElement,
+				resolve
+			);
+		}),
+	]).then(callback);
 }
 
 function linkAuthServiceAccount(provider: AuthServiceProvider) {
@@ -475,17 +477,18 @@ function loadComments() {
 	messagingContext.sendMessage(
 		{
 			type: 'getComments',
-			data: article != null ?
-				{
-					slug: article.slug
-				} :
-				{
-					url: documentLocation.href
-				}
+			data:
+				article != null
+					? {
+							slug: article.slug,
+						}
+					: {
+							url: documentLocation.href,
+						},
 		},
 		(result: Result<CommentThread[], HttpProblemDetails>) => {
 			const comments: Fetchable<CommentThread[]> = {
-				isLoading: false
+				isLoading: false,
 			};
 			switch (result.type) {
 				case ResultType.Success:
@@ -710,18 +713,16 @@ document.documentElement.style.transition = 'opacity 350ms';
 document.documentElement.style.opacity = '1';
 
 // Set up the comments loading observer. This should happen after the article text is fully rendered so that the observer doesn't fire immediately.
-const embedElementObserver = new IntersectionObserver(
-	(entries, observer) => {
-		const entry = entries[0];
-		if (!entry) {
-			return;
-		}
-		if (entry.isIntersecting) {
-			observer.unobserve(entry.target);
-			loadComments();
-		}
+const embedElementObserver = new IntersectionObserver((entries, observer) => {
+	const entry = entries[0];
+	if (!entry) {
+		return;
 	}
-);
+	if (entry.isIntersecting) {
+		observer.unobserve(entry.target);
+		loadComments();
+	}
+});
 embedElementObserver.observe(embedRootElement);
 
 // send parse result

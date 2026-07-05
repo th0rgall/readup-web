@@ -399,7 +399,10 @@ export default abstract class {
 		this.post({ path: '/Social/Unfollow', data });
 
 	// Stats
-	public readonly getAuthorLeaderboards = this.createFetchFunctionWithParams<AuthorLeaderboardsRequest, AuthorRanking[]>('/Stats/AuthorLeaderboards');
+	public readonly getAuthorLeaderboards = this.createFetchFunctionWithParams<
+		AuthorLeaderboardsRequest,
+		AuthorRanking[]
+	>('/Stats/AuthorLeaderboards');
 	public readonly getReadingTimeStats = this.createFetchFunctionWithParams<
 		{ timeWindow: ReadingTimeTotalsTimeWindow },
 		ReadingTimeStats

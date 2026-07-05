@@ -72,25 +72,25 @@ const PrivacyPolicyPage: React.SFC<Props> = (props) => (
 			</ul>
 			<p>
 				The Readup Service is owned and operated by reallyread.it, inc.
-				("Service Provider"). The Service is provided free of charge and free
-				of monetization for the express benefit of those who enjoy using the
-				Readup software to read and comment online.
+				("Service Provider"). The Service is provided free of charge and free of
+				monetization for the express benefit of those who enjoy using the Readup
+				software to read and comment online.
 			</p>
 			<p>
 				The Service is provided "AS IS", without warranty of any kind, express
 				or implied, including but not limited to the warranties of
 				merchantability, fitness for a particular purpose and noninfringement.
-				In no event shall the Service Provider be liable for any claim,
-				damages or other liability, whether in an action of contract, tort or
-				otherwise, arising from, out of or in connection with The Service or
-				the use of or other dealings with The Service.
+				In no event shall the Service Provider be liable for any claim, damages
+				or other liability, whether in an action of contract, tort or otherwise,
+				arising from, out of or in connection with The Service or the use of or
+				other dealings with The Service.
 			</p>
 		</section>
 		<section>
 			<p>
 				The following is a comprehensive list of all the data that The Service
-				("we", "us") collects from you as a user. This data is never shared
-				with any third parties and no third party data collection or analytics
+				("we", "us") collects from you as a user. This data is never shared with
+				any third parties and no third party data collection or analytics
 				services are used by The Service.
 			</p>
 			<p>
@@ -136,21 +136,20 @@ const PrivacyPolicyPage: React.SFC<Props> = (props) => (
 					<b>color scheme</b> (light mode or dark mode) from your device.
 				</li>
 				<li>
-					We also collect the following analytics to help us understand how
-					new people find us. We need this information to improve the
-					onboarding experience for new readers:
+					We also collect the following analytics to help us understand how new
+					people find us. We need this information to improve the onboarding
+					experience for new readers:
 					<ul>
 						<li>
 							The <b>referrer URL</b> tells us which website (if any) sent you
 							to Readup.
 						</li>
 						<li>
-							The <b>initial path</b> tells us where on Readup you first
-							landed.
+							The <b>initial path</b> tells us where on Readup you first landed.
 						</li>
 						<li>
-							The <b>current path</b> tells us which page on Readup you
-							created an account on.
+							The <b>current path</b> tells us which page on Readup you created
+							an account on.
 						</li>
 						<li>
 							The <b>action button</b> tells us which button you pressed to
@@ -174,8 +173,8 @@ const PrivacyPolicyPage: React.SFC<Props> = (props) => (
 					Apple or Twitter. These companies give us the following data:
 					<ul>
 						<li>
-							Your <b>email address</b> (This is optional if you use your
-							Apple ID.)
+							Your <b>email address</b> (This is optional if you use your Apple
+							ID.)
 						</li>
 						<li>
 							Your <b>identifier</b> which is a random value used to identify
@@ -183,8 +182,8 @@ const PrivacyPolicyPage: React.SFC<Props> = (props) => (
 						</li>
 						<li>
 							Twitter also gives us your <b>display name</b>, <b>handle</b>,{' '}
-							<b>verification status</b> and an <b>access token</b> to tweet
-							on your behalf (with your explicit permission, of course.)
+							<b>verification status</b> and an <b>access token</b> to tweet on
+							your behalf (with your explicit permission, of course.)
 						</li>
 						<li>
 							Apple gives us your <b>real user rating</b>.
@@ -204,31 +203,29 @@ const PrivacyPolicyPage: React.SFC<Props> = (props) => (
 				</li>
 				<li>
 					We detect your <b>operating system</b> and <b>processor type</b>.
-					(It’s necessary for us to know if readers are using Linux, Windows
-					or Mac.)
+					(It’s necessary for us to know if readers are using Linux, Windows or
+					Mac.)
 				</li>
 			</ul>
 			<p>
 				<strong className="underline">
-					When you install the Readup iOS app, macOS app, Windows app, or
-					Linux app.
+					When you install the Readup iOS app, macOS app, Windows app, or Linux
+					app.
 				</strong>
 			</p>
 			<ul>
 				<li>
-					(iOS app and macOS apps only) You can allow or deny notifications.
-					We store an <b>installation ID</b> and <b>device name</b>. If you
-					allow notifications, we also store a <b>token</b>.
+					(iOS app and macOS apps only) You can allow or deny notifications. We
+					store an <b>installation ID</b> and <b>device name</b>. If you allow
+					notifications, we also store a <b>token</b>.
 				</li>
 				<li>
-					If an unexpected error occurs, an <b>error report</b> is
-					automatically sent to Readup.
+					If an unexpected error occurs, an <b>error report</b> is automatically
+					sent to Readup.
 				</li>
 			</ul>
 			<p>
-				<strong className="underline">
-					When you get an email from Readup
-				</strong>
+				<strong className="underline">When you get an email from Readup</strong>
 			</p>
 			<ul>
 				<li>
@@ -242,8 +239,8 @@ const PrivacyPolicyPage: React.SFC<Props> = (props) => (
 			</p>
 			<ul>
 				<li>
-					We store your <b>complete reading history</b> in our database. This
-					is absolutely essential in order for Readup to work.
+					We store your <b>complete reading history</b> in our database. This is
+					absolutely essential in order for Readup to work.
 				</li>
 				<li>
 					We also store your <b>stars</b>, <b>ratings</b>, <b>posts</b> and{' '}
@@ -254,14 +251,12 @@ const PrivacyPolicyPage: React.SFC<Props> = (props) => (
 				</li>
 			</ul>
 			<p>
-				<strong className="underline">
-					When you update your preferences
-				</strong>
+				<strong className="underline">When you update your preferences</strong>
 			</p>
 			<ul>
 				<li>
-					We store your <b>notification preferences</b> and we make it very
-					easy to unsubscribe from everything.
+					We store your <b>notification preferences</b> and we make it very easy
+					to unsubscribe from everything.
 				</li>
 				<li>
 					We store your <b>reading preferences</b> (<b>text size</b>,{' '}
@@ -282,8 +277,8 @@ const PrivacyPolicyPage: React.SFC<Props> = (props) => (
 				,” we’re not required to make you click “I agree” when we use them.
 			</p>
 			<p>
-				<strong>CANARY:</strong> Readup has never received a government
-				request for information.
+				<strong>CANARY:</strong> Readup has never received a government request
+				for information.
 			</p>
 		</section>
 	</div>
@@ -298,7 +293,7 @@ export function createScreenFactory<TScreenKey>(
 			key,
 			location,
 			title: {
-				default: 'Privacy Policy'
+				default: 'Privacy Policy',
 			},
 		}),
 		render: () => <PrivacyPolicyPage onNavTo={services.onNavTo} />,

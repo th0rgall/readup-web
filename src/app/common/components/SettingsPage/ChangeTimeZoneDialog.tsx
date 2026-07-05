@@ -112,7 +112,7 @@ export default class ChangeTimeZoneDialog extends FieldsetDialog<
 									selectListItem: timeZoneSelectListItems.value.find(
 										(item) => item.key === selectedItem.key
 									),
-							  }
+								}
 							: null,
 					});
 				})

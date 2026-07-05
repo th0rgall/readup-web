@@ -39,7 +39,11 @@ export default class NavTray extends React.PureComponent<Props> {
 						onClick={this.props.onViewHome}
 					>
 						<Icon
-							badge={this.props.user && hasAnyAlerts(this.props.user, Alert.Aotd) ? 1 : 0}
+							badge={
+								this.props.user && hasAnyAlerts(this.props.user, Alert.Aotd)
+									? 1
+									: 0
+							}
 							name="trophy"
 						/>
 						<label>AOTD</label>
@@ -80,7 +84,10 @@ export default class NavTray extends React.PureComponent<Props> {
 						}
 						onClick={this.props.onViewMyFeed}
 					>
-						<Icon badge={this.props.user?.followerAlertCount ?? 0} name="group-circle" />
+						<Icon
+							badge={this.props.user?.followerAlertCount ?? 0}
+							name="group-circle"
+						/>
 						<label>My Feed</label>
 					</button>
 				</li>

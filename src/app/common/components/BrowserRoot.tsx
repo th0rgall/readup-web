@@ -107,18 +107,21 @@ interface State extends RootState {
 	welcomeMessage: WelcomeMessage | null;
 }
 export type SharedState = RootSharedState & Pick<State, 'isExtensionInstalled'>;
-type ScreenChangeOptions = {
-	key: ScreenKey;
-	urlParams?: { [key: string]: string };
-	method: NavMethod.Push | NavMethod.ReplaceAll;
-} | {
-	key: ScreenKey;
-	urlParams?: { [key: string]: string };
-	method: NavMethod.Replace;
-	screenIndex: number;
-} | {
-	method: NavMethod.Pop;
-};
+type ScreenChangeOptions =
+	| {
+			key: ScreenKey;
+			urlParams?: { [key: string]: string };
+			method: NavMethod.Push | NavMethod.ReplaceAll;
+	  }
+	| {
+			key: ScreenKey;
+			urlParams?: { [key: string]: string };
+			method: NavMethod.Replace;
+			screenIndex: number;
+	  }
+	| {
+			method: NavMethod.Pop;
+	  };
 enum WelcomeMessage {
 	AppleIdInvalidJwt = 'AppleInvalidAuthToken',
 	AppleIdInvalidSession = 'AppleInvalidSessionId',
@@ -373,7 +376,11 @@ export default class extends Root<Props, State, SharedState, Events> {
 			...this._dialogCreatorMap,
 			[DialogKey.CreateAuthServiceAccount]: (location, sharedState) => (
 				<OnboardingFlow
-					authServiceToken={parseQueryString(location.queryString)[authServiceTokenQueryStringKey]}
+					authServiceToken={
+						parseQueryString(location.queryString)[
+							authServiceTokenQueryStringKey
+						]
+					}
 					captcha={this.props.captcha}
 					onClose={this._dialog.closeDialog}
 					onCreateAccount={this._createAccount}
@@ -394,7 +401,7 @@ export default class extends Root<Props, State, SharedState, Events> {
 					onCreateStaticContentUrl={this._createStaticContentUrl}
 					user={sharedState.user}
 				/>
-			)
+			),
 		};
 
 		// screens
@@ -497,7 +504,7 @@ export default class extends Root<Props, State, SharedState, Events> {
 				onOpenNewPlatformNotificationRequestDialog:
 					this._openNewPlatformNotificationRequestDialog,
 				onCreateStaticContentUrl: this._createStaticContentUrl,
-				onShowToast: this._toaster.addToast
+				onShowToast: this._toaster.addToast,
 			}),
 			[ScreenKey.Home]: createHomeScreenFactory(ScreenKey.Home, {
 				deviceType: this.props.deviceType,
@@ -561,7 +568,8 @@ export default class extends Root<Props, State, SharedState, Events> {
 					onCreateAbsoluteUrl: this._createAbsoluteUrl,
 					onCreateStaticContentUrl: this._createStaticContentUrl,
 					onGetAuthorLeaderboards: this.props.serverApi.getAuthorLeaderboards,
-					onOpenNewPlatformNotificationRequestDialog: this._openNewPlatformNotificationRequestDialog,
+					onOpenNewPlatformNotificationRequestDialog:
+						this._openNewPlatformNotificationRequestDialog,
 					onGetReaderLeaderboards: this.props.serverApi.getLeaderboards,
 					onNavTo: this._navTo,
 					onOpenDialog: this._dialog.openDialog,
@@ -675,7 +683,7 @@ export default class extends Root<Props, State, SharedState, Events> {
 					this._openNewPlatformNotificationRequestDialog,
 				onReadArticle: this._readArticle,
 				onSetScreenState: this._setScreenState,
-				onShowToast: this._toaster.addToast
+				onShowToast: this._toaster.addToast,
 			}),
 			[ScreenKey.Search]: createSearchScreenFactory(ScreenKey.Search, {
 				deviceType: this.props.deviceType,
@@ -734,7 +742,9 @@ export default class extends Root<Props, State, SharedState, Events> {
 
 		this.state = {
 			...this.state,
-			dialogs: locationState.dialog ? [this._dialog.createDialog(locationState.dialog)] : [],
+			dialogs: locationState.dialog
+				? [this._dialog.createDialog(locationState.dialog)]
+				: [],
 			isExtensionInstalled: props.extensionApi.isInstalled,
 			screens: [locationState.screen],
 			welcomeMessage: welcomeMessage in welcomeMessages ? welcomeMessage : null,
@@ -948,27 +958,30 @@ export default class extends Root<Props, State, SharedState, Events> {
 		}
 		this.setState(
 			this.changeScreen(screenChangeOptions),
-			screenChangeOptions.method !== NavMethod.Pop ?
-				() => {
-					window.scrollTo(0, 0);
-				} :
-				null
+			screenChangeOptions.method !== NavMethod.Pop
+				? () => {
+						window.scrollTo(0, 0);
+					}
+				: null
 		);
 	}
 	private setUpdateAvailable() {
 		this._isUpdateAvailable = true;
 		this.stopUpdateCheckInterval();
 		this._toaster.addToast(
-			<UpdateToast onUpdate={this._reloadWindow} updateAction='reload' />,
+			<UpdateToast onUpdate={this._reloadWindow} updateAction="reload" />,
 			Intent.Success,
 			false
 		);
 	}
 	private startUpdateCheckInterval() {
 		if (!this._isUpdateAvailable && !this._updateCheckInterval) {
-			this._updateCheckInterval = window.setInterval(() => {
-				this.checkForUpdate();
-			}, 10 * 60 * 1000);
+			this._updateCheckInterval = window.setInterval(
+				() => {
+					this.checkForUpdate();
+				},
+				10 * 60 * 1000
+			);
 		}
 	}
 	private stopUpdateCheckInterval() {
@@ -1063,7 +1076,11 @@ export default class extends Root<Props, State, SharedState, Events> {
 		super.onDisplayPreferenceChanged(preference, eventSource);
 	}
 	protected onLocationChanged(path: string, title?: ScreenTitle) {
-		window.history.replaceState(null, title?.seo ?? title?.default ?? window.document.title, path);
+		window.history.replaceState(
+			null,
+			title?.seo ?? title?.default ?? window.document.title,
+			path
+		);
 		if (title) {
 			this.props.browserApi.setTitle(title);
 		}

@@ -200,9 +200,7 @@ class AotdHistoryScreen extends React.Component<Props, State> {
 	}
 	public render() {
 		if (this.state.isScreenLoading) {
-			return (
-				<LoadingOverlay />
-			);
+			return <LoadingOverlay />;
 		}
 		return (
 			<div className="aotd-history-screen_lpelxe">
@@ -261,7 +259,7 @@ export default function createAotdHistoryScreenFactory<TScreenKey>(
 			key,
 			location,
 			title: {
-				default: 'Winners'
+				default: 'Winners',
 			},
 		}),
 		render: (state: Screen, sharedState: SharedState) => (

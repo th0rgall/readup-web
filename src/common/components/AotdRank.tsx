@@ -29,9 +29,9 @@ export default (props: {
 							'contender',
 							isRanked
 								? 'length-' +
-								  props.article.aotdContenderRank.toString().length.toString()
+									props.article.aotdContenderRank.toString().length.toString()
 								: null,
-					  ]
+						]
 					: null
 			)}
 		>

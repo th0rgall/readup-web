@@ -71,8 +71,8 @@ class ExtensionRemovalScreen extends React.PureComponent<
 								this.state.formSubmissionStatus === 'submitting'
 									? 'busy'
 									: this.state.formValue.trim() !== ''
-									? 'normal'
-									: 'disabled'
+										? 'normal'
+										: 'disabled'
 							}
 							style="preferred"
 							text="Submit"
@@ -93,7 +93,7 @@ export default function createScreenFactory<TScreenKey>(
 			key,
 			location,
 			title: {
-				default: 'Extension Removal Feedback'
+				default: 'Extension Removal Feedback',
 			},
 		}),
 		render: (state: Screen) => (

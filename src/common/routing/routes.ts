@@ -12,7 +12,11 @@ import { Route } from './Route';
 import DialogKey from './DialogKey';
 import ScreenKey from './ScreenKey';
 import UserAccountRole from '../models/UserAccountRole';
-import { authServiceTokenQueryStringKey, authenticateQueryStringKey, extensionInstalledQueryStringKey } from './queryString';
+import {
+	authServiceTokenQueryStringKey,
+	authenticateQueryStringKey,
+	extensionInstalledQueryStringKey,
+} from './queryString';
 
 const routes: Route<DialogKey, ScreenKey>[] = [
 	{
@@ -50,8 +54,7 @@ const routes: Route<DialogKey, ScreenKey>[] = [
 		screenKey: ScreenKey.Home,
 	},
 	{
-		createUrl: () =>
-			`/?${extensionInstalledQueryStringKey}`,
+		createUrl: () => `/?${extensionInstalledQueryStringKey}`,
 		dialogKey: DialogKey.ExtensionInstalled,
 		pathRegExp: /^\/$/,
 		queryStringKeys: [extensionInstalledQueryStringKey],

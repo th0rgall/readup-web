@@ -163,8 +163,8 @@ export default class CommentComposer extends React.PureComponent<
 								this.state.isPosting
 									? 'busy'
 									: this.state.hasContent
-									? 'normal'
-									: 'disabled'
+										? 'normal'
+										: 'disabled'
 							}
 							onClick={this._postComment}
 						/>

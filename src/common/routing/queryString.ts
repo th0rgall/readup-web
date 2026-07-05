@@ -15,11 +15,14 @@ export function parseQueryString(queryString: string) {
 	if (queryString.startsWith('?')) {
 		queryString = queryString.substring(1);
 	}
-	return queryString.split('&').reduce((result, param) => {
-		const parts = param.split('=');
-		result[decodeURIComponent(parts[0])] = decodeURIComponent(parts[1]);
-		return result;
-	}, {} as { [key: string]: string });
+	return queryString.split('&').reduce(
+		(result, param) => {
+			const parts = param.split('=');
+			result[decodeURIComponent(parts[0])] = decodeURIComponent(parts[1]);
+			return result;
+		},
+		{} as { [key: string]: string }
+	);
 }
 export function createQueryString(kvps: {
 	[key: string]: string | Array<string>;

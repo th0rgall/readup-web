@@ -266,8 +266,8 @@ export default class CreateBulkMailingDialog extends FieldsetDialog<
 									this.state.sendingTestEmail
 										? 'busy'
 										: this.state.testAddress.indexOf('@') !== -1
-										? 'normal'
-										: 'disabled'
+											? 'normal'
+											: 'disabled'
 								}
 							/>
 						</td>

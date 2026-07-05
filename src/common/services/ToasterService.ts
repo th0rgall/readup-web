@@ -43,7 +43,7 @@ export default class ToasterService {
 								return { toasts };
 							});
 						}, 5000)
-				  )
+					)
 				: 0,
 			remove: false,
 		};

@@ -67,7 +67,7 @@ export interface ArticleDetailsState {
 	isStarring: boolean;
 }
 export default class<
-	P extends ArticleDetailsProps = ArticleDetailsProps
+	P extends ArticleDetailsProps = ArticleDetailsProps,
 > extends React.PureComponent<P, ArticleDetailsState> {
 	public static defaultProps: Pick<
 		ArticleDetailsProps,

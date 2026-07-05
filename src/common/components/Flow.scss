@@ -40,18 +40,11 @@
 	width: 40px;
 	height: 40px;
 }
-.flow_fhdgte
-	> .steps
-	> .titlebar
-	> .icon-right
-	> .icon_rour3d {
+.flow_fhdgte > .steps > .titlebar > .icon-right > .icon_rour3d {
 	font-size: 16px;
 	cursor: pointer;
 }
-.flow_fhdgte
-	> .steps
-	> .transition-container_ko0vbz
-	> .content {
+.flow_fhdgte > .steps > .transition-container_ko0vbz > .content {
 	padding: 0 15px;
 	overflow: auto;
 	-webkit-overflow-scrolling: touch;
@@ -64,10 +57,7 @@
 	.flow_fhdgte > .steps::after {
 		height: 0;
 	}
-	.flow_fhdgte
-		> .steps
-		> .transition-container_ko0vbz
-		> .content::after {
+	.flow_fhdgte > .steps > .transition-container_ko0vbz > .content::after {
 		content: '';
 		flex: 1 1 auto;
 		min-height: 40px;
@@ -84,12 +74,7 @@
 			)
 		);
 	}
-	#{$root}
-		.flow_fhdgte
-		> .steps
-		> .titlebar
-		> .icon-right
-		> .icon_rour3d {
+	#{$root} .flow_fhdgte > .steps > .titlebar > .icon-right > .icon_rour3d {
 		@include theme-colors(
 			$scheme,
 			(

@@ -97,7 +97,7 @@ export default class ReaderLeaderboards extends React.Component<Props> {
 									? {
 											score: streak.dayCount,
 											rank: streak.rank,
-									  }
+										}
 									: null
 							}
 							userName={this.props.user?.name}

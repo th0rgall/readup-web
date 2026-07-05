@@ -19,7 +19,10 @@ import { Screen, NavReference, NavOptions } from '../Root';
 import Button from '../../../../common/components/Button';
 import Alert from '../../../../common/models/notifications/Alert';
 
-const leaderboardsUrl = findRouteByKey(routes, ScreenKey.Leaderboards).createUrl(),
+const leaderboardsUrl = findRouteByKey(
+		routes,
+		ScreenKey.Leaderboards
+	).createUrl(),
 	homeUrl = findRouteByKey(routes, ScreenKey.Home).createUrl(),
 	myFeedUrl = findRouteByKey(routes, ScreenKey.MyFeed).createUrl(),
 	myReadsUrl = findRouteByKey(routes, ScreenKey.MyReads).createUrl();
@@ -40,7 +43,11 @@ export default class NavBar extends React.PureComponent<Props> {
 				<ol>
 					<li>
 						<Button
-							badge={this.props.user && hasAnyAlerts(this.props.user, Alert.Aotd) ? 1 : 0}
+							badge={
+								this.props.user && hasAnyAlerts(this.props.user, Alert.Aotd)
+									? 1
+									: 0
+							}
 							href={homeUrl}
 							onClick={this.props.onViewHome}
 							state={

@@ -8,9 +8,11 @@
 //
 // You should have received a copy of the GNU Affero General Public License version 3 along with Foobar. If not, see <https://www.gnu.org/licenses/>.
 
-type CommentsQuery = {
-	slug: string;
-} | {
-	url: string
-};
+type CommentsQuery =
+	| {
+			slug: string;
+	  }
+	| {
+			url: string;
+	  };
 export default CommentsQuery;

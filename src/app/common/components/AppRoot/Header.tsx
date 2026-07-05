@@ -78,14 +78,14 @@ export default (props: {
 			<div className="right-content ">
 				{props.content}
 
-				{props.user ?
+				{props.user ? (
 					<div
 						className="menu-button notification-icon"
 						onClick={props.onViewNotifications}
 					>
 						<Icon badge={props.user.replyAlertCount ?? 0} name="bell" />
-					</div> :
-					null}
+					</div>
+				) : null}
 				{props.currentScreen.key === ScreenKey.Profile &&
 				findRouteByKey(routes, ScreenKey.Profile)
 					.getPathParams(props.currentScreen.location.path)
@@ -94,10 +94,14 @@ export default (props: {
 						<Icon name="gear2" />
 					</div>
 				) : props.currentScreen.key !== ScreenKey.Settings &&
-				  props.currentScreen.key !== ScreenKey.Admin ? (
+					props.currentScreen.key !== ScreenKey.Admin ? (
 					<div
 						className="menu-button"
-						onClick={(_) => props.user ? props.onViewProfile(props.user.name) : props.onOpenSignInPrompt('Header')}
+						onClick={(_) =>
+							props.user
+								? props.onViewProfile(props.user.name)
+								: props.onOpenSignInPrompt('Header')
+						}
 					>
 						<Icon name="user" />
 					</div>

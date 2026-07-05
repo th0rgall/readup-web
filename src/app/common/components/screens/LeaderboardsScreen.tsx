@@ -43,7 +43,10 @@ interface Props {
 	onCloseDialog: () => void;
 	onCreateAbsoluteUrl: (path: string) => string;
 	onCreateStaticContentUrl: (path: string) => string;
-	onGetAuthorLeaderboards: FetchFunctionWithParams<AuthorLeaderboardsRequest, AuthorRanking[]>,
+	onGetAuthorLeaderboards: FetchFunctionWithParams<
+		AuthorLeaderboardsRequest,
+		AuthorRanking[]
+	>;
 	onOpenNewPlatformNotificationRequestDialog: () => void;
 	onGetReaderLeaderboards: FetchFunction<Leaderboards>;
 	onNavTo: (ref: NavReference, options?: NavOptions) => boolean;
@@ -71,29 +74,29 @@ export enum LeaderboardsViewParams {
 }
 
 interface State {
-	authorLeaderboards: Fetchable<AuthorRanking[]> | null,
-	authorLeaderboardsTimeWindow: AuthorLeaderboardsTimeWindow,
-	isScreenLoading: boolean,
-	readerLeaderboards: Fetchable<Leaderboards> | null
+	authorLeaderboards: Fetchable<AuthorRanking[]> | null;
+	authorLeaderboardsTimeWindow: AuthorLeaderboardsTimeWindow;
+	isScreenLoading: boolean;
+	readerLeaderboards: Fetchable<Leaderboards> | null;
 }
 
 class LeaderboardsScreen extends React.Component<Props, State> {
 	private readonly _asyncTracker = new AsyncTracker();
-	private readonly _changeAuthorLeaderboardsTimeWindow = (timeWindow: AuthorLeaderboardsTimeWindow) => {
+	private readonly _changeAuthorLeaderboardsTimeWindow = (
+		timeWindow: AuthorLeaderboardsTimeWindow
+	) => {
 		this.setState({
 			authorLeaderboards: this.props.onGetAuthorLeaderboards(
 				{
-					timeWindow
+					timeWindow,
 				},
-				this._asyncTracker.addCallback(
-					authorLeaderboards => {
-						this.setState({
-							authorLeaderboards
-						});
-					}
-				)
+				this._asyncTracker.addCallback((authorLeaderboards) => {
+					this.setState({
+						authorLeaderboards,
+					});
+				})
 			),
-			authorLeaderboardsTimeWindow: timeWindow
+			authorLeaderboardsTimeWindow: timeWindow,
 		});
 	};
 	private readonly _changeView = (value: string) => {
@@ -106,15 +109,13 @@ class LeaderboardsScreen extends React.Component<Props, State> {
 				this.setState({
 					authorLeaderboards: this.props.onGetAuthorLeaderboards(
 						{
-							timeWindow: this.state.authorLeaderboardsTimeWindow
+							timeWindow: this.state.authorLeaderboardsTimeWindow,
 						},
-						this._asyncTracker.addCallback(
-							authorLeaderboards => {
-								this.setState({
-									authorLeaderboards
-								});
-							}
-						)
+						this._asyncTracker.addCallback((authorLeaderboards) => {
+							this.setState({
+								authorLeaderboards,
+							});
+						})
 					),
 					readerLeaderboards: null,
 				});
@@ -188,16 +189,14 @@ class LeaderboardsScreen extends React.Component<Props, State> {
 		} else {
 			const authorLeaderboards = props.onGetAuthorLeaderboards(
 				{
-					timeWindow: authorLeaderboardsTimeWindow
+					timeWindow: authorLeaderboardsTimeWindow,
 				},
-				this._asyncTracker.addCallback(
-					authorLeaderboards => {
-						this.setState({
-							authorLeaderboards,
-							isScreenLoading: false
-						});
-					}
-				)
+				this._asyncTracker.addCallback((authorLeaderboards) => {
+					this.setState({
+						authorLeaderboards,
+						isScreenLoading: false,
+					});
+				})
 			);
 			this.state = {
 				isScreenLoading: authorLeaderboards.isLoading,
@@ -210,38 +209,34 @@ class LeaderboardsScreen extends React.Component<Props, State> {
 		// reload data when an article has changed (this may have an influence on statistics)
 		// currently these events are only spawned in the local user session
 		this._asyncTracker.addCancellationDelegate(
-			props.onRegisterArticleChangeHandler(
-				event => {
-					if (!event.isCompletionCommit) {
-						return;
-					}
-					switch (props.view) {
-						case View.Authors:
-							props.onGetAuthorLeaderboards(
-								{
-									timeWindow: this.state.authorLeaderboardsTimeWindow
-								},
-								this._asyncTracker.addCallback(
-									authorLeaderboards => {
-										this.setState({
-											authorLeaderboards
-										});
-									}
-								)
-							);
-							break;
-						case View.Readers:
-							props.onGetReaderLeaderboards(
-								this._asyncTracker.addCallback((readerLeaderboards) => {
-									this.setState({
-										readerLeaderboards,
-									});
-								})
-							);
-							break;
-					}
+			props.onRegisterArticleChangeHandler((event) => {
+				if (!event.isCompletionCommit) {
+					return;
 				}
-			)
+				switch (props.view) {
+					case View.Authors:
+						props.onGetAuthorLeaderboards(
+							{
+								timeWindow: this.state.authorLeaderboardsTimeWindow,
+							},
+							this._asyncTracker.addCallback((authorLeaderboards) => {
+								this.setState({
+									authorLeaderboards,
+								});
+							})
+						);
+						break;
+					case View.Readers:
+						props.onGetReaderLeaderboards(
+							this._asyncTracker.addCallback((readerLeaderboards) => {
+								this.setState({
+									readerLeaderboards,
+								});
+							})
+						);
+						break;
+				}
+			})
 		);
 	}
 	public componentDidUpdate(prevProps: Props) {
@@ -266,9 +261,7 @@ class LeaderboardsScreen extends React.Component<Props, State> {
 
 	public render() {
 		if (this.state.isScreenLoading) {
-			return (
-				<LoadingOverlay />
-			);
+			return <LoadingOverlay />;
 		}
 		return (
 			<div className="leaderboards-screen_wuzsob">
@@ -282,21 +275,23 @@ class LeaderboardsScreen extends React.Component<Props, State> {
 						onChange={this._changeView}
 						value={this.props.view}
 					/>
-					{this.props.view === View.Authors ?
+					{this.props.view === View.Authors ? (
 						<AuthorLeaderboards
 							onChangeTimeWindow={this._changeAuthorLeaderboardsTimeWindow}
 							onCreateAbsoluteUrl={this.props.onCreateAbsoluteUrl}
 							onViewAuthor={this.props.onViewAuthor}
 							rankings={this.state.authorLeaderboards}
 							timeWindow={this.state.authorLeaderboardsTimeWindow}
-						/> :
+						/>
+					) : (
 						<ReaderLeaderboards
 							leaderboards={this.state.readerLeaderboards}
 							onCreateAbsoluteUrl={this.props.onCreateAbsoluteUrl}
 							onOpenExplainer={this._openExplainer}
 							onViewProfile={this.props.onViewProfile}
 							user={this.props.user}
-						/>}
+						/>
+					)}
 				</Panel>
 			</div>
 		);
@@ -316,7 +311,7 @@ export default function createLeaderboardsScreenFactory<TScreenKey>(
 			key,
 			location,
 			title: {
-				default: 'Leaderboards'
+				default: 'Leaderboards',
 			},
 		}),
 		render: (screen: Screen, sharedState: SharedState) => (
@@ -330,7 +325,9 @@ export default function createLeaderboardsScreenFactory<TScreenKey>(
 				onCloseDialog={services.onCloseDialog}
 				onCreateAbsoluteUrl={services.onCreateAbsoluteUrl}
 				onCreateStaticContentUrl={services.onCreateStaticContentUrl}
-				onOpenNewPlatformNotificationRequestDialog={services.onOpenNewPlatformNotificationRequestDialog}
+				onOpenNewPlatformNotificationRequestDialog={
+					services.onOpenNewPlatformNotificationRequestDialog
+				}
 				onGetAuthorLeaderboards={services.onGetAuthorLeaderboards}
 				onGetReaderLeaderboards={services.onGetReaderLeaderboards}
 				onNavTo={services.onNavTo}

@@ -1,7 +1,7 @@
 export enum AuthenticationMethod {
 	CreateAccount = 'createAccount',
-	SignIn = 'signIn'
+	SignIn = 'signIn',
 }
 export interface AuthenticationRequest {
-	method: AuthenticationMethod
+	method: AuthenticationMethod;
 }

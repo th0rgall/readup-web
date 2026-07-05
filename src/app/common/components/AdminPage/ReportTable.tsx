@@ -136,8 +136,8 @@ export class ReportTable<TData> extends React.Component<
 								? this.state.data.isLoading
 									? 'Loading...'
 									: this.state.data.errors
-									? 'Error loading data.'
-									: 'No data found.'
+										? 'Error loading data.'
+										: 'No data found.'
 								: 'Click "Run Report" to load data.'}
 						</td>
 					</tr>

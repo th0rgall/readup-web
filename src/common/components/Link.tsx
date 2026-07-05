@@ -123,8 +123,10 @@ class Link extends React.Component<Props> {
 			href = isStringHrefProps(this.props)
 				? this.props.href
 				: isScreenHrefProps(this.props)
-				? findRouteByKey(routes, this.props.screen).createUrl(this.props.params)
-				: null;
+					? findRouteByKey(routes, this.props.screen).createUrl(
+							this.props.params
+						)
+					: null;
 		return href ? (
 			<a
 				onAnimationEnd={this.props.onAnimationEnd}

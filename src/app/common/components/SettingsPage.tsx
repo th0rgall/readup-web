@@ -446,7 +446,7 @@ class SettingsPage extends React.PureComponent<
 													</ContentBox>
 												);
 											}
-									  )
+										)
 									: 'No linked accounts found.'}
 							</div>
 						</div>
@@ -524,7 +524,7 @@ export default function createSettingsScreenFactory<TScreenKey>(
 			key,
 			location,
 			title: {
-				default: 'Settings'
+				default: 'Settings',
 			},
 		}),
 		render: (screenState: Screen, sharedState: SharedState) => (

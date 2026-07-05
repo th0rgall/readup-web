@@ -100,12 +100,12 @@ export default class ArticleLengthFilter extends React.Component<Props, State> {
 					this.state.min === floor && this.state.max === ceil
 						? ''
 						: this.state.min === this.state.max && this.state.max !== ceil
-						? `${this.state.min} ${formatCountable(this.state.min, 'minute')}`
-						: this.state.min === floor
-						? `≤ ${this.state.max} minutes`
-						: this.state.max === ceil
-						? `≥ ${this.state.min} minutes`
-						: `${this.state.min} - ${this.state.max} minutes`
+							? `${this.state.min} ${formatCountable(this.state.min, 'minute')}`
+							: this.state.min === floor
+								? `≤ ${this.state.max} minutes`
+								: this.state.max === ceil
+									? `≥ ${this.state.min} minutes`
+									: `${this.state.min} - ${this.state.max} minutes`
 				}
 				title="Article Length"
 			>

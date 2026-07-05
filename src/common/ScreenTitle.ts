@@ -1,4 +1,4 @@
 export interface ScreenTitle {
-	default: string,
-	seo?: string
+	default: string;
+	seo?: string;
 }

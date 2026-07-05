@@ -25,7 +25,7 @@ import { ShareChannelData } from '../../sharing/ShareData';
 export default (props: {
 	comments: CommentThread[];
 	highlightedCommentId?: string | null;
-	isAllowedToPost: boolean,
+	isAllowedToPost: boolean;
 	noCommentsMessage: string;
 	onAuthenticationRequired?: (completionDelegate?: () => void) => Function;
 	onCloseDialog: () => void;
@@ -61,10 +61,14 @@ export default (props: {
 								onAuthenticationRequired={props.onAuthenticationRequired}
 								onCloseDialog={props.onCloseDialog}
 								onCreateAbsoluteUrl={props.onCreateAbsoluteUrl}
-								onDeleteComment={props.isAllowedToPost ? props.onDeleteComment : null}
+								onDeleteComment={
+									props.isAllowedToPost ? props.onDeleteComment : null
+								}
 								onNavTo={props.onNavTo}
 								onOpenDialog={props.onOpenDialog}
-								onPostComment={props.isAllowedToPost ? props.onPostComment : null}
+								onPostComment={
+									props.isAllowedToPost ? props.onPostComment : null
+								}
 								onPostCommentAddendum={
 									props.isAllowedToPost ? props.onPostCommentAddendum : null
 								}

@@ -12,9 +12,7 @@ import * as React from 'react';
 import AdFreeAnimation from '../../BrowserRoot/AdFreeAnimation';
 import Button from '../../../../../common/components/Button';
 
-export default (props: {
-	onContinue: () => void;
-}) => (
+export default (props: { onContinue: () => void }) => (
 	<div className="button-tutorial-step_12zrbe">
 		<h1>The button removes distractions and tracks your progress.</h1>
 		<AdFreeAnimation orientation="landscape" />

@@ -1,12 +1,12 @@
 {
 	"apiServer": {
 		"protocol": "https",
-		"host": "api.dev.readup.org"
+		"host": "prodproxy.dev.readup.org"
 	},
 	"chromeExtensionId": "",
 	"contentRootPath": "bin/dev/app/client",
 	"cookieDomain": ".dev.readup.org",
-	"cookieName": "devSessionKey",
+	"cookieName": "sessionKey",
 	"packageFilePath": "package.json",
 	"port": 5001,
 	"secureCookie": true,

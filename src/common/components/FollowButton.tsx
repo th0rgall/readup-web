@@ -57,7 +57,7 @@ export default class FollowButton extends React.PureComponent<Props, State> {
 		const isBusy = this.state.isBusy || this.props.isBusy;
 		return (
 			<Button
-				className='follow-button_bz2yn'
+				className="follow-button_bz2yn"
 				text={
 					this.props.following.isFollowed
 						? this.state.isHovering

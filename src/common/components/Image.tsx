@@ -25,7 +25,7 @@ interface Props {
 const useImageLoaded = (): [
 	React.MutableRefObject<HTMLImageElement>,
 	boolean,
-	React.Dispatch<React.SetStateAction<boolean>>
+	React.Dispatch<React.SetStateAction<boolean>>,
 ] => {
 	const [loaded, setLoaded] = React.useState(false);
 	const ref = React.useRef<HTMLImageElement>();

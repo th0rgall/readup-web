@@ -51,7 +51,7 @@ export default class AotdView extends React.Component<{
 	onViewAotdHistory: () => void;
 	onViewComments: (article: UserArticle) => void;
 	onViewProfile: (userName: string) => void;
-	showTrackingAnimationPrompt: boolean,
+	showTrackingAnimationPrompt: boolean;
 	sort: Sort;
 	user: UserAccount | null;
 }> {
@@ -121,12 +121,9 @@ export default class AotdView extends React.Component<{
 				<div className="section-header">
 					<label>
 						Contenders
-						{!this.props.showTrackingAnimationPrompt ?
-							<Icon
-								name="info"
-								onClick={this._showTrackingAnimation}
-							/> :
-							null}
+						{!this.props.showTrackingAnimationPrompt ? (
+							<Icon name="info" onClick={this._showTrackingAnimation} />
+						) : null}
 					</label>
 					{this.props.onChangeSort ? (
 						<SelectList
@@ -157,9 +154,11 @@ export default class AotdView extends React.Component<{
 									onViewComments={this.props.onViewComments}
 									onViewProfile={this.props.onViewProfile}
 									rankCallout={
-										this.props.showTrackingAnimationPrompt && index === 0 ?
-											<RankCallout onClick={this._showTrackingAnimationFromPrompt} /> :
-											null
+										this.props.showTrackingAnimationPrompt && index === 0 ? (
+											<RankCallout
+												onClick={this._showTrackingAnimationFromPrompt}
+											/>
+										) : null
 									}
 									user={this.props.user}
 								/>

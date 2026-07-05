@@ -29,7 +29,7 @@ type AbstractProps = {
  */
 export default abstract class AbstractCommentShareable<
 	Props extends AbstractProps,
-	State = {}
+	State = {},
 > extends React.Component<Props, State> {
 	private readonly _commentsScreenRoute = findRouteByKey(
 		routes,
@@ -81,14 +81,14 @@ export default abstract class AbstractCommentShareable<
 						? `My comment on "${articleTitle}"`
 						: `Check out ${formatPossessive(
 								commentAuthor
-						  )} comment on "${articleTitle}"`,
+							)} comment on "${articleTitle}"`,
 			},
 			text:
 				this.props.user && this.props.user.name === commentAuthor
 					? this._getCommentThread().text
 					: `Check out ${formatPossessive(
 							commentAuthor
-					  )} comment on "${articleTitle}"`,
+						)} comment on "${articleTitle}"`,
 			url: shareUrl,
 		};
 	};

@@ -14,12 +14,7 @@ import ScreenKey from '../../../../common/routing/ScreenKey';
 import routes from '../../../../common/routing/routes';
 import { findRouteByKey } from '../../../../common/routing/Route';
 import Button from '../../../../common/components/Button';
-import {
-	NavOptions,
-	NavReference,
-	NavMethod,
-	Screen,
-} from '../Root';
+import { NavOptions, NavReference, NavMethod, Screen } from '../Root';
 import Link from '../../../../common/components/Link';
 import { DeviceType } from '../../../../common/DeviceType';
 import UserAccount from '../../../../common/models/UserAccount';
@@ -35,12 +30,12 @@ interface Props {
 	onOpenSignInPrompt: (analyticsAction: string) => void;
 	onViewHome: () => void;
 	onViewNotifications: () => void;
-	topScreen: Screen,
+	topScreen: Screen;
 	user: UserAccount | null;
 }
 
 type State = {
-	isMenuOpen: boolean
+	isMenuOpen: boolean;
 };
 
 const analyticsAction = 'Header';
@@ -66,7 +61,7 @@ const menuLinks = [
 
 export default class Header extends React.Component<Props, State> {
 	state: State = {
-		isMenuOpen: false
+		isMenuOpen: false,
 	};
 
 	private readonly _handleLogoClick = (e: React.MouseEvent) => {
@@ -119,27 +114,29 @@ export default class Header extends React.Component<Props, State> {
 			);
 		});
 		return (
-			<header className={classNames('header_2afwll', { 'hide-landscape-title': hideLandscapeTitle })}>
-				<div className={classNames('nav', { 'menu-open': this.state.isMenuOpen })}>
+			<header
+				className={classNames('header_2afwll', {
+					'hide-landscape-title': hideLandscapeTitle,
+				})}
+			>
+				<div
+					className={classNames('nav', { 'menu-open': this.state.isMenuOpen })}
+				>
 					<div className="content">
 						<a
 							className="logo"
 							href={findRouteByKey(routes, ScreenKey.Home).createUrl()}
 							onClick={this._handleLogoClick}
 						></a>
-						<div
-							className="links"
-						>
-							<div className="pages">
-								{linkElements}
-							</div>
+						<div className="links">
+							<div className="pages">{linkElements}</div>
 							<div className="auth">
-								{this.props.user ?
+								{this.props.user ? (
 									<>
 										<Link
 											screen={ScreenKey.Notifications}
 											onClick={this._handleLinkClick}
-											iconLeft='bell'
+											iconLeft="bell"
 										>
 											My Replies
 										</Link>
@@ -147,23 +144,25 @@ export default class Header extends React.Component<Props, State> {
 											screen={ScreenKey.Profile}
 											params={{ userName: this.props.user.name }}
 											onClick={this._handleLinkClick}
-											iconLeft='user'
+											iconLeft="user"
 										>
 											My Profile
 										</Link>
 										<Link
 											screen={ScreenKey.Settings}
 											onClick={this._handleLinkClick}
-											iconLeft='gear2'
+											iconLeft="gear2"
 										>
 											Settings
 										</Link>
-									</> :
+									</>
+								) : (
 									<Button
 										className="log-in"
 										text="Log In"
 										onClick={this._openSignInPrompt}
-									/>}
+									/>
+								)}
 							</div>
 						</div>
 						<Icon

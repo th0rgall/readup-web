@@ -18,10 +18,7 @@ import { findRouteByLocation } from '../../../../common/routing/Route';
 import routes, { createArticleSlug } from '../../../../common/routing/routes';
 import Fetchable from '../../../../common/Fetchable';
 import UserAccount from '../../../../common/models/UserAccount';
-import {
-	formatList,
-	formatCountable,
-} from '../../../../common/format';
+import { formatList, formatCountable } from '../../../../common/format';
 import produce from 'immer';
 import { unroutableQueryStringKeys } from '../../../../common/routing/queryString';
 import LoadingOverlay from '../controls/LoadingOverlay';
@@ -131,9 +128,7 @@ class ReadScreen extends React.PureComponent<Props> {
 	}
 	public render() {
 		if (this.props.article.isLoading) {
-			return (
-				<LoadingOverlay />
-			);
+			return <LoadingOverlay />;
 		}
 		if (!this.props.article.value) {
 			return (
@@ -154,7 +149,7 @@ class ReadScreen extends React.PureComponent<Props> {
 				>
 					<div className="spacer" />
 					{this.props.isExtensionInstalled ? (
-						<div className='installed'>
+						<div className="installed">
 							<div className="read-question">Continue with the reader</div>
 							<div className="spacer" />
 							<Button
@@ -189,9 +184,7 @@ class ReadScreen extends React.PureComponent<Props> {
 										/>
 										<div className="choice__details">
 											<div>
-												<h2>
-													Read it on Readup
-												</h2>
+												<h2>Read it on Readup</h2>
 												{/* <p className="info">Join {this.props.article.value.firstPoster} and {this.props.article.value.readCount - 1} other readers.  */}
 												<ul className="info dashed">
 													<li>100% ad-free</li>
@@ -205,8 +198,7 @@ class ReadScreen extends React.PureComponent<Props> {
 													this.props.onCopyAppReferrerTextToClipboard
 												}
 												onOpenNewPlatformNotificationRequestDialog={
-													this.props
-														.onOpenNewPlatformNotificationRequestDialog
+													this.props.onOpenNewPlatformNotificationRequestDialog
 												}
 												onShowToast={this.props.onShowToast}
 											/>
@@ -229,7 +221,7 @@ class ReadScreen extends React.PureComponent<Props> {
 									<div className="choice__details">
 										<p className="info">
 											Read <a href={this.props.article.value.url}>on the web</a>
-											<Icon name='arrow-ne' className="outlink" />
+											<Icon name="arrow-ne" className="outlink" />
 										</p>
 									</div>
 								</div>
@@ -244,16 +236,16 @@ class ReadScreen extends React.PureComponent<Props> {
 function createTitle(article: Fetchable<UserArticle>) {
 	if (article.isLoading) {
 		return {
-			default: 'Loading...'
+			default: 'Loading...',
 		};
 	}
 	if (!article.value) {
 		return {
-			default: 'Article not found'
+			default: 'Article not found',
 		};
 	}
 	return {
-		default: article.value.title
+		default: article.value.title,
 	};
 }
 export default function createReadScreenFactory<TScreenKey>(

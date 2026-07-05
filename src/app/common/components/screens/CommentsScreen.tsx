@@ -60,17 +60,17 @@ export function getPathParams(location: RouteLocation) {
 function createTitle(article: Fetchable<UserArticle>) {
 	if (article.isLoading) {
 		return {
-			default: 'Loading...'
+			default: 'Loading...',
 		};
 	}
 	if (!article.value) {
 		return {
-			default: 'Article not found'
+			default: 'Article not found',
 		};
 	}
 	return {
 		default: 'Comments',
-		seo: `Comments on “${article.value.title}” • Readup`
+		seo: `Comments on “${article.value.title}” • Readup`,
 	};
 }
 export interface Props {
@@ -133,7 +133,7 @@ class CommentsScreen extends React.Component<
 	private readonly _noop = () => {};
 	private readonly _asyncTracker = new AsyncTracker();
 	private readonly _postComment = (form: CommentForm) => {
-		return this.props.onPostComment(form).then(() => { });
+		return this.props.onPostComment(form).then(() => {});
 	};
 	constructor(props: Props) {
 		super(props);
@@ -197,9 +197,7 @@ class CommentsScreen extends React.Component<
 	}
 	public render() {
 		if (this.props.article.isLoading || this.state.comments.isLoading) {
-			return (
-				<LoadingOverlay />
-			);
+			return <LoadingOverlay />;
 		}
 		if (!(this.props.article.value && this.state.comments.value)) {
 			return (
@@ -207,8 +205,8 @@ class CommentsScreen extends React.Component<
 					{!this.props.article.value ? (
 						<p>Article not found.</p>
 					) : (
-							<p>Error loading comments.</p>
-						)}
+						<p>Error loading comments.</p>
+					)}
 				</InfoBox>
 			);
 		}

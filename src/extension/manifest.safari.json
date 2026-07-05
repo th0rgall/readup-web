@@ -1,7 +1,5 @@
 {
 	"background": {
-		"scripts": [
-			"./event-page/bundle.js"
-		]
+		"scripts": ["./event-page/bundle.js"]
 	}
 }

@@ -60,20 +60,20 @@ export default class StreakTimer extends React.PureComponent<
 			<div className="streak-timer_rs5zan">
 				{this.state.time
 					? Math.floor(this.state.time.length('hours')) +
-					  ':' +
-					  pad(
+						':' +
+						pad(
 							(Math.floor(this.state.time.length('minutes')) % 60).toString(),
 							'left',
 							'0',
 							2
-					  ) +
-					  ':' +
-					  pad(
+						) +
+						':' +
+						pad(
 							(Math.floor(this.state.time.length('seconds')) % 60).toString(),
 							'left',
 							'0',
 							2
-					  )
+						)
 					: null}
 			</div>
 		);

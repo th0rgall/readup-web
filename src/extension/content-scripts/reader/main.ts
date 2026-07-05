@@ -1,6 +1,8 @@
 import Page from '../../../common/reading/Page';
 import EventPageApi from './EventPageApi';
-import parseDocumentMetadata, { MetadataParseResult } from '../../../common/reading/parseDocumentMetadata';
+import parseDocumentMetadata, {
+	MetadataParseResult,
+} from '../../../common/reading/parseDocumentMetadata';
 import Reader from '../../../common/reading/Reader';
 import createPageParseResult from '../../../common/reading/createPageParseResult';
 import UserArticle from '../../../common/models/UserArticle';
@@ -22,9 +24,15 @@ import ScrollService from '../../../common/services/ScrollService';
 import UserAccount from '../../../common/models/UserAccount';
 import Post, { createCommentThread } from '../../../common/models/social/Post';
 import CommentThread from '../../../common/models/CommentThread';
-import DisplayPreference, { getClientDefaultDisplayPreference, DisplayTheme } from '../../../common/models/userAccounts/DisplayPreference';
+import DisplayPreference, {
+	getClientDefaultDisplayPreference,
+	DisplayTheme,
+} from '../../../common/models/userAccounts/DisplayPreference';
 import ShareChannel from '../../../common/sharing/ShareChannel';
-import { parseQueryString, authenticateQueryStringKey } from '../../../common/routing/queryString';
+import {
+	parseQueryString,
+	authenticateQueryStringKey,
+} from '../../../common/routing/queryString';
 import { ParserDocumentLocation } from '../../../common/ParserDocumentLocation';
 import { DeviceType } from '../../../common/DeviceType';
 import parseDocumentContent from '../../../common/contentParsing/parseDocumentContent';
@@ -62,9 +70,7 @@ import Fetchable from '../../../common/Fetchable';
 // our case is similar to
 // ensure the rest also respects this documentLocation
 
-const {
-	url
-} = parseQueryString(window.location.search);
+const { url } = parseQueryString(window.location.search);
 
 let documentLocation: ParserDocumentLocation = new URL(url);
 
@@ -100,45 +106,37 @@ function render(
 	>,
 	callback?: () => void
 ) {
-	Promise
-		.all([
-			new Promise(
-				resolve => {
-					ReactDOM.render(
-						React.createElement(ReaderUIEmbed, {
-							...(embedProps = {
-								...embedProps,
-								...props,
-							}),
-							article: {
-								isLoading: !article,
-								value: article,
-							},
-							displayPreference,
-							user,
-						}),
-						embedRootElement,
-						resolve
-					);
-				}
-			),
-			new Promise(
-				resolve => {
-					ReactDOM.render(
-						React.createElement(
-							ReaderReminder,
-							{
-								...reminderProps,
-								isActive: !user && !reminderState.isDismissed && !reminderState.isDisabled
-							}
-						),
-						reminderRootElement,
-						resolve
-					);
-				}
-			)
-		])
-		.then(callback);
+	Promise.all([
+		new Promise((resolve) => {
+			ReactDOM.render(
+				React.createElement(ReaderUIEmbed, {
+					...(embedProps = {
+						...embedProps,
+						...props,
+					}),
+					article: {
+						isLoading: !article,
+						value: article,
+					},
+					displayPreference,
+					user,
+				}),
+				embedRootElement,
+				resolve
+			);
+		}),
+		new Promise((resolve) => {
+			ReactDOM.render(
+				React.createElement(ReaderReminder, {
+					...reminderProps,
+					isActive:
+						!user && !reminderState.isDismissed && !reminderState.isDisabled,
+				}),
+				reminderRootElement,
+				resolve
+			);
+		}),
+	]).then(callback);
 }
 
 // user interface
@@ -391,14 +389,15 @@ let embedProps: Pick<
 	onDeleteComment: onDeleteComment,
 	onLinkAuthServiceAccount: onLinkAuthServiceAccount,
 	// Due to a bug in Safari it isn't possible to nav back from the reader page.
-	onNavBack: window.history.length > 1 ?
-		() => {
-			// TODO PROXY EXT: this depends on the reader being loaded
-			// in the same tab as where the article request happened
-			// In case of action button.
-			window.history.go(-1);
-		} :
-		null,
+	onNavBack:
+		window.history.length > 1
+			? () => {
+					// TODO PROXY EXT: this depends on the reader being loaded
+					// in the same tab as where the article request happened
+					// In case of action button.
+					window.history.go(-1);
+				}
+			: null,
 	onNavTo: handleLink,
 	onPostArticle,
 	onPostComment,
@@ -412,22 +411,26 @@ let embedRootElement: HTMLDivElement;
 // This is the props object and container element for the sign-in reminder react component.
 const reminderProps = {
 	onSignIn: () => {
-		openInNewTab(createUrl(window.reallyreadit.extension.config.webServer, null, { [authenticateQueryStringKey]: 'signIn' }))
+		openInNewTab(
+			createUrl(window.reallyreadit.extension.config.webServer, null, {
+				[authenticateQueryStringKey]: 'signIn',
+			})
+		);
 	},
 	onDismiss: async (disableReminder: boolean) => {
 		reminderState.isDismissed = true;
 		if (disableReminder) {
-			await chrome.storage.local.set({ 'disableSignInReminder': true });
+			await chrome.storage.local.set({ disableSignInReminder: true });
 			reminderState.isDisabled = true;
 		}
 		render();
-	}
+	},
 };
 let reminderState = {
 	// This is the in-memory ephemeral preference for this reader tab.
 	isDismissed: false,
 	// This is synced during initialization with the preference persisted to extension storage.
-	isDisabled: false
+	isDisabled: false,
 };
 let reminderRootElement: HTMLDivElement;
 
@@ -513,7 +516,10 @@ function updateDisplayPreference(preference: DisplayPreference | null) {
 	// Synchronize the display preference with the state in the URL.
 	const url = new URL(window.location.href);
 	if (preference) {
-		url.searchParams.set('theme', preference.theme === DisplayTheme.Light ? 'light' : 'dark');
+		url.searchParams.set(
+			'theme',
+			preference.theme === DisplayTheme.Light ? 'light' : 'dark'
+		);
 	} else {
 		url.searchParams.delete('theme');
 	}
@@ -626,9 +632,9 @@ function loadComments() {
 				},
 			});
 		})
-		.catch(reason => {
+		.catch((reason) => {
 			const comments: Fetchable<CommentThread[]> = {
-				isLoading: false
+				isLoading: false,
 			};
 			if (isHttpProblemDetails(reason) && reason.status === 404) {
 				comments.value = [];
@@ -702,9 +708,7 @@ async function fetchAndInjectArticle() {
 		}
 	}
 	while (deleteQueue.length) {
-		deleteQueue
-			.pop()
-			.remove();
+		deleteQueue.pop().remove();
 	}
 	const moveQueue = Array.from(doc.head.children);
 	while (moveQueue.length) {
@@ -863,7 +867,9 @@ async function initialize() {
 	// Sets the font and background color.
 	displayPreference = await eventPageApi.getDisplayPreferenceFromCache();
 	if (displayPreference == null) {
-		displayPreference = await eventPageApi.changeDisplayPreference(getClientDefaultDisplayPreference());
+		displayPreference = await eventPageApi.changeDisplayPreference(
+			getClientDefaultDisplayPreference()
+		);
 	}
 	updateDisplayPreference(displayPreference);
 
@@ -877,18 +883,16 @@ async function initialize() {
 	document.body.style.opacity = '1';
 
 	// Set up the comments loading observer. This should happen after the article text is fully rendered so that the observer doesn't fire immediately.
-	const embedElementObserver = new IntersectionObserver(
-		(entries, observer) => {
-			const entry = entries[0];
-			if (!entry) {
-				return;
-			}
-			if (entry.isIntersecting) {
-				observer.unobserve(entry.target);
-				loadComments();
-			}
+	const embedElementObserver = new IntersectionObserver((entries, observer) => {
+		const entry = entries[0];
+		if (!entry) {
+			return;
 		}
-	);
+		if (entry.isIntersecting) {
+			observer.unobserve(entry.target);
+			loadComments();
+		}
+	});
 	embedElementObserver.observe(embedRootElement);
 
 	// TODO EXT NOTE: web needed this, but native doesn't have

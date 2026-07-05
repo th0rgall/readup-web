@@ -42,7 +42,7 @@ export interface Props {
 	onShareViaChannel: (data: ShareChannelData) => void;
 	onToggleStar: () => Promise<void>;
 	showProgressBar?: boolean;
-	user: UserAccount | null
+	user: UserAccount | null;
 }
 export default class ReaderHeader extends React.Component<
 	Props,
@@ -91,7 +91,7 @@ export default class ReaderHeader extends React.Component<
 							<Star
 								starred={!!this.props.article.value.dateStarred}
 								busy={this.state.isStarring}
-								look='action'
+								look="action"
 								onClick={this._toggleStar}
 							/>
 						</div>
@@ -122,7 +122,7 @@ export default class ReaderHeader extends React.Component<
 					isHidden={this.props.isHidden}
 					onChangeDisplayPreference={this.props.onChangeDisplayPreference}
 				/>
-				{this.props.user ?
+				{this.props.user ? (
 					<>
 						<div className="spacer"></div>
 						<ReportWidget
@@ -130,8 +130,8 @@ export default class ReaderHeader extends React.Component<
 							isHidden={this.props.isHidden}
 							onReportArticleIssue={this.props.onReportArticleIssue}
 						/>
-					</> :
-					null}
+					</>
+				) : null}
 				{this.props.showProgressBar && this.props.user ? (
 					<>
 						<div className="spacer"></div>

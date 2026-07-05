@@ -130,18 +130,18 @@ class MyFeedScreen extends AbstractFollowable<Props, State> {
 	};
 	constructor(props: Props) {
 		super(props);
-		const posts = props.userAccount ?
-			this.fetchPosts(1) :
-			{
-				isLoading: false,
-				value: {
-					items: [] as Post[],
-					totalCount: 0,
-					pageNumber: 0,
-					pageSize: 0,
-					pageCount: 0
-				}
-			};
+		const posts = props.userAccount
+			? this.fetchPosts(1)
+			: {
+					isLoading: false,
+					value: {
+						items: [] as Post[],
+						totalCount: 0,
+						pageNumber: 0,
+						pageSize: 0,
+						pageCount: 0,
+					},
+				};
 		this.state = {
 			isLoadingNewItems: false,
 			isScreenLoading: posts.isLoading,
@@ -235,15 +235,14 @@ class MyFeedScreen extends AbstractFollowable<Props, State> {
 			return (
 				<InfoBox style="normal">
 					<p>
-						<Link onClick={this._openSignInPrompt}>Log in</Link> to follow other readers.
+						<Link onClick={this._openSignInPrompt}>Log in</Link> to follow other
+						readers.
 					</p>
 				</InfoBox>
 			);
 		}
 		if (this.state.isScreenLoading) {
-			return (
-				<LoadingOverlay />
-			);
+			return <LoadingOverlay />;
 		}
 		return (
 			<div className="my-feed-screen_921ddo">
@@ -268,9 +267,7 @@ class MyFeedScreen extends AbstractFollowable<Props, State> {
 								text={this._getFolloweesText()}
 							/>
 						) : (
-							<div className="following-count">
-								{this._getFolloweesText()}
-							</div>
+							<div className="following-count">{this._getFolloweesText()}</div>
 						)}{' '}
 						|{' '}
 						{this.props.profile.value.followerCount ? (
@@ -284,9 +281,7 @@ class MyFeedScreen extends AbstractFollowable<Props, State> {
 								text={this._getFollowersText()}
 							/>
 						) : (
-							<div className="following-count">
-								{this._getFollowersText()}
-							</div>
+							<div className="following-count">{this._getFollowersText()}</div>
 						)}
 					</div>
 				)}
@@ -329,8 +324,8 @@ class MyFeedScreen extends AbstractFollowable<Props, State> {
 						<StickyNote>
 							<strong>Follow readers who interest you.</strong>
 							<span>
-								Their posts will appear here, as well as posts from people
-								who commented on articles that you read.
+								Their posts will appear here, as well as posts from people who
+								commented on articles that you read.
 							</span>
 						</StickyNote>
 					</CenteringContainer>
@@ -380,30 +375,30 @@ export default function createMyFeedScreenFactory<TScreenKey>(
 	};
 	return {
 		create: (id: number, location: RouteLocation, sharedState: SharedState) => {
-			const profile = sharedState.user ?
-				deps.onGetProfile(
-					{
-						userName: sharedState.user.name,
-					},
-					(result) => {
-						deps.onSetScreenState(
-							id,
-							createNewScreenState(result, sharedState.user)
-						);
-					}
-				) :
-				{
-					// If a user signs in the base class will reload the profile so we should be in a loading state until that request finishes.
-					isLoading: true,
-					value: null
-				};
+			const profile = sharedState.user
+				? deps.onGetProfile(
+						{
+							userName: sharedState.user.name,
+						},
+						(result) => {
+							deps.onSetScreenState(
+								id,
+								createNewScreenState(result, sharedState.user)
+							);
+						}
+					)
+				: {
+						// If a user signs in the base class will reload the profile so we should be in a loading state until that request finishes.
+						isLoading: true,
+						value: null,
+					};
 			return {
 				id,
 				componentState: profile,
 				key,
 				location,
 				title: {
-					default: 'My Feed'
+					default: 'My Feed',
 				},
 			};
 		},

@@ -158,9 +158,7 @@ class AuthorScreen extends React.Component<Props, State> {
 	}
 	public render() {
 		if (this.state.isScreenLoading) {
-			return (
-				<LoadingOverlay />
-			);
+			return <LoadingOverlay />;
 		}
 		if (!this.props.profile.value) {
 			return (
@@ -252,17 +250,17 @@ function getSlug(location: RouteLocation) {
 function createTitle(profile: Fetchable<AuthorProfile>) {
 	if (profile.isLoading) {
 		return {
-			default: 'Loading...'
+			default: 'Loading...',
 		};
 	}
 	if (!profile.value) {
 		return {
-			default: 'Author not found'
+			default: 'Author not found',
 		};
 	}
 	return {
 		default: 'Writer',
-		seo: `${profile.value.name} • Readup`
+		seo: `${profile.value.name} • Readup`,
 	};
 }
 export default function createScreenFactory<TScreenKey>(

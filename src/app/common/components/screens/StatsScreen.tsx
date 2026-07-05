@@ -72,12 +72,13 @@ function mapData(
 				timeWindow === ReadingTimeTotalsTimeWindow.PastWeek
 					? 'ccc'
 					: timeWindow === ReadingTimeTotalsTimeWindow.PastMonth
-					? 'L/d'
-					: DateTime.fromISO(stats.value.rows[0].date).year ===
-					  DateTime.fromISO(stats.value.rows[stats.value.rows.length - 1].date)
-							.year
-					? 'LLL'
-					: 'LLL yy';
+						? 'L/d'
+						: DateTime.fromISO(stats.value.rows[0].date).year ===
+								DateTime.fromISO(
+									stats.value.rows[stats.value.rows.length - 1].date
+								).year
+							? 'LLL'
+							: 'LLL yy';
 		value = {
 			dataset: stats.value.rows.map((row) => ({
 				xLabel: DateTime.fromISO(row.date).toFormat(dateFormat),
@@ -171,9 +172,7 @@ class StatsScreen extends React.Component<Props, State> {
 	}
 	public render() {
 		if (!this.state.componentDidMount || this.state.isScreenLoading) {
-			return (
-				<LoadingOverlay />
-			);
+			return <LoadingOverlay />;
 		}
 		return (
 			<div className="stats-screen_mqbxl8">
@@ -261,7 +260,7 @@ export function createScreenFactory<TScreenKey>(key: TScreenKey, deps: Props) {
 			key,
 			location,
 			title: {
-				default: 'My Stats'
+				default: 'My Stats',
 			},
 		}),
 		render: () => <StatsScreen {...deps} />,

@@ -139,10 +139,10 @@ export default class CommentRevisionComposer extends React.PureComponent<
 								this.state.isPosting
 									? 'busy'
 									: this.state.timeRemaining.seconds > 0 &&
-									  trimmedText &&
-									  trimmedText !== this.props.comment.text
-									? 'normal'
-									: 'disabled'
+											trimmedText &&
+											trimmedText !== this.props.comment.text
+										? 'normal'
+										: 'disabled'
 							}
 							onClick={this._postRevision}
 						/>

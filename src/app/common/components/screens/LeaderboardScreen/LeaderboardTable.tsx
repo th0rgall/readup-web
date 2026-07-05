@@ -17,10 +17,7 @@ interface Row {
 	name: React.ReactNode;
 	score: string;
 }
-export default (props: {
-	overflowLimit?: number;
-	rows: Row[];
-}) => (
+export default (props: { overflowLimit?: number; rows: Row[] }) => (
 	<div
 		className={classNames('leaderboard-table_2664hr', {
 			'fixed-height': props.overflowLimit != null,

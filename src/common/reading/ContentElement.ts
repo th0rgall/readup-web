@@ -243,9 +243,7 @@ export default class ContentElement {
 	}
 	public removeVisualDebuggingElements() {
 		while (this._debugElements.length) {
-			this._debugElements
-				.pop()
-				.remove();
+			this._debugElements.pop().remove();
 		}
 	}
 	public isReadable() {

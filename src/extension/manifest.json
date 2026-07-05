@@ -27,9 +27,7 @@
 	"content_scripts": [
 		{
 			"matches": [],
-			"js": [
-				"./content-scripts/web-app/bundle.js"
-			]
+			"js": ["./content-scripts/web-app/bundle.js"]
 		}
 	],
 	"web_accessible_resources": [
@@ -49,25 +47,15 @@
 				"content-scripts/ui/images/logo-white.svg",
 				"options-page/bundle.css"
 			],
-			"matches": [
-				"http://*/*",
-				"https://*/*"
-			]
+			"matches": ["http://*/*", "https://*/*"]
 		}
 	],
 	"options_ui": {
 		"page": "options-page/index.html",
 		"open_in_tab": true
 	},
-	"permissions": [
-		"cookies",
-		"scripting",
-		"storage",
-		"declarativeNetRequest"
-	],
-	"host_permissions": [
-		"<all_urls>"
-	],
+	"permissions": ["cookies", "scripting", "storage", "declarativeNetRequest"],
+	"host_permissions": ["<all_urls>"],
 	"declarative_net_request": {
 		"rule_resources": [
 			{

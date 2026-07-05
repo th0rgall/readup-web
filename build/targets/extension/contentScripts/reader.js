@@ -60,125 +60,129 @@ const svgInliningTemplate = `
 // This build builds a "HTML template" (html.js) that contains the SVG icons.
 // Note: templates/html.scss is not picked up here, but it is included in the style inline
 // build.
-const createHtmlTemplateBuild = params => createBuild({
-	onBuildComplete: (buildInfo, resolve) => {
-		if (buildInfo.build === 'webpack') {
-			const template = path.join(buildInfo.outPath, 'html.js');
-			// The output of the htmlTemplate bundle is assigned to the global variable 'html'
-			// when executed with eval() like below.
-			// See the execution example in https://webpack.js.org/configuration/output/#outputlibrary
-			eval(fs.readFileSync(template).toString());
-			fs.writeFileSync(
-				path.join(buildInfo.outPath, 'svgs.html'),
-				html.svgTemplates.default
-			);
-			fs.unlinkSync(template);
-			params.onBuildComplete(buildInfo, resolve);
-		}
-	},
-	path: path.posix.join(params.path, targetPath),
-	webpack: {
-		entry: path.posix.join(
-			project.srcDir,
-			'extension/content-scripts/reader/templates/html.ts'
-		),
-		fileName: 'html.js',
-		minify: false,
-		// https://webpack.js.org/configuration/output/#outputlibraryname
-		outputLibrary: 'html',
-		sourceMaps: false,
-	},
-});
-
-const createContentScriptBuild = params => createBuild({
-	onBuildComplete: (function () {
-		const completedBuilds = new Set();
-		return (buildInfo, resolve) => {
-			completedBuilds.add(buildInfo.build);
-			if (completedBuilds.has('scss') && completedBuilds.has('webpack')) {
-				// build the html template
-				createHtmlTemplateBuild(params).build(buildInfo.env).then(() => {
-					// concat the inline CSS injector and SVG injectors
-					// into to the built js bundle
-					const jsBundleFilePath = path.join(
-						buildInfo.outPath,
-						jsBundleFileName
-					);
-					const styleInjectorJs = styleInliningTemplate.replace(
-						'{CSS_BUNDLE}',
-						fs
-							.readFileSync(path.join(buildInfo.outPath, 'bundle.css'))
-							.toString()
-							.replace(/`/g, '\\`')
-						// In contrast to the native reader, we're not base64 encoding fonts here
-						// we load them from the extension's static files;
-						// extension/content-scripts/ui/fonts
-					);
-					fs.writeFileSync(
-						jsBundleFilePath,
-						fs
-							.readFileSync(jsBundleFilePath)
-							.toString()
-							.concat(
-								'\n',
-								styleInjectorJs,
-								'\n',
-								svgInliningTemplate.replace(
-									'{SVG_SYMBOLS}',
-									fs
-										.readFileSync(path.join(buildInfo.outPath, 'svgs.html'))
-										.toString()
-								)
-							)
-					);
-					// cleanup
-					del([
-						// This is a hack to not delete the bundle.css while developing
-						// A watcher could call this onBuildComplete without rebuilding the styles
-						// (when they didn't change), leading to missing inputs for the onBuildComplete.
-						...(buildInfo.env !== project.env.dev
-							? [`${buildInfo.outPath}/bundle.css*`]
-							: []),
-					]).then(() => { params.onBuildComplete(buildInfo, resolve); });
-				});
-			} else {
+const createHtmlTemplateBuild = (params) =>
+	createBuild({
+		onBuildComplete: (buildInfo, resolve) => {
+			if (buildInfo.build === 'webpack') {
+				const template = path.join(buildInfo.outPath, 'html.js');
+				// The output of the htmlTemplate bundle is assigned to the global variable 'html'
+				// when executed with eval() like below.
+				// See the execution example in https://webpack.js.org/configuration/output/#outputlibrary
+				eval(fs.readFileSync(template).toString());
+				fs.writeFileSync(
+					path.join(buildInfo.outPath, 'svgs.html'),
+					html.svgTemplates.default
+				);
+				fs.unlinkSync(template);
 				params.onBuildComplete(buildInfo, resolve);
 			}
-		};
-	})(),
-	scss: {
-		appConfig: {
-			path: appConfigPath,
 		},
-		// fileName: `bundle-${package['it.reallyread'].version.app}.css`,
-		// how to get access to the version inside the content script?
-		// fileName: `bundle.css`,
-		files: [
-			`${project.srcDir}/common/components/**/*.{css,scss}`,
-			`${project.srcDir}/common/styles/reset.css`,
-			`${project.srcDir}/common/reader-app/**/*.{css,scss}`,
-			`${project.srcDir}/extension/content-scripts/reader/**/*.{css,scss}`,
+		path: path.posix.join(params.path, targetPath),
+		webpack: {
+			entry: path.posix.join(
+				project.srcDir,
+				'extension/content-scripts/reader/templates/html.ts'
+			),
+			fileName: 'html.js',
+			minify: false,
+			// https://webpack.js.org/configuration/output/#outputlibraryname
+			outputLibrary: 'html',
+			sourceMaps: false,
+		},
+	});
+
+const createContentScriptBuild = (params) =>
+	createBuild({
+		onBuildComplete: (function () {
+			const completedBuilds = new Set();
+			return (buildInfo, resolve) => {
+				completedBuilds.add(buildInfo.build);
+				if (completedBuilds.has('scss') && completedBuilds.has('webpack')) {
+					// build the html template
+					createHtmlTemplateBuild(params)
+						.build(buildInfo.env)
+						.then(() => {
+							// concat the inline CSS injector and SVG injectors
+							// into to the built js bundle
+							const jsBundleFilePath = path.join(
+								buildInfo.outPath,
+								jsBundleFileName
+							);
+							const styleInjectorJs = styleInliningTemplate.replace(
+								'{CSS_BUNDLE}',
+								fs
+									.readFileSync(path.join(buildInfo.outPath, 'bundle.css'))
+									.toString()
+									.replace(/`/g, '\\`')
+								// In contrast to the native reader, we're not base64 encoding fonts here
+								// we load them from the extension's static files;
+								// extension/content-scripts/ui/fonts
+							);
+							fs.writeFileSync(
+								jsBundleFilePath,
+								fs
+									.readFileSync(jsBundleFilePath)
+									.toString()
+									.concat(
+										'\n',
+										styleInjectorJs,
+										'\n',
+										svgInliningTemplate.replace(
+											'{SVG_SYMBOLS}',
+											fs
+												.readFileSync(path.join(buildInfo.outPath, 'svgs.html'))
+												.toString()
+										)
+									)
+							);
+							// cleanup
+							del([
+								// This is a hack to not delete the bundle.css while developing
+								// A watcher could call this onBuildComplete without rebuilding the styles
+								// (when they didn't change), leading to missing inputs for the onBuildComplete.
+								...(buildInfo.env !== project.env.dev
+									? [`${buildInfo.outPath}/bundle.css*`]
+									: []),
+							]).then(() => {
+								params.onBuildComplete(buildInfo, resolve);
+							});
+						});
+				} else {
+					params.onBuildComplete(buildInfo, resolve);
+				}
+			};
+		})(),
+		scss: {
+			appConfig: {
+				path: appConfigPath,
+			},
+			// fileName: `bundle-${package['it.reallyread'].version.app}.css`,
+			// how to get access to the version inside the content script?
+			// fileName: `bundle.css`,
+			files: [
+				`${project.srcDir}/common/components/**/*.{css,scss}`,
+				`${project.srcDir}/common/styles/reset.css`,
+				`${project.srcDir}/common/reader-app/**/*.{css,scss}`,
+				`${project.srcDir}/extension/content-scripts/reader/**/*.{css,scss}`,
+			],
+		},
+		webpack: {
+			appConfig: {
+				path: appConfigPath,
+				key: 'window.reallyreadit.extension.config',
+			},
+			entry: path.posix.join(
+				project.srcDir,
+				'extension/content-scripts/reader/main.ts'
+			),
+		},
+		staticAssets: [
+			{
+				base: `${project.srcDir}/extension/content-scripts/reader`,
+				src: [`${project.srcDir}/extension/content-scripts/reader/theme.js`],
+			},
 		],
-	},
-	webpack: {
-		appConfig: {
-			path: appConfigPath,
-			key: 'window.reallyreadit.extension.config',
-		},
-		entry: path.posix.join(
-			project.srcDir,
-			'extension/content-scripts/reader/main.ts'
-		),
-	},
-	staticAssets: [
-		{
-			base: `${project.srcDir}/extension/content-scripts/reader`,
-			src: [
-				`${project.srcDir}/extension/content-scripts/reader/theme.js`,
-			]
-		},
-	],
-	path: path.posix.join(params.path, targetPath),
-});
+		path: path.posix.join(params.path, targetPath),
+	});
 
 module.exports = createContentScriptBuild;

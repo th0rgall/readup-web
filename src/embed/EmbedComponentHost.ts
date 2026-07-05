@@ -13,7 +13,7 @@ import ComponentHost from '../common/shadowDom/ComponentHost';
 
 export default abstract class EmbedComponentHost<
 	Services,
-	State
+	State,
 > extends ComponentHost<Services, State> {
 	protected getStylesheetUrl() {
 		return createUrl(

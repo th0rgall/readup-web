@@ -26,7 +26,7 @@ export default abstract class FieldsetDialog<
 	T,
 	P,
 	S extends Partial<State>,
-	Error = string[]
+	Error = string[],
 > extends React.PureComponent<P & Props, S> {
 	private readonly _className: string;
 	private readonly _title: string;

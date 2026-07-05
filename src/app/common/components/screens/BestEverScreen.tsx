@@ -142,9 +142,7 @@ export class BestEverScreen extends React.Component<Props, State> {
 	}
 	public render() {
 		if (this.state.isScreenLoading) {
-			return (
-				<LoadingOverlay />
-			);
+			return <LoadingOverlay />;
 		}
 		return (
 			<div className="best-ever-screen_bmdeo1">
@@ -154,32 +152,28 @@ export class BestEverScreen extends React.Component<Props, State> {
 				) : (
 					<>
 						<List>
-							{this.state.communityReads.value.articles.items.map(
-								(article) => (
-									<li key={article.id}>
-										<ArticleDetails
-											article={article}
-											deviceType={this.props.deviceType}
-											onCreateAbsoluteUrl={this.props.onCreateAbsoluteUrl}
-											onNavTo={this.props.onNavTo}
-											onPost={this.props.onPostArticle}
-											onRateArticle={this.props.onRateArticle}
-											onRead={this.props.onReadArticle}
-											onShare={this.props.onShare}
-											onShareViaChannel={this.props.onShareViaChannel}
-											onToggleStar={this.props.onToggleArticleStar}
-											onViewComments={this.props.onViewComments}
-											onViewProfile={this.props.onViewProfile}
-											user={this.props.user}
-										/>
-									</li>
-								)
-							)}
+							{this.state.communityReads.value.articles.items.map((article) => (
+								<li key={article.id}>
+									<ArticleDetails
+										article={article}
+										deviceType={this.props.deviceType}
+										onCreateAbsoluteUrl={this.props.onCreateAbsoluteUrl}
+										onNavTo={this.props.onNavTo}
+										onPost={this.props.onPostArticle}
+										onRateArticle={this.props.onRateArticle}
+										onRead={this.props.onReadArticle}
+										onShare={this.props.onShare}
+										onShareViaChannel={this.props.onShareViaChannel}
+										onToggleStar={this.props.onToggleArticleStar}
+										onViewComments={this.props.onViewComments}
+										onViewProfile={this.props.onViewProfile}
+										user={this.props.user}
+									/>
+								</li>
+							))}
 						</List>
 						<PageSelector
-							pageNumber={
-								this.state.communityReads.value.articles.pageNumber
-							}
+							pageNumber={this.state.communityReads.value.articles.pageNumber}
 							pageCount={this.state.communityReads.value.articles.pageCount}
 							onChange={this._changePageNumber}
 						/>
@@ -200,7 +194,7 @@ export default function createBestEverScreenFactory<TScreenKey>(
 			key,
 			location,
 			title: {
-				default: 'Top of all time'
+				default: 'Top of all time',
 			},
 		}),
 		render: (state: Screen, sharedState: SharedState) => (

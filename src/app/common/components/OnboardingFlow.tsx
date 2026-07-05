@@ -23,12 +23,12 @@ import CreateAuthServiceAccountStep, {
 	Form as CreateAuthServiceAccountForm,
 } from '../../../common/components/BrowserOnboardingFlow/CreateAuthServiceAccountStep';
 import ResetPasswordStep from './OnboardingFlow/ResetPasswordStep';
-import Flow, {
-	BaseProps,
-} from '../../../common/components/Flow';
+import Flow, { BaseProps } from '../../../common/components/Flow';
 import { Intent } from '../../../common/components/Toaster';
 import AuthServiceProvider from '../../../common/models/auth/AuthServiceProvider';
-import AuthServiceCredentialAuthResponse, { isAuthServiceCredentialAuthTokenResponse } from '../../../common/models/auth/AuthServiceCredentialAuthResponse';
+import AuthServiceCredentialAuthResponse, {
+	isAuthServiceCredentialAuthTokenResponse,
+} from '../../../common/models/auth/AuthServiceCredentialAuthResponse';
 
 export enum Step {
 	CreateAccount,
@@ -66,7 +66,10 @@ type ResetPasswordProps = CommonProps & {
 	passwordResetEmail: string;
 	passwordResetToken: string;
 };
-export type Props = AuthServiceTokenProps | AuthenticationProps | ResetPasswordProps;
+export type Props =
+	| AuthServiceTokenProps
+	| AuthenticationProps
+	| ResetPasswordProps;
 function isAuthServiceTokenProps(props: Props): props is AuthServiceTokenProps {
 	return 'authServiceToken' in props;
 }
@@ -123,7 +126,9 @@ export default class OnboardingFlow extends Flow<Props> {
 		provider: AuthServiceProvider,
 		analyticsAction: string
 	) => {
-		let onSignIn: (analyticsAction: string) => Promise<AuthServiceCredentialAuthResponse>;
+		let onSignIn: (
+			analyticsAction: string
+		) => Promise<AuthServiceCredentialAuthResponse>;
 		switch (provider) {
 			case AuthServiceProvider.Apple:
 				onSignIn = this.props.onSignInWithApple;
@@ -134,7 +139,7 @@ export default class OnboardingFlow extends Flow<Props> {
 			default:
 				throw new Error('Unexpected auth service provider.');
 		}
-		return onSignIn(analyticsAction).then(res => {
+		return onSignIn(analyticsAction).then((res) => {
 			if (isAuthServiceCredentialAuthTokenResponse(res)) {
 				this._authServiceToken = res.authServiceToken;
 				this.goToStep(Step.CreateAuthServiceAccount);
@@ -214,7 +219,7 @@ export default class OnboardingFlow extends Flow<Props> {
 		}
 		this.state = {
 			...this.state,
-			step
+			step,
 		};
 	}
 	protected getStepRenderer(step: Step) {

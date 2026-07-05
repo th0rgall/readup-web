@@ -18,9 +18,7 @@ export enum State {
 	Saving,
 	Saved,
 }
-export default (props: {
-	state: State;
-}) =>
+export default (props: { state: State }) =>
 	props.state === State.Saving ? (
 		<SpinnerIcon className="save-indicator_5lgdsz" />
 	) : (

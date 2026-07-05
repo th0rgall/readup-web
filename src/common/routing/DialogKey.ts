@@ -12,6 +12,6 @@ enum DialogKey {
 	Authenticate,
 	CreateAuthServiceAccount,
 	ExtensionInstalled,
-	ResetPassword
+	ResetPassword,
 }
 export default DialogKey;

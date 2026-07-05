@@ -92,9 +92,7 @@ import { AuthorEmailVerificationRequest } from '../../../common/models/userAccou
 import { ArticleStarredEvent } from '../AppApi';
 import { AuthorUserAccountAssignmentRequest } from '../../../common/models/authors/AuthorUserAccountAssignment';
 import { ScreenTitle } from '../../../common/ScreenTitle';
-import OnboardingFlow, {
-	Step as OnboardingStep,
-} from './OnboardingFlow';
+import OnboardingFlow, { Step as OnboardingStep } from './OnboardingFlow';
 import AuthServiceAccountForm from '../../../common/models/userAccounts/AuthServiceAccountForm';
 import AuthServiceCredentialAuthResponse from '../../../common/models/auth/AuthServiceCredentialAuthResponse';
 import SignInForm from '../../../common/models/userAccounts/SignInForm';
@@ -177,7 +175,10 @@ export type State = {
 	user: UserAccount | null;
 } & ToasterState &
 	DialogServiceState;
-export type SharedState = Pick<State, 'displayTheme' | 'showTrackingAnimationPrompt' | 'user'>;
+export type SharedState = Pick<
+	State,
+	'displayTheme' | 'showTrackingAnimationPrompt' | 'user'
+>;
 export type Events = {
 	articleUpdated: ArticleUpdatedEvent;
 	articlePosted: Post;
@@ -192,7 +193,7 @@ export default abstract class Root<
 	TProps extends Props,
 	TState extends State,
 	TSharedState extends SharedState,
-	TEvents extends Events
+	TEvents extends Events,
 > extends React.Component<TProps, TState> {
 	private readonly _asyncTracker = new AsyncTracker();
 	private readonly _autoFocusInputs: boolean;
@@ -354,7 +355,12 @@ export default abstract class Root<
 		[DialogKey.Authenticate]: (location, sharedState) => (
 			<OnboardingFlow
 				analyticsAction="authenticateQueryString"
-				initialAuthenticationStep={parseQueryString(location.queryString)[authenticateQueryStringKey] === 'signIn' ? OnboardingStep.SignIn : OnboardingStep.CreateAccount}
+				initialAuthenticationStep={
+					parseQueryString(location.queryString)[authenticateQueryStringKey] ===
+					'signIn'
+						? OnboardingStep.SignIn
+						: OnboardingStep.CreateAccount
+				}
 				captcha={this.props.captcha}
 				onClose={this._dialog.closeDialog}
 				onCreateAccount={this._createAccount}
@@ -367,7 +373,7 @@ export default abstract class Root<
 				onSignInWithTwitter={this._signInWithTwitter}
 				user={sharedState.user}
 			/>
-		)
+		),
 	};
 
 	// dialogs
@@ -580,47 +586,45 @@ export default abstract class Root<
 	});
 
 	// user account
-	protected readonly _beginOnboardingAtCreateAccount = (analyticsAction: string) => {
-		this._dialog.openDialog(
-			sharedState => (
-				<OnboardingFlow
-					analyticsAction={analyticsAction}
-					initialAuthenticationStep={OnboardingStep.CreateAccount}
-					captcha={this.props.captcha}
-					onClose={this._dialog.closeDialog}
-					onCreateAccount={this._createAccount}
-					onCreateAuthServiceAccount={this._createAuthServiceAccount}
-					onRequestPasswordReset={this.props.serverApi.requestPasswordReset}
-					onResetPassword={this._resetPassword}
-					onShowToast={this._toaster.addToast}
-					onSignIn={this._signIn}
-					onSignInWithApple={this._signInWithApple}
-					onSignInWithTwitter={this._signInWithTwitter}
-					user={sharedState.user}
-				/>
-			)
-		);
+	protected readonly _beginOnboardingAtCreateAccount = (
+		analyticsAction: string
+	) => {
+		this._dialog.openDialog((sharedState) => (
+			<OnboardingFlow
+				analyticsAction={analyticsAction}
+				initialAuthenticationStep={OnboardingStep.CreateAccount}
+				captcha={this.props.captcha}
+				onClose={this._dialog.closeDialog}
+				onCreateAccount={this._createAccount}
+				onCreateAuthServiceAccount={this._createAuthServiceAccount}
+				onRequestPasswordReset={this.props.serverApi.requestPasswordReset}
+				onResetPassword={this._resetPassword}
+				onShowToast={this._toaster.addToast}
+				onSignIn={this._signIn}
+				onSignInWithApple={this._signInWithApple}
+				onSignInWithTwitter={this._signInWithTwitter}
+				user={sharedState.user}
+			/>
+		));
 	};
 	protected readonly _beginOnboardingAtSignIn = (analyticsAction: string) => {
-		this._dialog.openDialog(
-			sharedState => (
-				<OnboardingFlow
-					analyticsAction={analyticsAction}
-					initialAuthenticationStep={OnboardingStep.SignIn}
-					captcha={this.props.captcha}
-					onClose={this._dialog.closeDialog}
-					onCreateAccount={this._createAccount}
-					onCreateAuthServiceAccount={this._createAuthServiceAccount}
-					onRequestPasswordReset={this.props.serverApi.requestPasswordReset}
-					onResetPassword={this._resetPassword}
-					onShowToast={this._toaster.addToast}
-					onSignIn={this._signIn}
-					onSignInWithApple={this._signInWithApple}
-					onSignInWithTwitter={this._signInWithTwitter}
-					user={sharedState.user}
-				/>
-			)
-		);
+		this._dialog.openDialog((sharedState) => (
+			<OnboardingFlow
+				analyticsAction={analyticsAction}
+				initialAuthenticationStep={OnboardingStep.SignIn}
+				captcha={this.props.captcha}
+				onClose={this._dialog.closeDialog}
+				onCreateAccount={this._createAccount}
+				onCreateAuthServiceAccount={this._createAuthServiceAccount}
+				onRequestPasswordReset={this.props.serverApi.requestPasswordReset}
+				onResetPassword={this._resetPassword}
+				onShowToast={this._toaster.addToast}
+				onSignIn={this._signIn}
+				onSignInWithApple={this._signInWithApple}
+				onSignInWithTwitter={this._signInWithTwitter}
+				user={sharedState.user}
+			/>
+		));
 	};
 	protected readonly _changeDisplayPreference = (
 		preference: DisplayPreference
@@ -744,39 +748,44 @@ export default abstract class Root<
 	protected readonly _showTrackingAnimation = (fromPrompt: boolean) => {
 		this._dialog.openDialog(
 			<TrackingAnimationDialog
-				onClose={
-					async () => {
-						if (!fromPrompt) {
-							this._dialog.closeDialog();
-							return;
-						}
-						this.setState({
-							showTrackingAnimationPrompt: false
-						}, () => {
-							this._dialog.closeDialog();
-						});
-						if (this.state.user) {
-							if (!this.state.user.dateOrientationCompleted) {
-								try {
-									await this.props.serverApi.registerOrientationCompletion();
-								} catch {
-									// Non-critical error.
-								}
-							}
-						} else if (!Cookies.get(hideTrackingAnimationPromptCookieKey)) {
-							Cookies.set(hideTrackingAnimationPromptCookieKey, 'true', {
-								domain: '.' + this.props.webServerEndpoint.host,
-								sameSite: 'none',
-								secure: this.props.webServerEndpoint.protocol === 'https',
-								expires: 365
-							});
-						}
+				onClose={async () => {
+					if (!fromPrompt) {
+						this._dialog.closeDialog();
+						return;
 					}
-				}
+					this.setState(
+						{
+							showTrackingAnimationPrompt: false,
+						},
+						() => {
+							this._dialog.closeDialog();
+						}
+					);
+					if (this.state.user) {
+						if (!this.state.user.dateOrientationCompleted) {
+							try {
+								await this.props.serverApi.registerOrientationCompletion();
+							} catch {
+								// Non-critical error.
+							}
+						}
+					} else if (!Cookies.get(hideTrackingAnimationPromptCookieKey)) {
+						Cookies.set(hideTrackingAnimationPromptCookieKey, 'true', {
+							domain: '.' + this.props.webServerEndpoint.host,
+							sameSite: 'none',
+							secure: this.props.webServerEndpoint.protocol === 'https',
+							expires: 365,
+						});
+					}
+				}}
 			/>
 		);
 	};
-	protected readonly _signIn = (form: Pick<SignInForm, 'authServiceToken' | 'email' | 'password'> & { analyticsAction: string }) => {
+	protected readonly _signIn = (
+		form: Pick<SignInForm, 'authServiceToken' | 'email' | 'password'> & {
+			analyticsAction: string;
+		}
+	) => {
 		return this.props.serverApi
 			.signIn({
 				...form,
@@ -790,8 +799,12 @@ export default abstract class Root<
 				);
 			});
 	};
-	protected abstract readonly _signInWithApple: (analyticsAction: string) => Promise<AuthServiceCredentialAuthResponse>;
-	protected abstract readonly _signInWithTwitter: (analyticsAction: string) => Promise<AuthServiceCredentialAuthResponse>;
+	protected abstract readonly _signInWithApple: (
+		analyticsAction: string
+	) => Promise<AuthServiceCredentialAuthResponse>;
+	protected abstract readonly _signInWithTwitter: (
+		analyticsAction: string
+	) => Promise<AuthServiceCredentialAuthResponse>;
 	protected readonly _signOut = () => {
 		const pushDeviceForm = this.getPushDeviceForm();
 		return this.props.serverApi
@@ -938,9 +951,9 @@ export default abstract class Root<
 				{
 					...(supplementaryState as State),
 					displayTheme: userProfile?.displayPreference.theme,
-					showTrackingAnimationPrompt: userProfile ?
-						!userProfile.userAccount.dateOrientationCompleted :
-						!Cookies.get(hideTrackingAnimationPromptCookieKey),
+					showTrackingAnimationPrompt: userProfile
+						? !userProfile.userAccount.dateOrientationCompleted
+						: !Cookies.get(hideTrackingAnimationPromptCookieKey),
 					user: userProfile?.userAccount,
 				},
 				() => {

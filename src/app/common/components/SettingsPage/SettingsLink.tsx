@@ -30,7 +30,7 @@ const SettingsLink = (props: {
 					<Icon name={props.iconName} />
 					<div className="content">{props.children}</div>
 				</div>
-				<Icon name='chevron-right' />
+				<Icon name="chevron-right" />
 			</div>
 		</ContentBox>
 	);

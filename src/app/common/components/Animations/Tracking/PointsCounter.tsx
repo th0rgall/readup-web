@@ -23,9 +23,7 @@ function renderDigit() {
 		</ol>
 	);
 }
-export default (props: {
-	playState: AnimationPlayState;
-}) => (
+export default (props: { playState: AnimationPlayState }) => (
 	<div className={classNames('points-counter_bsm3lr', props.playState)}>
 		{renderDigit()}
 		{renderDigit()}

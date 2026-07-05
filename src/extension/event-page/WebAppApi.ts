@@ -85,7 +85,7 @@ export default class WebAppApi {
 		return (result['webAppTabs'] || []) as number[];
 	}
 	private async setTabIds(tabIds: number[]) {
-		await chrome.storage.local.set({ 'webAppTabs': tabIds });
+		await chrome.storage.local.set({ webAppTabs: tabIds });
 	}
 	private async addTab(id: number) {
 		const tabIds = await this.getTabIds();
@@ -113,7 +113,7 @@ export default class WebAppApi {
 	private async removeTab(id: number) {
 		const tabIds = await this.getTabIds();
 		if (tabIds.includes(id)) {
-			await this.setTabIds(tabIds.filter(existingId => existingId !== id));
+			await this.setTabIds(tabIds.filter((existingId) => existingId !== id));
 		}
 	}
 	public async articlePosted(post: Post) {

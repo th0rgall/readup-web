@@ -26,7 +26,7 @@ export function mapAppResult<
 	TSuccess,
 	TFailure,
 	TMappedSuccess,
-	TMappedFailure
+	TMappedFailure,
 >(
 	result: Result<TSuccess, TFailure>,
 	success: (result: TSuccess) => TMappedSuccess,

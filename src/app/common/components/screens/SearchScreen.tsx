@@ -196,9 +196,7 @@ class SearchScreen extends React.Component<Props, State> {
 	}
 	public render() {
 		if (this.state.options.isLoading) {
-			return (
-				<LoadingOverlay />
-			);
+			return <LoadingOverlay />;
 		}
 		return (
 			<div className="search-screen_cdqndl">
@@ -271,7 +269,7 @@ export default function createSearchScreenFactory<TScreenKey>(
 			key,
 			location,
 			title: {
-				default: 'Search'
+				default: 'Search',
 			},
 		}),
 		render: (screen: Screen, sharedState: SharedState) => (

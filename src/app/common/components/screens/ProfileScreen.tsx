@@ -50,7 +50,10 @@ import { PostList } from '../PostList';
 import HeaderSelector from '../HeaderSelector';
 import { ArticleList } from '../ArticleList';
 import { ShareChannelData } from '../../../../common/sharing/ShareData';
-import AbstractFollowable, { reloadProfile, updateProfile } from '../AbstractFollowable';
+import AbstractFollowable, {
+	reloadProfile,
+	updateProfile,
+} from '../AbstractFollowable';
 import { SharedState, Screen } from '../Root';
 import produce from 'immer';
 
@@ -361,9 +364,7 @@ class ProfileScreen extends AbstractFollowable<Props, State> {
 	}
 	public render() {
 		if (this.props.profile.isLoading) {
-			return (
-				<LoadingOverlay />
-			);
+			return <LoadingOverlay />;
 		}
 		if (!this.props.profile.value) {
 			return (
@@ -400,9 +401,7 @@ class ProfileScreen extends AbstractFollowable<Props, State> {
 								small: !!this.props.profile.value.authorProfile,
 							})}
 						>
-							<span className="name">
-								@{this.props.profile.value.userName}
-							</span>
+							<span className="name">@{this.props.profile.value.userName}</span>
 							{this.props.profile.value.leaderboardBadge !==
 							LeaderboardBadge.None ? (
 								<LeaderboardBadges
@@ -464,23 +463,25 @@ export function getPathParams(location: RouteLocation) {
 function createTitle(profile: Fetchable<Profile>, user: UserAccount | null) {
 	if (profile.isLoading) {
 		return {
-			default: 'Loading...'
+			default: 'Loading...',
 		};
 	}
 	if (!profile.value) {
 		return {
-			default: 'Profile not found'
+			default: 'Profile not found',
 		};
 	}
 	return {
-		default: profile.value.userName === user?.name
-			? 'My Profile'
-			: profile.value.authorProfile
-				? 'Writer'
-				: 'Reader',
-		seo: profile.value.userName === user?.name
-			? 'My Profile'
-			: `@${profile.value.userName} • Readup`,
+		default:
+			profile.value.userName === user?.name
+				? 'My Profile'
+				: profile.value.authorProfile
+					? 'Writer'
+					: 'Reader',
+		seo:
+			profile.value.userName === user?.name
+				? 'My Profile'
+				: `@${profile.value.userName} • Readup`,
 	};
 }
 

@@ -91,8 +91,8 @@ export default class FormDialog extends React.PureComponent<
 								this.state.isSubmitting
 									? 'busy'
 									: this.props.buttonsDisabled
-									? 'disabled'
-									: 'normal'
+										? 'disabled'
+										: 'normal'
 							}
 							style="preferred"
 							text={this.props.submitButtonText || 'Submit'}

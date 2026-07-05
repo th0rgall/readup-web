@@ -139,9 +139,7 @@ class BlogScreen extends React.Component<Props, State> {
 	}
 	public render() {
 		if (this.state.isScreenLoading) {
-			return (
-				<LoadingOverlay />
-			);
+			return <LoadingOverlay />;
 		}
 		return (
 			<div className="blog-screen_61pk1b">
@@ -192,7 +190,7 @@ export default function createBlogScreenFactory<TScreenKey>(
 			key,
 			location,
 			title: {
-				default: 'From the Readup Blog'
+				default: 'From the Readup Blog',
 			},
 		}),
 		render: (state: Screen, sharedState: SharedState) => (

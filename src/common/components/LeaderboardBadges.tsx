@@ -12,9 +12,7 @@ import * as React from 'react';
 import LeaderboardBadge from '../models/LeaderboardBadge';
 import Icon, { IconName } from './Icon';
 
-export default (props: {
-	badge: LeaderboardBadge;
-}) => {
+export default (props: { badge: LeaderboardBadge }) => {
 	let badges: {
 		iconName: IconName;
 		title: string;

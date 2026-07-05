@@ -19,13 +19,7 @@ type Services = Pick<
 	| 'onOpenProgressInfoDialog'
 	| 'toasterService'
 >;
-type State = Pick<
-	GlobalProps,
-	| 'article'
-	| 'dialogs'
-	| 'error'
-	| 'toasts'
->;
+type State = Pick<GlobalProps, 'article' | 'dialogs' | 'error' | 'toasts'>;
 export default class GlobalComponentHost extends EmbedComponentHost<
 	Services,
 	State

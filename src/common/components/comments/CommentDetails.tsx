@@ -183,7 +183,7 @@ export default class CommentDetails extends AbstractCommentShareable<
 			? this.props.comment.text
 			: `This comment was deleted on ${DateTime.fromISO(
 					formatIsoDateAsUtc(this.props.comment.dateDeleted)
-			  ).toLocaleString(DateTime.DATE_SHORT)}`;
+				).toLocaleString(DateTime.DATE_SHORT)}`;
 		return (
 			<ContentBox
 				className="comment-details_qker1u"

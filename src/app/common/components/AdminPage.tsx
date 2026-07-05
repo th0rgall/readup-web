@@ -258,12 +258,11 @@ class AdminPage extends React.Component<
 									<td colSpan={4}>Loading...</td>
 								</tr>
 							) : this.state.authorMetadataAssignmentQueueResponse.value ? (
-								this.state.authorMetadataAssignmentQueueResponse.value
-									.articles.length ? (
+								this.state.authorMetadataAssignmentQueueResponse.value.articles
+									.length ? (
 									this.state.authorMetadataAssignmentQueueResponse.value.articles.map(
 										(article) => {
-											const [sourceSlug, articleSlug] =
-												article.slug.split('_');
+											const [sourceSlug, articleSlug] = article.slug.split('_');
 											return (
 												<tr key={article.id}>
 													<td>
@@ -287,8 +286,7 @@ class AdminPage extends React.Component<
 															.join(' ')}
 													</td>
 													<td>
-														{calculateEstimatedReadTime(article.wordCount)}{' '}
-														min.
+														{calculateEstimatedReadTime(article.wordCount)} min.
 													</td>
 												</tr>
 											);
@@ -397,7 +395,7 @@ export default function createScreenFactory<TScreenKey>(
 			key,
 			location,
 			title: {
-				default: 'Admin'
+				default: 'Admin',
 			},
 		}),
 		render: (screenState: Screen, sharedState: SharedState) => {

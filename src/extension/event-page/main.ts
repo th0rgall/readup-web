@@ -4,9 +4,7 @@ import WebAppApi from './WebAppApi';
 import { createUrl } from '../../common/HttpEndpoint';
 import { createCommentThread } from '../../common/models/social/Post';
 import { sessionIdCookieKey } from '../../common/cookies';
-import {
-	extensionInstalledQueryStringKey,
-} from '../../common/routing/queryString';
+import { extensionInstalledQueryStringKey } from '../../common/routing/queryString';
 import BrowserActionBadgeApi from './BrowserActionBadgeApi';
 import { DisplayTheme } from '../../common/models/userAccounts/DisplayPreference';
 import {
@@ -41,7 +39,9 @@ const readerContentScriptApi = new ReaderContentScriptApi({
 		return serverApi.getDisplayPreferenceFromCache();
 	},
 	onGetExtensionOptions: () => {
-		return chrome.storage.local.get(extensionOptionsStorageQuery) as Promise<ExtensionOptions>;
+		return chrome.storage.local.get(
+			extensionOptionsStorageQuery
+		) as Promise<ExtensionOptions>;
 	},
 	onGetUserAccountFromCache: () => {
 		return serverApi.getUserFromCache();
@@ -64,15 +64,17 @@ const readerContentScriptApi = new ReaderContentScriptApi({
 	onCommitReadState: (tabId, commitData, isCompletionCommit) => {
 		console.log(`contentScriptApi.onCommitReadState (tabId: ${tabId})`);
 		// commit read state
-		return serverApi.commitReadState(tabId, commitData).then(async (article) => {
-			// update web app
-			await webAppApi.articleUpdated({
-				article,
-				isCompletionCommit,
+		return serverApi
+			.commitReadState(tabId, commitData)
+			.then(async (article) => {
+				// update web app
+				await webAppApi.articleUpdated({
+					article,
+					isCompletionCommit,
+				});
+				// return result
+				return article;
 			});
-			// return result
-			return article;
-		});
 	},
 	onGetComments: (query) => serverApi.getComments(query),
 	onPostArticle: (form) => {
@@ -123,13 +125,15 @@ const readerContentScriptApi = new ReaderContentScriptApi({
 		return serverApi.reportArticleIssue(request);
 	},
 	onSetStarred: (form) =>
-		serverApi.setStarred(form.articleId, form.isStarred).then(async (article) => {
-			await webAppApi.articleUpdated({
-				article,
-				isCompletionCommit: false,
-			});
-			return article;
-		}),
+		serverApi
+			.setStarred(form.articleId, form.isStarred)
+			.then(async (article) => {
+				await webAppApi.articleUpdated({
+					article,
+					isCompletionCommit: false,
+				});
+				return article;
+			}),
 	onDeleteComment: (form) => {
 		return serverApi.deleteComment(form).then(async (comment) => {
 			await webAppApi.commentUpdated(comment);
@@ -209,15 +213,15 @@ async function getCurrentTab(): Promise<chrome.tabs.Tab | undefined> {
 	});
 }
 
-async function openReaderInTab(
-	tab: chrome.tabs.Tab,
-	articleUrl: string,
-) {
+async function openReaderInTab(tab: chrome.tabs.Tab, articleUrl: string) {
 	const displayPreference = await serverApi.getDisplayPreferenceFromCache();
 	const url = new URL(chrome.runtime.getURL('reader.html'));
 	url.searchParams.append('url', articleUrl);
 	if (displayPreference) {
-		url.searchParams.append('theme', displayPreference.theme === DisplayTheme.Light ? 'light' : 'dark');
+		url.searchParams.append(
+			'theme',
+			displayPreference.theme === DisplayTheme.Light ? 'light' : 'dark'
+		);
 	}
 	// As of Safari 16.6.1 navigating to an extension page destroys the tab's entire history with no ability to navigate backwards. As a workaround always open the reader in a new tab instead.
 	if (url.protocol === 'safari-web-extension:') {
@@ -238,7 +242,10 @@ async function openReaderInCurrentTab(articleUrl: string) {
 chrome.runtime.onInstalled.addListener(async (details) => {
 	console.log(`[EventPage] installed, reason: ${details.reason}`);
 	// ensure sameSite is set on sessionId and sessionKey cookies
-	const cookieNames = [window.reallyreadit.extension.config.cookieName, sessionIdCookieKey];
+	const cookieNames = [
+		window.reallyreadit.extension.config.cookieName,
+		sessionIdCookieKey,
+	];
 	for (const cookieName of cookieNames) {
 		const cookie = await chrome.cookies.get({
 			url: createUrl(window.reallyreadit.extension.config.webServer),
@@ -371,10 +378,7 @@ chrome.action.onClicked.addListener(async (tab) => {
 	}
 
 	// open article, starring if that is the setting
-	await openReaderInTab(
-		tab,
-		tab.url,
-	);
+	await openReaderInTab(tab, tab.url);
 });
 chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
 	if (

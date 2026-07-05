@@ -1,7 +1,7 @@
 // Use enum to determine type since null values or errors aren't preserved during serialization.
 export enum ResponseType {
 	Success,
-	Error
+	Error,
 }
 interface MessageErrorResponse {
 	error: string;
@@ -9,7 +9,7 @@ interface MessageErrorResponse {
 }
 interface MessageSuccessResponse<T> {
 	value: T;
-	type: ResponseType.Success
+	type: ResponseType.Success;
 }
 export type MessageResponse<T> =
 	| MessageSuccessResponse<T>
@@ -27,7 +27,7 @@ export function createMessageResponseHandler<T>(
 		.then((value) => {
 			sendResponse({
 				value,
-				type: ResponseType.Success
+				type: ResponseType.Success,
 			});
 		})
 		.catch((reason) => {
@@ -40,7 +40,7 @@ export function createMessageResponseHandler<T>(
 			}
 			sendResponse({
 				error: reason,
-				type: ResponseType.Error
+				type: ResponseType.Error,
 			});
 		});
 }

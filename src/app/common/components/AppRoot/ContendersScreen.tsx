@@ -157,9 +157,7 @@ class ContendersScreen extends React.Component<Props, State> {
 	}
 	public render() {
 		if (this.state.communityReads.isLoading) {
-			return (
-				<LoadingOverlay />
-			);
+			return <LoadingOverlay />;
 		}
 		return (
 			<div className="contenders-screen_2yh8r3">
@@ -202,7 +200,7 @@ export default function <TScreenKey>(
 			key,
 			location,
 			title: {
-				default: 'Contenders'
+				default: 'Contenders',
 			},
 		}),
 		render: (screenState: Screen, sharedState: SharedState) => (

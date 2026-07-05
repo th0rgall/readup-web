@@ -263,12 +263,12 @@ export default class ServerApi {
 	}
 	public async userSignedOut() {
 		await chrome.storage.local.set({
-			'user': null,
-			'displayPreference': null,
+			user: null,
+			displayPreference: null,
 		});
 	}
 	public async userUpdated(user: UserAccount) {
-		await chrome.storage.local.set({ 'user': user || null });
+		await chrome.storage.local.set({ user: user || null });
 	}
 
 	public async getDisplayPreferenceFromCache() {
@@ -292,7 +292,7 @@ export default class ServerApi {
 			});
 	}
 	public async displayPreferenceChanged(preference: DisplayPreference) {
-		await chrome.storage.local.set({ 'displayPreference': preference });
+		await chrome.storage.local.set({ displayPreference: preference });
 	}
 	public async changeDisplayPreference(preference: DisplayPreference) {
 		await this.displayPreferenceChanged(preference);

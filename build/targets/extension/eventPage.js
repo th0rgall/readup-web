@@ -13,20 +13,21 @@ const path = require('path');
 const project = require('../../project'),
 	createBuild = require('../../createBuild');
 
-const createEventPageBuild = params => createBuild({
-	webpack: {
-		entry: path.posix.join(project.srcDir, 'extension/event-page/main.ts'),
-		appConfig: {
-			path: path.posix.join(
-				project.srcDir,
-				'extension/common/config.{env}.json'
-			),
-			key: 'window.reallyreadit.extension.config',
+const createEventPageBuild = (params) =>
+	createBuild({
+		webpack: {
+			entry: path.posix.join(project.srcDir, 'extension/event-page/main.ts'),
+			appConfig: {
+				path: path.posix.join(
+					project.srcDir,
+					'extension/common/config.{env}.json'
+				),
+				key: 'window.reallyreadit.extension.config',
+			},
+			sourceMaps: false,
 		},
-		sourceMaps: false,
-	},
-	path: path.posix.join(params.path, 'event-page'),
-	onBuildComplete: params.onBuildComplete
-});
+		path: path.posix.join(params.path, 'event-page'),
+		onBuildComplete: params.onBuildComplete,
+	});
 
 module.exports = createEventPageBuild;

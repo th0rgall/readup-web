@@ -173,7 +173,12 @@ export default class ProgressIndicator extends React.Component<Props, State> {
 					</div>
 				</div>
 				<div className="length">
-					{calculateEstimatedReadTime(this.props.article.wordCount)} min. read <Icon title="What's this?" name="info" onClick={this.props.onOpenProgressInfoDialog} />
+					{calculateEstimatedReadTime(this.props.article.wordCount)} min. read{' '}
+					<Icon
+						title="What's this?"
+						name="info"
+						onClick={this.props.onOpenProgressInfoDialog}
+					/>
 				</div>
 			</div>
 		);

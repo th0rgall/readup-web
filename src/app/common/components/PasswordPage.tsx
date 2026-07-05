@@ -33,7 +33,7 @@ export function createScreenFactory<TScreenKey>(key: TScreenKey) {
 			key,
 			location,
 			title: {
-				default: 'Password Reset'
+				default: 'Password Reset',
 			},
 		}),
 		render: (state: Screen) => {
@@ -52,9 +52,7 @@ export default class PasswordPage extends React.PureComponent<Props> {
 	public render() {
 		return (
 			<div className="password-page_c48od1">
-				<strong>
-					{resultMessages[this.props.action][this.props.result]}
-				</strong>
+				<strong>{resultMessages[this.props.action][this.props.result]}</strong>
 			</div>
 		);
 	}

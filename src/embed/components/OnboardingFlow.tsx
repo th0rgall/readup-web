@@ -10,9 +10,7 @@
 
 import * as React from 'react';
 import CaptchaBase from '../../common/captcha/CaptchaBase';
-import Flow, {
-	BaseProps,
-} from '../../common/components/Flow';
+import Flow, { BaseProps } from '../../common/components/Flow';
 import CreateAccountStep, {
 	Form as CreateAccountForm,
 } from '../../common/components/BrowserOnboardingFlow/CreateAccountStep';

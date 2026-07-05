@@ -27,7 +27,7 @@ interface State {
 	step: number;
 }
 export default abstract class Flow<
-	Props extends BaseProps
+	Props extends BaseProps,
 > extends React.Component<Props, State> {
 	private readonly _completeStepTransition = () => {
 		this.setState({

@@ -44,7 +44,10 @@ import {
 import ClientType from '../ClientType';
 import UpdateToast from './UpdateToast';
 import routes, { createArticleSlug } from '../../../common/routing/routes';
-import { findRouteByLocation, findRouteByKey } from '../../../common/routing/Route';
+import {
+	findRouteByLocation,
+	findRouteByKey,
+} from '../../../common/routing/Route';
 import ShareChannel from '../../../common/sharing/ShareChannel';
 import {
 	ShareEvent,
@@ -305,18 +308,22 @@ export default class extends Root<Props, State, RootSharedState, Events> {
 				);
 			});
 	};
-	protected readonly _signInWithApple = () => this.props.appApi
-		.getDeviceInfo()
-		.then((deviceInfo) => {
+	protected readonly _signInWithApple = () =>
+		this.props.appApi.getDeviceInfo().then((deviceInfo) => {
 			if (
 				isAppleAppPlatform(deviceInfo.appPlatform) &&
 				deviceInfo.appVersion.compareTo(new SemanticVersion('5.4.1')) < 0
 			) {
-				throw new Error('Readup must be updated in the App Store to version 5.4 or greater to use this feature.');
+				throw new Error(
+					'Readup must be updated in the App Store to version 5.4 or greater to use this feature.'
+				);
 			}
-			return new Promise<AuthServiceCredentialAuthResponse>(resolve => {
+			return new Promise<AuthServiceCredentialAuthResponse>((resolve) => {
 				const listener = (credential: AppleIdCredential) => {
-					this.props.appApi.removeListener('authenticateAppleIdCredential', listener);
+					this.props.appApi.removeListener(
+						'authenticateAppleIdCredential',
+						listener
+					);
 					this.props.serverApi
 						.authenticateAppleIdCredential({
 							...credential,
@@ -326,50 +333,58 @@ export default class extends Root<Props, State, RootSharedState, Events> {
 						.then(this._handleAuthServiceCredentialAuthResponse)
 						.then(resolve);
 				};
-				this.props.appApi.addListener('authenticateAppleIdCredential', listener);
+				this.props.appApi.addListener(
+					'authenticateAppleIdCredential',
+					listener
+				);
 				this.props.appApi.requestAppleIdCredential();
 			});
 		});
-	protected readonly _signInWithTwitter = () => this.props.appApi
-		.getDeviceInfo()
-		.then((deviceInfo) => {
-			if (
-				isAppleAppPlatform(deviceInfo.appPlatform) &&
-				deviceInfo.appVersion.compareTo(new SemanticVersion('5.7.1')) < 0
-			) {
-				throw new Error('Readup must be updated in the App Store to version 5.7 or greater to use this feature.');
-			}
-		})
-		.then(this.props.serverApi.requestTwitterWebViewRequestToken)
-		.then((token) => {
-			const url = new URL('https://api.twitter.com/oauth/authorize');
-			url.searchParams.set('oauth_token', token.value);
-			return this.props.appApi.requestWebAuthentication({
-				authUrl: url.href,
-				callbackScheme: 'readup',
-			});
-		})
-		.then((webAuthResponse) => {
-			if (!webAuthResponse.callbackURL) {
-				if (webAuthResponse.error === 'Unsupported') {
-					throw new Error('iOS 13 or greater is required to use this feature.');
-				} else {
-					throw new Error(webAuthResponse.error ?? 'Unknown');
+	protected readonly _signInWithTwitter = () =>
+		this.props.appApi
+			.getDeviceInfo()
+			.then((deviceInfo) => {
+				if (
+					isAppleAppPlatform(deviceInfo.appPlatform) &&
+					deviceInfo.appVersion.compareTo(new SemanticVersion('5.7.1')) < 0
+				) {
+					throw new Error(
+						'Readup must be updated in the App Store to version 5.7 or greater to use this feature.'
+					);
 				}
-			}
-			const url = new URL(webAuthResponse.callbackURL);
-			if (url.searchParams.has('denied')) {
-				throw new Error('Authentication cancelled.');
-			}
-			return this.props.serverApi
-				.authenticateTwitterCredential({
-					oauthToken: url.searchParams.get('oauth_token'),
-					oauthVerifier: url.searchParams.get('oauth_verifier'),
-					analytics: this.getSignUpAnalyticsForm(null),
-					pushDevice: this.getPushDeviceForm(),
-				})
-				.then(this._handleAuthServiceCredentialAuthResponse);
-		});
+			})
+			.then(this.props.serverApi.requestTwitterWebViewRequestToken)
+			.then((token) => {
+				const url = new URL('https://api.twitter.com/oauth/authorize');
+				url.searchParams.set('oauth_token', token.value);
+				return this.props.appApi.requestWebAuthentication({
+					authUrl: url.href,
+					callbackScheme: 'readup',
+				});
+			})
+			.then((webAuthResponse) => {
+				if (!webAuthResponse.callbackURL) {
+					if (webAuthResponse.error === 'Unsupported') {
+						throw new Error(
+							'iOS 13 or greater is required to use this feature.'
+						);
+					} else {
+						throw new Error(webAuthResponse.error ?? 'Unknown');
+					}
+				}
+				const url = new URL(webAuthResponse.callbackURL);
+				if (url.searchParams.has('denied')) {
+					throw new Error('Authentication cancelled.');
+				}
+				return this.props.serverApi
+					.authenticateTwitterCredential({
+						oauthToken: url.searchParams.get('oauth_token'),
+						oauthVerifier: url.searchParams.get('oauth_verifier'),
+						analytics: this.getSignUpAnalyticsForm(null),
+						pushDevice: this.getPushDeviceForm(),
+					})
+					.then(this._handleAuthServiceCredentialAuthResponse);
+			});
 
 	// window
 	private readonly _handleVisibilityChange = () => {
@@ -378,7 +393,7 @@ export default class extends Root<Props, State, RootSharedState, Events> {
 				if (status.isAvailable) {
 					this._isUpdateAvailable = true;
 					this._toaster.addToast(
-						<UpdateToast onUpdate={this._reloadWindow} updateAction='reload' />,
+						<UpdateToast onUpdate={this._reloadWindow} updateAction="reload" />,
 						Intent.Success,
 						false
 					);
@@ -525,7 +540,7 @@ export default class extends Root<Props, State, RootSharedState, Events> {
 				onNavTo: this._navTo,
 				onOpenNewPlatformNotificationRequestDialog:
 					this._openNewPlatformNotificationRequestDialog,
-				onShowToast: this._toaster.addToast
+				onShowToast: this._toaster.addToast,
 			}),
 			[ScreenKey.Home]: createHomeScreenFactory(ScreenKey.Home, {
 				deviceType: DeviceType.Ios,
@@ -792,7 +807,7 @@ export default class extends Root<Props, State, RootSharedState, Events> {
 				}
 				this.onArticleUpdated(event);
 			})
-			.addListener('authenticate', request => {
+			.addListener('authenticate', (request) => {
 				if (request.method === AuthenticationMethod.SignIn) {
 					this._beginOnboardingAtSignIn('ReaderReminder');
 				} else {
@@ -1117,7 +1132,7 @@ export default class extends Root<Props, State, RootSharedState, Events> {
 			const route = findRouteByKey(routes, screen.key);
 			if (route.authLevel != null) {
 				supplementaryState = {
-					screens: [this.createScreen(ScreenKey.Home)]
+					screens: [this.createScreen(ScreenKey.Home)],
 				};
 				break;
 			}
@@ -1174,12 +1189,8 @@ export default class extends Root<Props, State, RootSharedState, Events> {
 							onViewSettings={this._viewSettings}
 							// this is only the selected "root" screen when ReplaceAll is used
 							selectedRootScreen={this.state.screens[0]}
-							currentScreen={
-								this.state.screens[this.state.screens.length - 1]
-							}
-							titles={this.state.screens.map(
-								(screen) => screen.title
-							)}
+							currentScreen={this.state.screens[this.state.screens.length - 1]}
+							titles={this.state.screens.map((screen) => screen.title)}
 							user={this.state.user}
 						/>
 						<ol className="screens">

@@ -21,23 +21,21 @@ const createOptionsPageBuild = require('./extension/optionsPage');
 const createWebAppContentScriptBuild = require('./extension/contentScripts/webApp');
 const createAlertContentScriptBuild = require('./extension/contentScripts/alert');
 
-const
-	targetPath = 'extension',
+const targetPath = 'extension',
 	outputPath = path.posix.join(targetPath, 'output'),
 	browsersPath = path.posix.join(targetPath, 'browsers'),
 	buildParams = {
 		path: outputPath,
 		onBuildComplete: (buildInfo, resolve) => {
 			copyOutputToBrowsersDirectories(buildInfo, null, null, resolve);
-		}
+		},
 	};
 
 function getBrowsersAbsPath(env) {
 	return project.getOutPath(browsersPath, env);
 }
 function getBrowserManifestEntries(dirPath) {
-	const
-		manifestRegex = /^manifest\.(.+)\.json$/,
+	const manifestRegex = /^manifest\.(.+)\.json$/,
 		manifests = [];
 	for (const dirEnt of fs.readdirSync(dirPath, { withFileTypes: true })) {
 		let match;
@@ -47,20 +45,28 @@ function getBrowserManifestEntries(dirPath) {
 		manifests.push({
 			fileName: dirEnt.name,
 			filePath: path.posix.join(dirPath, dirEnt.name),
-			browserName: match[1]
+			browserName: match[1],
 		});
 	}
 	return manifests;
 }
 function createBrowsersDirectories(env) {
 	const browsersAbsPath = getBrowsersAbsPath(env);
-	for (const entry of getBrowserManifestEntries(path.posix.join(project.srcDir, 'extension'))) {
-		fs.mkdirSync(path.posix.join(browsersAbsPath, entry.browserName), { recursive: true });
+	for (const entry of getBrowserManifestEntries(
+		path.posix.join(project.srcDir, 'extension')
+	)) {
+		fs.mkdirSync(path.posix.join(browsersAbsPath, entry.browserName), {
+			recursive: true,
+		});
 	}
 }
-function copyOutputToBrowsersDirectories(buildInfo, callback, options, resolve) {
-	const
-		browsersAbsPath = getBrowsersAbsPath(buildInfo.env),
+function copyOutputToBrowsersDirectories(
+	buildInfo,
+	callback,
+	options,
+	resolve
+) {
+	const browsersAbsPath = getBrowsersAbsPath(buildInfo.env),
 		browserDirs = fs.readdirSync(browsersAbsPath, { withFileTypes: true }),
 		outputAbsPath = project.getOutPath(outputPath, buildInfo.env),
 		copyOps = [];
@@ -68,38 +74,51 @@ function copyOutputToBrowsersDirectories(buildInfo, callback, options, resolve) 
 		if (!dirEnt.isDirectory()) {
 			continue;
 		}
-		const destAbsPath = path.posix.join(browsersAbsPath, dirEnt.name, options?.preserveAncestorDirectoryStructure === false ? '' : path.relative(outputAbsPath, buildInfo.outPath));
-		let copyOp = new Promise(resolve => {
+		const destAbsPath = path.posix.join(
+			browsersAbsPath,
+			dirEnt.name,
+			options?.preserveAncestorDirectoryStructure === false
+				? ''
+				: path.relative(outputAbsPath, buildInfo.outPath)
+		);
+		let copyOp = new Promise((resolve) => {
 			src(path.posix.join(buildInfo.outPath, '**', '*'))
 				.pipe(dest(destAbsPath))
 				.on('end', resolve);
 		});
 		if (callback) {
-			copyOp = copyOp.then(() => { callback(dirEnt.name, destAbsPath); });
+			copyOp = copyOp.then(() => {
+				callback(dirEnt.name, destAbsPath);
+			});
 		}
 		copyOps.push(copyOp);
 	}
-	Promise
-		.all(copyOps)
-		.then(resolve);
+	Promise.all(copyOps).then(resolve);
 }
 function readJsonData(filePath) {
 	return JSON.parse(fs.readFileSync(filePath).toString());
 }
 function transformJsonFile(filePath, transform) {
-	fs.writeFileSync(filePath, JSON.stringify(transform(readJsonData(filePath)), null, 3));
+	fs.writeFileSync(
+		filePath,
+		JSON.stringify(transform(readJsonData(filePath)), null, 3)
+	);
 }
 
 const staticAssets = createBuild({
 	onBuildComplete: (buildInfo, resolve) => {
 		// Update manifest
-		const
-			packageData = readJsonData('./package.json'),
-			config = readJsonData(path.posix.join(project.srcDir, `extension/common/config.${buildInfo.env}.json`)),
+		const packageData = readJsonData('./package.json'),
+			config = readJsonData(
+				path.posix.join(
+					project.srcDir,
+					`extension/common/config.${buildInfo.env}.json`
+				)
+			),
 			webUrlPattern = `${config.webServer.protocol}://${config.webServer.host}/*`;
 		transformJsonFile(
 			path.posix.join(buildInfo.outPath, 'manifest.json'),
-			manifest => {
+			(manifest) => {
 				manifest.version = packageData['it.reallyread'].version.extension;
 				manifest.content_scripts[0].matches.push(webUrlPattern);
 				return manifest;
@@ -113,7 +132,7 @@ const staticAssets = createBuild({
 					if (entry.browserName === browser) {
 						transformJsonFile(
 							path.posix.join(outputAbsPath, 'manifest.json'),
-							manifest => ({ ...manifest, ...readJsonData(entry.filePath) })
+							(manifest) => ({ ...manifest, ...readJsonData(entry.filePath) })
 						);
 					}
 					fs.unlinkSync(entry.filePath);
@@ -136,16 +155,14 @@ const staticAssets = createBuild({
 				`${project.srcDir}/extension/manifest.json`,
 				`${project.srcDir}/extension/manifest.*.json`,
 				`${project.srcDir}/extension/rules.json`,
-			]
+			],
 		},
 		// We copy these into the root directory, to make the reader url look a little prettier
 		// They are logically part of extension/content-scripts/
 		// TODO: maybe rename this, since it's not really a 'content script' anymore.
 		{
 			base: `${project.srcDir}/extension/content-scripts/reader/`,
-			src: [
-				`${project.srcDir}/extension/content-scripts/reader/reader.html`,
-			],
+			src: [`${project.srcDir}/extension/content-scripts/reader/reader.html`],
 		},
 	],
 });

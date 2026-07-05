@@ -147,7 +147,10 @@ export default class ReaderContentScriptApi {
 					createMessageResponseHandler(
 						(async () => {
 							try {
-								const result = await params.onGetUserArticle(sender.tab.id, message.data);
+								const result = await params.onGetUserArticle(
+									sender.tab.id,
+									message.data
+								);
 								await this.setTab({
 									articleId: result.userArticle.id,
 									id: sender.tab.id,
@@ -335,18 +338,18 @@ export default class ReaderContentScriptApi {
 		return (result['readerTabs'] || []) as ReaderContentScriptTab[];
 	}
 	private async setTabs(tabs: ReaderContentScriptTab[]) {
-		await chrome.storage.local.set({ 'readerTabs': tabs });
+		await chrome.storage.local.set({ readerTabs: tabs });
 	}
 	private async setTab(tab: ReaderContentScriptTab) {
 		let tabs = await this.getTabs();
-		tabs = tabs.filter(existingTab => existingTab.id !== tab.id);
+		tabs = tabs.filter((existingTab) => existingTab.id !== tab.id);
 		tabs.push(tab);
 		await this.setTabs(tabs);
 	}
 	private async removeTab(id: number) {
 		const tabs = await this.getTabs();
-		if (tabs.some(tab => tab.id === id)) {
-			await this.setTabs(tabs.filter(tab => tab.id !== id));
+		if (tabs.some((tab) => tab.id === id)) {
+			await this.setTabs(tabs.filter((tab) => tab.id !== id));
 		}
 	}
 	private async broadcastMessage<T>(
@@ -390,7 +393,9 @@ export default class ReaderContentScriptApi {
 			data: event,
 		});
 	}
-	public async authServiceLinkCompleted(response: AuthServiceBrowserLinkResponse) {
+	public async authServiceLinkCompleted(
+		response: AuthServiceBrowserLinkResponse
+	) {
 		await this.sendMessageToAllTabs({
 			type: 'authServiceLinkCompleted',
 			data: response,
@@ -419,7 +424,7 @@ export default class ReaderContentScriptApi {
 	}
 	public async userSignedIn() {
 		await this.sendMessageToAllTabs({
-			type: 'userSignedIn'
+			type: 'userSignedIn',
 		});
 	}
 	public async userSignedOut() {

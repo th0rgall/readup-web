@@ -11,9 +11,7 @@
 import * as React from 'react';
 import * as classNames from 'classnames';
 
-export default (props: {
-	orientation?: 'landscape' | 'portrait';
-}) => (
+export default (props: { orientation?: 'landscape' | 'portrait' }) => (
 	<div
 		className={classNames(
 			'ad-free-animation_lv6n94',

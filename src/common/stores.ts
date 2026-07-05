@@ -1,7 +1,9 @@
-const
-	appStore = 'https://apps.apple.com/us/app/readup-social-reading/id1441825432',
-	chromeStore = 'https://chrome.google.com/webstore/detail/readup/mkeiglkfdfamdjehidenkklibndmljfi',
-	edgeStore = 'https://microsoftedge.microsoft.com/addons/detail/readup/nnnlnihiejbbkikldbfeeefljhpplhcm',
+const appStore =
+		'https://apps.apple.com/us/app/readup-social-reading/id1441825432',
+	chromeStore =
+		'https://chrome.google.com/webstore/detail/readup/mkeiglkfdfamdjehidenkklibndmljfi',
+	edgeStore =
+		'https://microsoftedge.microsoft.com/addons/detail/readup/nnnlnihiejbbkikldbfeeefljhpplhcm',
 	firefoxStore = 'https://addons.mozilla.org/en-US/firefox/addon/readup/';
 
 export function isAndroidDevice() {

@@ -175,9 +175,7 @@ class NotificationsScreen extends React.Component<Props, State> {
 	}
 	public render() {
 		if (this.state.isScreenLoading) {
-			return (
-				<LoadingOverlay />
-			);
+			return <LoadingOverlay />;
 		}
 		return (
 			<div className="notifications-screen_qjaly4">
@@ -244,7 +242,7 @@ export default function createNotificationsScreenFactory<TScreenKey>(
 			key,
 			location,
 			title: {
-				default: 'Replies'
+				default: 'Replies',
 			},
 		}),
 		render: (screen: Screen, sharedState: SharedState) => (

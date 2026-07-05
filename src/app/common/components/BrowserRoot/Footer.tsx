@@ -91,7 +91,7 @@ export default class extends React.PureComponent<{
 						href="https://apps.apple.com/us/app/readup-social-reading/id1441825432"
 						onClick={navToPush}
 					>
-						<Icon name='phone' />
+						<Icon name="phone" />
 						iPhone and iPad
 					</Link>,
 					...(
@@ -116,11 +116,11 @@ export default class extends React.PureComponent<{
 												/>
 											);
 										},
-								  }
+									}
 								: {
 										onClick: this.props.onNavTo,
 										href: getStoreUrl(browserDeviceType),
-								  };
+									};
 						return (
 							<Link key={browserDeviceType} {...linkProps}>
 								<Icon name={getBrowserIconName(browserDeviceType)} />

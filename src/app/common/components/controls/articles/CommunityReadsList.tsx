@@ -96,7 +96,7 @@ export default class extends React.PureComponent<{
 	onViewAotdHistory: () => void;
 	onViewComments: (article: UserArticle) => void;
 	onViewProfile: (userName: string) => void;
-	showTrackingAnimationPrompt: boolean,
+	showTrackingAnimationPrompt: boolean;
 	sort: Sort;
 	user: UserAccount;
 }> {

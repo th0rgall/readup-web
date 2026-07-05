@@ -39,7 +39,7 @@ export function createScreenFactory<TScreenKey>(
 			key,
 			location,
 			title: {
-				default: 'Notification Preferences'
+				default: 'Notification Preferences',
 			},
 		}),
 		render: (state: Screen) => (
