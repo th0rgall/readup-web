@@ -62,15 +62,37 @@ Supporting changes made as part of this cluster:
 **not** require the webpack cluster first. TS 6.0 and `@types/node` 26 remain a
 future step (6.0 removes deprecated APIs; worth doing alongside the webpack work).
 
-### 2. Webpack 4 → 5  ·  `ts-loader` 6 → 9  ·  `source-map-loader` 0 → 5  ·  `ajv` 6 → 8
-**Why bigger:** Webpack 5 is a config-model overhaul — removed automatic Node
-core polyfills (need explicit `resolve.fallback`), asset modules replace
-`file-loader`/`url-loader` patterns, changed hashing and `optimization`
-defaults. The whole `build/` pipeline (`configureWebpack.js`, `runWebpack.js`,
-per-target configs) needs rewriting and re-validation. `ts-loader` 9 and
-`source-map-loader` 5 are webpack-5 peers, and `ajv` 8 can only move once
-webpack 4 (which pins `ajv@6`) is gone. Requires TS upgrade first for best
-results.
+### 2. Webpack 4 → 5  ·  `ts-loader` 6 → 9  ·  `source-map-loader` 0 → 5  ·  `ajv` 6 → 8 — ✅ DONE
+
+Completed on branch `chore/webpack-5`. Landed webpack **5.108.4**, ts-loader
+**9.6.2**, source-map-loader **5.0.0**, and `ajv` **8.20.0**. Verified: every
+webpack-built target compiles successfully (client + auth-service-link-handler,
+embed + iframe, extension × 6 bundles, native-client reader + share-extension,
+content-parser, metadata-parser) and the emitted library globals
+(`var contentParser` / `var html` / `var metadataParser`) are preserved.
+
+Turned out **much** smaller than feared because the risky webpack-5 changes
+didn't apply here:
+- **No Node core-module polyfills needed** — no browser-bundled code imports
+  `crypto`/`stream`/`buffer`/etc., so `resolve.fallback` was unnecessary.
+- **No `externals` / `target` / `node:` config** anywhere in `build/`.
+- **The server is built with `tsc`, not webpack** (`build/targets/Server.js`),
+  so there was no `target: 'node'` bundle to migrate.
+- `DefinePlugin`, `optimization.minimize`, `output.library` (string shorthand →
+  `type: 'var'`), `resolve.extensions`, and the `webpack(config, cb)` /
+  `stats.toString()` API in `runWebpack.js` are all still valid in wp5.
+
+Result: **no changes to `configureWebpack.js`, `runWebpack.js`, or any target
+config were required** — only the dependency bumps.
+
+Notes:
+- `ajv` is kept as an explicit top-level `8.20.0` pin (not removed): webpack's
+  `schema-utils@4` / `ajv-keywords@5` need ajv 8, while `request`'s
+  `har-validator` still pulls its own nested ajv 6. Removing the top-level pin
+  let npm hoist ajv 6 and left `ajv-keywords@5` resolving to an `invalid` ajv 6.
+- **Follow-up (dev-env, out of repo scope):** `NODE_OPTIONS=--openssl-legacy-provider`
+  was a workaround for webpack 4's md4 hashing on Node 17+. Webpack 5 no longer
+  needs it, so it can be dropped from `~/dev-layout.kdl` once verified.
 
 ### 3. React 17 → 19  ·  `react-dom` 17 → 19  ·  `@types/react(-dom)` 17 → 19  ·  `react-schemaorg` 1 → 2  ·  `schema-dts` 0 → 2
 **Why bigger:** React 19 removes/changes legacy APIs (`ReactDOM.render` →
