@@ -1,0 +1,147 @@
+# Dependency Upgrade Plan
+
+Status of the `web` project's npm dependencies and a roadmap for the upgrades
+that were **not** applied in the current low-risk maintenance pass.
+
+All dependencies are pinned to exact versions (no semver ranges), so every bump
+is deliberate. Verification for this pass = a clean `gulp build:dev:*` across all
+targets (server, browser, extension, content-parser, embed, metadata-parser,
+native-client reader + share-extension).
+
+---
+
+## ✅ Applied in this pass (safe, no source changes)
+
+Patch/minor bumps and three major bumps of tiny, stable, still-CommonJS build
+utilities. All verified with a full dev build.
+
+| Package | From | To | Notes |
+|---|---|---|---|
+| `@types/bunyan` | 1.8.6 | 1.8.11 | patch |
+| `@types/commonmark` | 0.27.4 | 0.27.10 | patch |
+| `@types/cookie-parser` | 1.4.2 | 1.4.10 | patch |
+| `@types/recharts` | 1.8.19 | 1.8.29 | patch (still matches recharts 1.8.5) |
+| `@types/request` | 2.48.5 | 2.48.13 | patch |
+| `@types/smoothscroll-polyfill` | 0.3.1 | 0.3.4 | patch |
+| `ansi-colors` | 4.1.1 | 4.1.3 | patch |
+| `cookie-parser` | 1.4.5 | 1.4.7 | patch |
+| `commonmark` | 0.29.3 | 0.31.2 | API identical (`Parser`/`HtmlRenderer`/`Node`); confirmed the security-relevant `safe` render option is still functional in 0.31.2 |
+| `fancy-log` | 1.3.3 | 2.0.0 | major, but CommonJS + same `log()` API (used in `build/`) |
+| `gulp-sourcemaps` | 2.6.5 | 3.0.0 | major, but CommonJS + same `init()`/`write()` API |
+| `plugin-error` | 1.0.1 | 2.0.1 | major, but CommonJS + same `new PluginError()` API |
+
+---
+
+## ⛔ Deferred — bigger refactors
+
+Grouped into clusters because these upgrades are entangled: doing one usually
+forces several others. Ordered roughly by dependency (do the top clusters
+first).
+
+### 1. TypeScript 3.9 → 6  ·  `@types/node` 12 → 26
+**Why bigger:** TS is the foundation the whole build sits on. Four majors of new
+stricter checks (`useUnknownInCatchVariables`, stricter `this`, template-literal
+types, etc.) will surface type errors across the ~500 `.ts`/`.tsx` files.
+`@types/node` 26 already uses `.d.ts` syntax (named tuple members, variadic
+tuples) that TS 3.9 can't parse, so the two must move together. Also interacts
+with `ts-loader` (below). This is the single largest item and unblocks most of
+the others.
+
+### 2. Webpack 4 → 5  ·  `ts-loader` 6 → 9  ·  `source-map-loader` 0 → 5  ·  `ajv` 6 → 8
+**Why bigger:** Webpack 5 is a config-model overhaul — removed automatic Node
+core polyfills (need explicit `resolve.fallback`), asset modules replace
+`file-loader`/`url-loader` patterns, changed hashing and `optimization`
+defaults. The whole `build/` pipeline (`configureWebpack.js`, `runWebpack.js`,
+per-target configs) needs rewriting and re-validation. `ts-loader` 9 and
+`source-map-loader` 5 are webpack-5 peers, and `ajv` 8 can only move once
+webpack 4 (which pins `ajv@6`) is gone. Requires TS upgrade first for best
+results.
+
+### 3. React 17 → 19  ·  `react-dom` 17 → 19  ·  `@types/react(-dom)` 17 → 19  ·  `react-schemaorg` 1 → 2  ·  `schema-dts` 0 → 2
+**Why bigger:** React 19 removes/changes legacy APIs (`ReactDOM.render` →
+`createRoot`/`hydrateRoot`, the new JSX transform, changes to refs, event types,
+`PropTypes`/`defaultProps` on function components). SSR entrypoints and every
+component/type get touched. `react-schemaorg` 2 + `schema-dts` 2 are gated on
+the React and TS bumps. High blast radius across the component tree.
+
+### 4. recharts 1 → 3
+**Why bigger:** Chart component API was rewritten across two majors; props and
+composition changed, and recharts now ships its own types (making
+`@types/recharts` obsolete). Every chart component must be re-authored and
+visually re-checked. Also wants React 18+.
+
+### 5. luxon 1 → 3  ·  `@types/luxon` 1 → 3
+**Why bigger:** Two majors of `DateTime` API changes (renamed/removed methods,
+zone behavior). Date/time handling is pervasive, so this needs a careful
+per-call-site audit and runtime testing, not just a version bump.
+
+### 6. immer 5 → 11
+**Why bigger:** Auto-freeze is on by default (can mutate behavior of existing
+reducers), the default export was removed, and there are `produce`/plugin API
+changes. Every `produce()` usage and reducer needs review + runtime testing.
+
+### 7. express 4 → 5  ·  `@types/express` 4 → 5
+**Why bigger:** Path-matching (`path-to-regexp`) syntax changed, async error
+propagation changed, and several middleware/`req`/`res` methods were removed.
+The SSR server and all route/middleware wiring need review.
+
+### 8. gulp 4 → 5  ·  `gulp-sass` 5 → 6  ·  `sass` 1.32 → 1.101  ·  `del` 5 → 8
+**Why bigger:** Two intertwined problems.
+- **Sass:** jumping 1.32 → 1.101 pulls in years of dart-sass deprecations
+  (`@import` → `@use`/`@forward`, `/` division → `math.div`, legacy JS API)
+  that would fire across the **173 `.scss` files**; `sass@1.101` also requires
+  node ≥ 20.19. `gulp-sass` 6 pairs with it.
+- **`del` 8** is **ESM-only** (`"type": "module"`, node ≥ 18); the `build/`
+  scripts are CommonJS (`require(...)`), so this needs an ESM migration or
+  dynamic `import()`. Gulp 5 itself changes the streaming/vinyl internals and
+  needs a full build re-validation.
+
+### 9. js-cookie 2 → 3  ·  `@types/js-cookie` 2 → 3
+**Why bigger:** js-cookie 3 is authored as ESM with a default export and removed
+`getJSON`. The code uses `import * as Cookies from 'js-cookie'` and the tsconfig
+has **no `esModuleInterop`**, so the import style must change (and enabling
+`esModuleInterop` has its own repo-wide effects). Small surface but not a
+drop-in.
+
+### 10. linkify-it 2 → 5  ·  `@types/linkify-it` 2 → 5
+**Why bigger:** Three majors of API/normalization changes in the markdown
+linkifier (`MarkdownContent.tsx`); output and options need re-verification.
+
+### 11. classnames 2.2 → 2.5  ·  `@types/classnames` 2.2 → 2.3
+**Why bigger:** classnames 2.4+ bundles its own types and **drops the
+`classnames/types` subpath**, which the codebase imports `ClassValue` from in
+~30 files. The bump requires migrating every `import { ClassValue } from
+'classnames/types'` to the bundled type — a mechanical but repo-wide change.
+
+### 12. @types/chrome 0.0.203 → 0.2.2
+**Why bigger:** The newer (Manifest V3-era) chrome types are much stricter and
+produce many type errors in the extension content scripts
+(`alert/main.ts`, `reader/*`, `EventPageApi.ts`, …). Needs extension code type
+fixes; best done alongside any MV3 work.
+
+### 13. tsc-watch 4 → 7
+**Why bigger:** The client export/CLI changed across majors, and this drives the
+**dev server watcher** (`build/targets/Server.js` → `require('tsc-watch/client')`),
+which the dev environment depends on for SSR restarts. Needs careful validation
+of the watch/restart flow rather than a blind bump.
+
+### 14. prettier 2 → 3
+**Why deferred (intentional):** Prettier is pinned at 2.8.3 **on purpose** — it
+now only formats SCSS/HTML (Biome owns everything else). Prettier 3 changed
+default formatting, so bumping it would reformat those files for no functional
+gain. Revisit only if we want the Prettier 3 style.
+
+---
+
+## Suggested order
+
+1. **TypeScript + @types/node** (cluster 1) — unblocks the most.
+2. **Webpack 5 + loaders + ajv** (cluster 2).
+3. **React 19 stack** (cluster 3), then **recharts** (4).
+4. Independent runtime libs: **luxon** (5), **immer** (6), **express** (7),
+   **linkify-it** (10), **js-cookie** (9), **classnames** (11).
+5. **Build tooling**: gulp 5 / sass / del (cluster 8), **tsc-watch** (13).
+6. **@types/chrome** (12) with any MV3 extension work.
+
+Each cluster should be its own branch/PR with a full `gulp build:dev:*` pass
+(and, for runtime libs, exercising the affected screens against the dev server).
