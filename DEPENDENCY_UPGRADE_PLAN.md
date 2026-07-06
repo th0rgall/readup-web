@@ -267,16 +267,26 @@ the article/viewReply routes match with & without the optional segment, and the
 existing `redirect()` routes (`/mission`, `/team`, `/privacy-policy`, …) still 302
 to their canonical URLs.
 
-### 8. gulp 4 → 5  ·  `gulp-sass` 5 → 6  ·  `sass` 1.32 → 1.101  ·  `del` 5 → 8
-**Why bigger:** Two intertwined problems.
+### 8. gulp 4 → 5  ·  `gulp-sass` 5 → 6  ·  `sass` 1.32 → 1.101  ·  `del` 5 → 8 — 🟡 PARTIAL (del → 6.1.1 done)
+
+**Done — `del` 5.1.0 → 6.1.1** on branch `chore/del-6`. 6.1.1 is the **last
+CommonJS release**; del 7.0.0 went `"type": "module"` (ESM-only). This bump keeps
+the `build/` scripts as-is CommonJS `require('del')` — no ESM migration. The
+`del(patterns)` / `del.sync` API is unchanged from 5, so no call-site edits (6
+usages: client, Server, extension, native-client reader, content-scripts reader,
+createBuild). Verified: full `gulp build:dev:*` across all 8 targets (each runs a
+`del` clean step) + dev server serving 200.
+
+**Still deferred (the ESM-gated part):**
+- **`del` 7 → 8** is **ESM-only** (`"type": "module"`, node ≥ 18); the `build/`
+  scripts are CommonJS, so going past 6.1.1 needs an ESM migration or dynamic
+  `import()`. Intentionally not done yet.
 - **Sass:** jumping 1.32 → 1.101 pulls in years of dart-sass deprecations
   (`@import` → `@use`/`@forward`, `/` division → `math.div`, legacy JS API)
   that would fire across the **173 `.scss` files**; `sass@1.101` also requires
   node ≥ 20.19. `gulp-sass` 6 pairs with it.
-- **`del` 8** is **ESM-only** (`"type": "module"`, node ≥ 18); the `build/`
-  scripts are CommonJS (`require(...)`), so this needs an ESM migration or
-  dynamic `import()`. Gulp 5 itself changes the streaming/vinyl internals and
-  needs a full build re-validation.
+- **gulp 4 → 5** changes the streaming/vinyl internals and needs a full build
+  re-validation.
 
 ### 9. js-cookie 2 → 3  ·  `@types/js-cookie` 2 → 3
 **Why bigger:** js-cookie 3 is authored as ESM with a default export and removed
