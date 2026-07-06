@@ -125,6 +125,15 @@ Turned out moderate — only ~19 type errors and 6 entrypoints. Changes made:
   `render(el, container, callback)` commit-callback is preserved with `flushSync`.
   (Fixed a latent bug in `native-client/reader` where a `Promise.all` never
   resolved because `resolve` was shadowed by `callback`.)
+  - **Hydration-timing follow-up:** `app/client/main.ts` calls
+    `serverApi.initialize()` immediately after the initial render — this flips the
+    client `ServerApi` from "serve cached SSR exchanges synchronously" to "fetch
+    over the network." React 17's `hydrate`/`render` were synchronous so the initial
+    render consumed the cache before `initialize()` ran; React 19's async
+    `hydrateRoot`/`createRoot().render()` broke that ordering, so the first render
+    saw the API as initialized, rendered loaders, and hydration-mismatched (home
+    page content flashed → loader → content). Fixed by wrapping both the hydrate and
+    render calls in `flushSync` to restore synchronous-commit ordering.
 - **`defaultProps` on function components** (React 19 ignores these) → default
   params, in 6 components (`FormField`, `AotdMetadata`, `AotdScore`, `Star`,
   `StickyNote`, `PostHeader`). Class-component `defaultProps` left as-is (still

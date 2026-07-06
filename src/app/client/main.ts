@@ -9,6 +9,7 @@
 // You should have received a copy of the GNU Affero General Public License version 3 along with Foobar. If not, see <https://www.gnu.org/licenses/>.
 
 import * as React from 'react';
+import { flushSync } from 'react-dom';
 import { createRoot, hydrateRoot } from 'react-dom/client';
 import AppRoot from '../common/components/AppRoot';
 import ServerApi from './ServerApi';
@@ -104,14 +105,27 @@ switch (initData.clientType) {
 }
 
 // Hydrate or render the root element.
+//
+// `serverApi.initialize()` below flips the ServerApi from "serve the cached SSR
+// exchanges synchronously" to "fetch over the network"; it must not run until the
+// initial render has already consumed the cache. React 17's `ReactDOM.hydrate`/
+// `render` were synchronous, so that ordering held for free. React 19's
+// `hydrateRoot`/`createRoot().render()` schedule work asynchronously, so we wrap
+// them in `flushSync` to commit the initial render before `initialize()` runs —
+// otherwise the first render sees the API as initialized, renders loaders, and
+// causes a hydration mismatch (content flashes, then a loader, then content).
 const rootContainer = document.getElementById('root');
 if (canHydrateDom) {
-	hydrateRoot(rootContainer, rootElement);
+	flushSync(() => {
+		hydrateRoot(rootContainer, rootElement);
+	});
 } else {
 	const emptyRootContainer = document.createElement('div');
 	emptyRootContainer.id = 'root';
 	rootContainer.replaceWith(emptyRootContainer);
-	createRoot(emptyRootContainer).render(rootElement);
+	flushSync(() => {
+		createRoot(emptyRootContainer).render(rootElement);
+	});
 }
 
 serverApi.initialize();
