@@ -13,7 +13,8 @@ const path = require('path'),
 	childProcess = require('child_process'),
 	project = require('../project'),
 	buildStaticAssets = require('../buildStaticAssets'),
-	TscWatchClient = require('tsc-watch/client'),
+	// tsc-watch 5+ exports the client as a named export instead of the default.
+	{ TscWatchClient } = require('tsc-watch/client'),
 	targetPath = 'app/server';
 
 function copyConfigFiles(env) {

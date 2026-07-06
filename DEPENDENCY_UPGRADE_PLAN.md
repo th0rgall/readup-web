@@ -346,11 +346,27 @@ produce many type errors in the extension content scripts
 (`alert/main.ts`, `reader/*`, `EventPageApi.ts`, …). Needs extension code type
 fixes; best done alongside any MV3 work.
 
-### 13. tsc-watch 4 → 7
-**Why bigger:** The client export/CLI changed across majors, and this drives the
-**dev server watcher** (`build/targets/Server.js` → `require('tsc-watch/client')`),
-which the dev environment depends on for SSR restarts. Needs careful validation
-of the watch/restart flow rather than a blind bump.
+### 13. tsc-watch 4 → 7 — ✅ DONE
+
+Completed on branch `chore/tsc-watch-7`. Landed tsc-watch **7.2.1** (still
+CommonJS — no version went ESM-only, so `require('tsc-watch/client')` from the CJS
+build scripts is fine). Used in one place: `build/targets/Server.js`, which drives
+the dev SSR watcher.
+
+**One-line code change:** tsc-watch 5+ exports the client as a **named** export, so
+`const TscWatchClient = require('tsc-watch/client')` →
+`const { TscWatchClient } = require('tsc-watch/client')`. Everything else is
+unchanged — verified in the v7 source that `new TscWatchClient()`, `.on('success',
+…)` (still emitted on *every* successful compile — `emitSuccess → sendSignal('success')`),
+`.start(...args)`, and `.kill()` all still exist.
+
+**Validated the actual watch/restart flow** (the whole risk of this cluster), not
+just the build: restarted the `web-build` pane onto tsc-watch 7 and confirmed
+(a) initial compile launches the SSR server (5001 up, home 200), (b) editing a
+server source file triggers a recompile → `'success'` → **server restarts**
+(new pid), and (c) reverting triggers another clean restart — 3 relaunches logged,
+home 200 throughout. `build:dev:server` also passes (Server.js loads the new
+client export cleanly).
 
 ### 14. prettier 2 → 3
 **Why deferred (intentional):** Prettier is pinned at 2.8.3 **on purpose** — it

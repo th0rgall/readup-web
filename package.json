@@ -52,7 +52,7 @@
 		"sass": "1.32.8",
 		"source-map-loader": "5.0.0",
 		"ts-loader": "9.6.2",
-		"tsc-watch": "4.2.9",
+		"tsc-watch": "7.2.1",
 		"typescript": "5.9.3",
 		"webpack": "5.108.4"
 	},
