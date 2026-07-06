@@ -248,7 +248,7 @@ server.use((req, res, next) => {
 	}
 });
 // url migration
-server.get('/articles/:sourceSlug/:articleSlug/:commentId?', (req, res) => {
+server.get('/articles/:sourceSlug/:articleSlug{/:commentId}', (req, res) => {
 	let params: { [key: string]: string } = {
 		sourceSlug: req.params['sourceSlug'],
 		articleSlug: req.params['articleSlug'],
@@ -394,7 +394,7 @@ server.get<{}, any, any, { token: string }>('/resetPassword', (req, res) => {
 		});
 });
 server.get<{ id?: string }, any, any, { token?: string }>(
-	'/viewReply/:id?',
+	'/viewReply{/:id}',
 	(req, res) => {
 		let path = '/UserAccounts/ViewReply2';
 		const params = {} as { [key: string]: string };
@@ -498,7 +498,7 @@ server.get<
 		[appPlatformQueryStringKey]?: string;
 		[appReferralQueryStringKey]?: string;
 	}
->('/*', (req, res) => {
+>('/{*splat}', (req, res) => {
 	// session id
 	if (!req.cookies[sessionIdCookieKey]) {
 		res.cookie('sessionId', crypto.randomBytes(8).toString('hex'), {

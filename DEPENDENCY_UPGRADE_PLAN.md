@@ -239,10 +239,33 @@ Small in practice:
 - No plugins/advanced APIs used (`enableMapSet`/patches/`immerable`/`original`/
   `current`/`Draft`), so no plugin-enable calls were needed.
 
-### 7. express 4 → 5  ·  `@types/express` 4 → 5
-**Why bigger:** Path-matching (`path-to-regexp`) syntax changed, async error
-propagation changed, and several middleware/`req`/`res` methods were removed.
-The SSR server and all route/middleware wiring need review.
+### 7. express 4 → 5  ·  `@types/express` 4 → 5 — ✅ DONE
+
+Completed on branch `chore/express-5`. Landed express **5.2.1** + `@types/express`
+**5.0.6**. Express is **server-only** (`src/app/server/main.ts`). Verified: clean
+`tsc` on both tsconfigs, `gulp build` (server + browser + content-parser), and a
+runtime route matrix against the live SSR server.
+
+All breakage was in **route path syntax** (express 5 ships path-to-regexp v8) —
+`tsc` can't catch these; path-to-regexp validates at server **startup** and throws,
+so runtime testing was essential:
+- **Named wildcard required.** The SPA catch-all `server.get('/*', …)` crashed boot
+  with `Missing parameter name at index 2: /*`. Fixed to `'/{*splat}'`. Critically,
+  the idiomatic `'/*splat'` does **not** match the root path `/` (would 404 the home
+  page) — only the brace-wrapped `'/{*splat}'` matches `/` *and* deeper paths
+  (verified directly against path-to-regexp).
+- **Optional params use brace groups**, not a `?` suffix:
+  `'/articles/:sourceSlug/:articleSlug/:commentId?'` → `'…{/:commentId}'`, and
+  `'/viewReply/:id?'` → `'/viewReply{/:id}'`. Confirmed both match with and without
+  the optional segment (params captured correctly).
+- No removed `req`/`res` methods were in use (`req.param`, `res.sendfile`,
+  `res.json(status, …)`, `app.del`, etc.), and the render/middleware handlers are
+  path-less `server.use(…)`, so nothing else needed changing.
+
+Runtime matrix: `/` → 200 (real home markup), `/version` & `/writers/:slug` → 200,
+the article/viewReply routes match with & without the optional segment, and the
+existing `redirect()` routes (`/mission`, `/team`, `/privacy-policy`, …) still 302
+to their canonical URLs.
 
 ### 8. gulp 4 → 5  ·  `gulp-sass` 5 → 6  ·  `sass` 1.32 → 1.101  ·  `del` 5 → 8
 **Why bigger:** Two intertwined problems.
