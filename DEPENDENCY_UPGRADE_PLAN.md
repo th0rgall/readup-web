@@ -151,11 +151,40 @@ React 19 removed at runtime (e.g. `findDOMNode`), so **chart screens are expecte
 to break at runtime until cluster 4 (recharts 1 → 3)**. The smoke test above
 deliberately avoided chart-heavy screens. Do cluster 4 next / together.
 
-### 4. recharts 1 → 3
-**Why bigger:** Chart component API was rewritten across two majors; props and
-composition changed, and recharts now ships its own types (making
-`@types/recharts` obsolete). Every chart component must be re-authored and
-visually re-checked. Also wants React 18+.
+### 4. recharts 1 → 3 — ✅ DONE
+
+Completed on branch `chore/recharts-3` (stacked on `chore/react-19`). Landed
+recharts **3.9.2**, removed the now-obsolete `@types/recharts` (recharts 3 ships
+its own types), and added **`react-is` 19.2.7** as a direct dependency (see
+gotcha below). Verified: clean `tsc --noEmit` on both tsconfigs, clean
+`gulp build:dev:*`, and an actual **runtime render** of both charts under React 19.
+
+Turned out small — only **2 files** use recharts (`screens/StatsScreen.tsx`
+`AreaChart`, `AdminPage/RevenueReport.tsx` `ComposedChart`) and the components we
+use (`ResponsiveContainer`, `AreaChart`/`ComposedChart`, `Area`, `Line`, `XAxis`,
+`YAxis`, `Tooltip`) plus their props (`dataKey`, `type="monotone"`, `stackId`,
+`yAxisId`, `tickFormatter`, `formatter`, chart `onClick`) are **all still valid in
+recharts 3**. recharts 3's bundled types accepted the existing JSX unchanged — **no
+source edits were needed**, only the dependency swap.
+
+**⚠️ Gotcha — `react-is` peer dep:** recharts 3 declares `react-is` as a
+*peerDependency*, which npm does **not** auto-install. Without it webpack fails
+with `Can't resolve 'react-is'` — but the `gulp build:dev:browser` task still
+**exits 0** despite the webpack compilation error, so it's silent. Charts would
+crash at runtime. Fixed by pinning `react-is@19.2.7` as a direct dependency.
+(Found only because chart rendering was exercised, not just built — the build's
+green exit hid it.)
+
+**Runtime verification:** the chart screens are auth-gated, so rendering was
+confirmed by mounting both charts with React 19 + react-dom 19 `createRoot` in a
+jsdom DOM: both emit real `recharts-surface` SVGs with area fills, curve paths
+(Area + Line), and axis ticks. This resolves the cluster-3 caveat — recharts 3
+dropped the `findDOMNode` usage that broke recharts 1 under React 19.
+
+Notes:
+- Installed with `--legacy-peer-deps` (consistent with the React 19 tree). recharts
+  3 itself peers react `^19`, so the recharts-specific conflict is gone; the flag
+  is only still needed for other lingering legacy peers.
 
 ### 5. luxon 1 → 3  ·  `@types/luxon` 1 → 3
 **Why bigger:** Two majors of `DateTime` API changes (renamed/removed methods,
