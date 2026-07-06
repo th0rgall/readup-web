@@ -8,17 +8,18 @@
 //
 // You should have received a copy of the GNU Affero General Public License version 3 along with Foobar. If not, see <https://www.gnu.org/licenses/>.
 
-const path = require('path'),
-	del = require('del'),
-	fs = require('fs');
+import path from 'path';
+import { deleteAsync } from 'del';
+import fs from 'fs';
 
-const project = require('../project'),
-	createBuild = require('../createBuild'),
-	authServiceLinkHandler = require('./client/authServiceLinkHandler'),
-	appConfigPath = path.posix.join(
-		project.srcDir,
-		'app/server/config.{env}.json'
-	);
+import project from '../project.js';
+import createBuild from '../createBuild.js';
+import authServiceLinkHandler from './client/authServiceLinkHandler.js';
+
+const appConfigPath = path.posix.join(
+	project.srcDir,
+	'app/server/config.{env}.json'
+);
 
 const packageData = JSON.parse(fs.readFileSync('./package.json').toString());
 
@@ -64,7 +65,7 @@ const app = createBuild({
 });
 
 function clean(env) {
-	return del(project.getOutPath('app/client', env));
+	return deleteAsync(project.getOutPath('app/client', env));
 }
 function build(env) {
 	return Promise.all([app.build(env), authServiceLinkHandler.build(env)]);
@@ -73,7 +74,7 @@ function watch() {
 	return Promise.all([app.watch(), authServiceLinkHandler.watch()]);
 }
 
-module.exports = {
+export default {
 	clean,
 	build,
 	watch,

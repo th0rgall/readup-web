@@ -8,9 +8,9 @@
 //
 // You should have received a copy of the GNU Affero General Public License version 3 along with Foobar. If not, see <https://www.gnu.org/licenses/>.
 
-const path = require('path');
+import path from 'path';
 
-const project = require('./project');
+import project from './project.js';
 
 function mapSourceRoot(sourceFile, destDir) {
 	return path.join(
@@ -19,4 +19,4 @@ function mapSourceRoot(sourceFile, destDir) {
 	);
 }
 
-module.exports = mapSourceRoot;
+export default mapSourceRoot;

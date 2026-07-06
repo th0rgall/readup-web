@@ -8,14 +8,15 @@
 //
 // You should have received a copy of the GNU Affero General Public License version 3 along with Foobar. If not, see <https://www.gnu.org/licenses/>.
 
-const path = require('path');
+import path from 'path';
 
-const project = require('../../project'),
-	createBuild = require('../../createBuild'),
-	appConfigPath = path.posix.join(
-		project.srcDir,
-		'extension/common/config.{env}.json'
-	);
+import project from '../../project.js';
+import createBuild from '../../createBuild.js';
+
+const appConfigPath = path.posix.join(
+	project.srcDir,
+	'extension/common/config.{env}.json'
+);
 
 const createOptionsPageBuild = (params) =>
 	createBuild({
@@ -58,4 +59,4 @@ const createOptionsPageBuild = (params) =>
 		onBuildComplete: params.onBuildComplete,
 	});
 
-module.exports = createOptionsPageBuild;
+export default createOptionsPageBuild;

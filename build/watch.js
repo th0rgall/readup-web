@@ -8,9 +8,11 @@
 //
 // You should have received a copy of the GNU Affero General Public License version 3 along with Foobar. If not, see <https://www.gnu.org/licenses/>.
 
-const ansiColors = require('ansi-colors'),
-	log = require('fancy-log'),
-	{ watch } = require('gulp');
+import ansiColors from 'ansi-colors';
+import log from 'fancy-log';
+import gulp from 'gulp';
+
+const { watch } = gulp;
 
 const watchEventColors = {
 	add: ansiColors.green,
@@ -20,7 +22,7 @@ const watchEventColors = {
 	unlinkDir: ansiColors.red,
 };
 
-module.exports = function (globs, task) {
+export default function (globs, task) {
 	task();
 	const watcher = watch(globs, task);
 	watcher.on('all', (eventName, path) => {

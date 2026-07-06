@@ -8,8 +8,10 @@
 //
 // You should have received a copy of the GNU Affero General Public License version 3 along with Foobar. If not, see <https://www.gnu.org/licenses/>.
 
-const { src, dest } = require('gulp'),
-	mustache = require('gulp-mustache');
+import gulp from 'gulp';
+import mustache from 'gulp-mustache';
+
+const { src, dest } = gulp;
 
 function buildTemplates(params) {
 	return src(params.src, {
@@ -24,4 +26,4 @@ function buildTemplates(params) {
 		.on('end', params.onComplete || function () {});
 }
 
-module.exports = buildTemplates;
+export default buildTemplates;

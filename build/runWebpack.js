@@ -8,9 +8,9 @@
 //
 // You should have received a copy of the GNU Affero General Public License version 3 along with Foobar. If not, see <https://www.gnu.org/licenses/>.
 
-const log = require('fancy-log'),
-	PluginError = require('plugin-error'),
-	webpack = require('webpack');
+import log from 'fancy-log';
+import PluginError from 'plugin-error';
+import webpack from 'webpack';
 
 function runWebpack(config, onComplete) {
 	webpack(config, (error, stats) => {
@@ -29,4 +29,4 @@ function runWebpack(config, onComplete) {
 	});
 }
 
-module.exports = runWebpack;
+export default runWebpack;

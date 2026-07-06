@@ -1,10 +1,11 @@
-const del = require('del'),
-	fs = require('fs'),
-	path = require('path');
+import { deleteAsync } from 'del';
+import fs from 'fs';
+import path from 'path';
 
-const project = require('../../../project'),
-	createBuild = require('../../../createBuild'),
-	appConfigPath = path.posix.join(
+import project from '../../../project.js';
+import createBuild from '../../../createBuild.js';
+
+const appConfigPath = path.posix.join(
 		project.srcDir,
 		'extension/common/config.{env}.json'
 	),
@@ -65,10 +66,12 @@ const createHtmlTemplateBuild = (params) =>
 		onBuildComplete: (buildInfo, resolve) => {
 			if (buildInfo.build === 'webpack') {
 				const template = path.join(buildInfo.outPath, 'html.js');
-				// The output of the htmlTemplate bundle is assigned to the global variable 'html'
-				// when executed with eval() like below.
-				// See the execution example in https://webpack.js.org/configuration/output/#outputlibrary
-				eval(fs.readFileSync(template).toString());
+				// The htmlTemplate bundle assigns its output to a `var html` (outputLibrary
+				// 'html'). Under ESM/strict mode a `var` declared inside eval() no longer
+				// leaks to the enclosing scope, so capture eval's completion value by
+				// appending a trailing `html` expression.
+				// See https://webpack.js.org/configuration/output/#outputlibrary
+				const html = eval(fs.readFileSync(template).toString() + '\nhtml');
 				fs.writeFileSync(
 					path.join(buildInfo.outPath, 'svgs.html'),
 					html.svgTemplates.default
@@ -136,7 +139,7 @@ const createContentScriptBuild = (params) =>
 									)
 							);
 							// cleanup
-							del([
+							deleteAsync([
 								// This is a hack to not delete the bundle.css while developing
 								// A watcher could call this onBuildComplete without rebuilding the styles
 								// (when they didn't change), leading to missing inputs for the onBuildComplete.
@@ -185,4 +188,4 @@ const createContentScriptBuild = (params) =>
 		path: path.posix.join(params.path, targetPath),
 	});
 
-module.exports = createContentScriptBuild;
+export default createContentScriptBuild;

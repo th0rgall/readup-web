@@ -8,13 +8,17 @@
 //
 // You should have received a copy of the GNU Affero General Public License version 3 along with Foobar. If not, see <https://www.gnu.org/licenses/>.
 
-const fs = require('fs'),
-	path = require('path');
+import fs from 'fs';
+import path from 'path';
 
-const project = require('../project'),
-	createBuild = require('../createBuild'),
-	appConfigPath = path.posix.join(project.srcDir, 'embed/config.{env}.json'),
-	iframe = require('./embed/iframe');
+import project from '../project.js';
+import createBuild from '../createBuild.js';
+import iframe from './embed/iframe.js';
+
+const appConfigPath = path.posix.join(
+	project.srcDir,
+	'embed/config.{env}.json'
+);
 
 const packageData = JSON.parse(fs.readFileSync('./package.json').toString());
 
@@ -53,7 +57,7 @@ function watch() {
 	return Promise.all([embed.watch(), iframe.watch()]);
 }
 
-module.exports = {
+export default {
 	clean,
 	build,
 	watch,

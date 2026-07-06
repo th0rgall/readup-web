@@ -8,18 +8,19 @@
 //
 // You should have received a copy of the GNU Affero General Public License version 3 along with Foobar. If not, see <https://www.gnu.org/licenses/>.
 
-const del = require('del');
-const fs = require('fs');
-const path = require('path');
-const { src, dest } = require('gulp');
+import { deleteAsync } from 'del';
+import fs from 'fs';
+import path from 'path';
+import __gulp from 'gulp';
+const { src, dest } = __gulp;
 
-const project = require('../project');
-const createBuild = require('../createBuild');
-const createReaderContentScriptBuild = require('./extension/contentScripts/reader');
-const createEventPageBuild = require('./extension/eventPage');
-const createOptionsPageBuild = require('./extension/optionsPage');
-const createWebAppContentScriptBuild = require('./extension/contentScripts/webApp');
-const createAlertContentScriptBuild = require('./extension/contentScripts/alert');
+import project from '../project.js';
+import createBuild from '../createBuild.js';
+import createReaderContentScriptBuild from './extension/contentScripts/reader.js';
+import createEventPageBuild from './extension/eventPage.js';
+import createOptionsPageBuild from './extension/optionsPage.js';
+import createWebAppContentScriptBuild from './extension/contentScripts/webApp.js';
+import createAlertContentScriptBuild from './extension/contentScripts/alert.js';
 
 const targetPath = 'extension',
 	outputPath = path.posix.join(targetPath, 'output'),
@@ -168,7 +169,7 @@ const staticAssets = createBuild({
 });
 
 function clean(env) {
-	return del(`${project.getOutPath(targetPath, env)}/*`);
+	return deleteAsync(`${project.getOutPath(targetPath, env)}/*`);
 }
 function build(env) {
 	createBrowsersDirectories(env);
@@ -195,7 +196,7 @@ function watch() {
 	]);
 }
 
-module.exports = {
+export default {
 	clean,
 	build,
 	watch,

@@ -8,18 +8,20 @@
 //
 // You should have received a copy of the GNU Affero General Public License version 3 along with Foobar. If not, see <https://www.gnu.org/licenses/>.
 
-const { src, dest } = require('gulp'),
-	sourcemaps = require('gulp-sourcemaps'),
-	concat = require('gulp-concat'),
-	sass = require('gulp-sass')(require('sass')),
-	clean = require('gulp-clean-css'),
-	insert = require('gulp-insert'),
-	fs = require('fs');
+import gulp from 'gulp';
+import sourcemaps from 'gulp-sourcemaps';
+import concat from 'gulp-concat';
+import gulpSass from 'gulp-sass';
+import * as sassCompiler from 'sass';
+import clean from 'gulp-clean-css';
+import insert from 'gulp-insert';
+import fs from 'fs';
+import mapSourceRoot from './mapSourceRoot.js';
+import project from './project.js';
 
-sass.compiler = require('sass');
-
-const mapSourceRoot = require('./mapSourceRoot'),
-	project = require('./project');
+const { src, dest } = gulp;
+const sass = gulpSass(sassCompiler);
+sass.compiler = sassCompiler;
 
 function createScssObjectKey(jsObjectKey) {
 	return (
@@ -107,7 +109,7 @@ function buildScss(params) {
 	}
 	// minify
 	if (params.env !== project.env.dev) {
-		steam = stream.pipe(clean());
+		stream = stream.pipe(clean());
 	}
 	// write output and signal completion
 	return stream
@@ -115,4 +117,4 @@ function buildScss(params) {
 		.on('end', params.onComplete || function () {});
 }
 
-module.exports = buildScss;
+export default buildScss;

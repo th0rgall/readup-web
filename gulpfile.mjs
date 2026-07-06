@@ -8,16 +8,18 @@
 //
 // You should have received a copy of the GNU Affero General Public License version 3 along with Foobar. If not, see <https://www.gnu.org/licenses/>.
 
-const { parallel, series } = require('gulp'),
-	project = require('./build/project'),
-	Server = require('./build/targets/Server'),
-	client = require('./build/targets/client'),
-	embed = require('./build/targets/embed'),
-	extension = require('./build/targets/extension'),
-	nativeClientReader = require('./build/targets/nativeClient/reader'),
-	nativeClientShareExtension = require('./build/targets/nativeClient/shareExtension'),
-	metadataParser = require('./build/targets/metadataParser'),
-	contentParser = require('./build/targets/contentParser');
+import gulp from 'gulp';
+import project from './build/project.js';
+import Server from './build/targets/Server.js';
+import client from './build/targets/client.js';
+import embed from './build/targets/embed.js';
+import extension from './build/targets/extension.js';
+import nativeClientReader from './build/targets/nativeClient/reader.js';
+import nativeClientShareExtension from './build/targets/nativeClient/shareExtension.js';
+import metadataParser from './build/targets/metadataParser.js';
+import contentParser from './build/targets/contentParser.js';
+
+const { parallel, series, task } = gulp;
 
 /**
  * app
@@ -174,7 +176,7 @@ function buildProdNativeClientShareExtension() {
 	return nativeClientShareExtension.build(project.env.prod);
 }
 
-module.exports = {
+const tasks = {
 	'clean:dev:app': parallel(cleanDevServer, cleanDevBrowser),
 	'build:dev:app': parallel(buildDevServer, buildDevBrowser),
 	'run:dev:app': series(parallel(buildDevServer, buildDevBrowser), server.run),
@@ -235,3 +237,10 @@ module.exports = {
 	'build:prod:native-client-share-extension':
 		buildProdNativeClientShareExtension,
 };
+
+// Register every task on the gulp instance. Task names contain colons, which
+// aren't valid ESM named-export identifiers, so gulp.task() is used instead of
+// module exports (both are read by gulp-cli).
+for (const [name, fn] of Object.entries(tasks)) {
+	task(name, fn);
+}

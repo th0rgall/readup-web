@@ -8,7 +8,9 @@
 //
 // You should have received a copy of the GNU Affero General Public License version 3 along with Foobar. If not, see <https://www.gnu.org/licenses/>.
 
-const { src, dest } = require('gulp');
+import gulp from 'gulp';
+
+const { src, dest } = gulp;
 
 function buildStaticAssets(params) {
 	return src(params.src, { base: params.base })
@@ -16,4 +18,4 @@ function buildStaticAssets(params) {
 		.on('end', params.onComplete || function () {});
 }
 
-module.exports = buildStaticAssets;
+export default buildStaticAssets;

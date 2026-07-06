@@ -8,10 +8,10 @@
 //
 // You should have received a copy of the GNU Affero General Public License version 3 along with Foobar. If not, see <https://www.gnu.org/licenses/>.
 
-const path = require('path'),
-	fs = require('fs'),
-	webpack = require('webpack'),
-	project = require('./project');
+import path from 'path';
+import fs from 'fs';
+import webpack from 'webpack';
+import project from './project.js';
 
 // empty plugins array causes build to fail
 function addPlugin(webpackConfig, plugin) {
@@ -105,4 +105,4 @@ function configureWebpack(params) {
 	return webpackConfig;
 }
 
-module.exports = configureWebpack;
+export default configureWebpack;

@@ -8,14 +8,16 @@
 //
 // You should have received a copy of the GNU Affero General Public License version 3 along with Foobar. If not, see <https://www.gnu.org/licenses/>.
 
-const path = require('path'),
-	del = require('del'),
-	childProcess = require('child_process'),
-	project = require('../project'),
-	buildStaticAssets = require('../buildStaticAssets'),
-	// tsc-watch 5+ exports the client as a named export instead of the default.
-	{ TscWatchClient } = require('tsc-watch/client'),
-	targetPath = 'app/server';
+import path from 'path';
+import { deleteAsync } from 'del';
+import childProcess from 'child_process';
+import project from '../project.js';
+import buildStaticAssets from '../buildStaticAssets.js';
+// tsc-watch 5+ exports the client as a named export instead of the default.
+import tscWatch from 'tsc-watch/client.js';
+
+const { TscWatchClient } = tscWatch;
+const targetPath = 'app/server';
 
 function copyConfigFiles(env) {
 	return new Promise((resolve) =>
@@ -35,7 +37,7 @@ class Server {
 		this.watch = this.watch.bind(this);
 	}
 	clean(env) {
-		return del([
+		return deleteAsync([
 			project.getOutPath(targetPath, env),
 			path.posix.join(project.getOutPath('app', env), 'web.config'),
 			path.posix.join(project.getOutPath('app', env), 'package-lock.json'),
@@ -136,4 +138,4 @@ class Server {
 	}
 }
 
-module.exports = Server;
+export default Server;

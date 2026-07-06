@@ -8,11 +8,11 @@
 //
 // You should have received a copy of the GNU Affero General Public License version 3 along with Foobar. If not, see <https://www.gnu.org/licenses/>.
 
-const fs = require('fs'),
-	path = require('path');
+import fs from 'fs';
+import path from 'path';
 
-const project = require('../../project'),
-	createBuild = require('../../createBuild');
+import project from '../../project.js';
+import createBuild from '../../createBuild.js';
 
 const packageData = JSON.parse(fs.readFileSync('./package.json').toString());
 
@@ -28,4 +28,4 @@ const build = createBuild({
 	},
 });
 
-module.exports = build;
+export default build;

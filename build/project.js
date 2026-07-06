@@ -8,7 +8,10 @@
 //
 // You should have received a copy of the GNU Affero General Public License version 3 along with Foobar. If not, see <https://www.gnu.org/licenses/>.
 
-const path = require('path');
+import path from 'path';
+import { fileURLToPath } from 'url';
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
 const srcDir = 'src',
 	env = {
@@ -22,7 +25,7 @@ function getOutPath(targetPath, env) {
 	return path.posix.join('bin', env, targetPath);
 }
 
-module.exports = {
+export default {
 	srcDir,
 	env,
 	rootAbsPath,

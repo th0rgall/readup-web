@@ -8,16 +8,16 @@
 //
 // You should have received a copy of the GNU Affero General Public License version 3 along with Foobar. If not, see <https://www.gnu.org/licenses/>.
 
-const del = require('del'),
-	path = require('path');
+import { deleteAsync } from 'del';
+import path from 'path';
 
-const project = require('./project'),
-	watch = require('./watch'),
-	configureWebpack = require('./configureWebpack'),
-	runWebpack = require('./runWebpack'),
-	buildStaticAssets = require('./buildStaticAssets'),
-	buildScss = require('./buildScss'),
-	buildTemplates = require('./buildTemplates');
+import project from './project.js';
+import watch from './watch.js';
+import configureWebpack from './configureWebpack.js';
+import runWebpack from './runWebpack.js';
+import buildStaticAssets from './buildStaticAssets.js';
+import buildScss from './buildScss.js';
+import buildTemplates from './buildTemplates.js';
 
 // Only call onBuildComplete for static assets once after all batches have finished building and use the staticAssets param as the buildInfo src instead of the batches array.
 function createStaticAssetsTask(
@@ -118,7 +118,7 @@ function createBuild(params) {
 	// return build
 	return {
 		clean: function (env) {
-			return del(project.getOutPath(params.path, env));
+			return deleteAsync(project.getOutPath(params.path, env));
 		},
 		build: function (env) {
 			const outPath = project.getOutPath(params.path, env),
@@ -307,4 +307,4 @@ function createBuild(params) {
 	};
 }
 
-module.exports = createBuild;
+export default createBuild;

@@ -8,16 +8,17 @@
 //
 // You should have received a copy of the GNU Affero General Public License version 3 along with Foobar. If not, see <https://www.gnu.org/licenses/>.
 
-const del = require('del'),
-	fs = require('fs'),
-	path = require('path');
+import { deleteAsync } from 'del';
+import fs from 'fs';
+import path from 'path';
 
-const project = require('../../project'),
-	createBuild = require('../../createBuild'),
-	appConfigPath = path.posix.join(
-		project.srcDir,
-		'native-client/reader/config.{env}.json'
-	);
+import project from '../../project.js';
+import createBuild from '../../createBuild.js';
+
+const appConfigPath = path.posix.join(
+	project.srcDir,
+	'native-client/reader/config.{env}.json'
+);
 
 const packageData = JSON.parse(fs.readFileSync('./package.json').toString());
 
@@ -52,10 +53,12 @@ const htmlTemplateBuild = createBuild({
 	onBuildComplete: (buildInfo, resolve) => {
 		if (buildInfo.build === 'webpack') {
 			const template = path.join(buildInfo.outPath, 'html.js');
-			// The output of the htmlTemplate bundle is assigned to the global variable 'html'
-			// when executed with eval() like below.
-			// See the execution example in https://webpack.js.org/configuration/output/#outputlibrary
-			eval(fs.readFileSync(template).toString());
+			// The htmlTemplate bundle assigns its output to a `var html` (outputLibrary
+			// 'html'). Under ESM/strict mode a `var` declared inside eval() no longer
+			// leaks to the enclosing scope, so capture eval's completion value by
+			// appending a trailing `html` expression.
+			// See https://webpack.js.org/configuration/output/#outputlibrary
+			const html = eval(fs.readFileSync(template).toString() + '\nhtml');
 			fs.writeFileSync(
 				path.join(buildInfo.outPath, 'index.html'),
 				html.svgTemplates.default
@@ -133,7 +136,7 @@ const build = createBuild({
 							)
 					);
 					// cleanup
-					del([
+					deleteAsync([
 						`${buildInfo.outPath}/fonts`,
 						`${buildInfo.outPath}/bundle.css*`,
 						`${buildInfo.outPath}/index.html`,
@@ -168,4 +171,4 @@ const build = createBuild({
 	},
 });
 
-module.exports = build;
+export default build;

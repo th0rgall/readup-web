@@ -267,26 +267,40 @@ the article/viewReply routes match with & without the optional segment, and the
 existing `redirect()` routes (`/mission`, `/team`, `/privacy-policy`, …) still 302
 to their canonical URLs.
 
-### 8. gulp 4 → 5  ·  `gulp-sass` 5 → 6  ·  `sass` 1.32 → 1.101  ·  `del` 5 → 8 — 🟡 PARTIAL (del → 6.1.1 done)
+### 8. gulp 4 → 5  ·  `gulp-sass` 5 → 6  ·  `sass` 1.32 → 1.101  ·  `del` 6 → 8 — ✅ DONE
 
-**Done — `del` 5.1.0 → 6.1.1** on branch `chore/del-6`. 6.1.1 is the **last
-CommonJS release**; del 7.0.0 went `"type": "module"` (ESM-only). This bump keeps
-the `build/` scripts as-is CommonJS `require('del')` — no ESM migration. The
-`del(patterns)` / `del.sync` API is unchanged from 5, so no call-site edits (6
-usages: client, Server, extension, native-client reader, content-scripts reader,
-createBuild). Verified: full `gulp build:dev:*` across all 8 targets (each runs a
-`del` clean step) + dev server serving 200.
+Completed on branch `chore/gulp5-esm` (the `del` 5→6.1.1 step landed earlier on
+`chore/del-6`). Landed gulp **5.0.1**, gulp-sass **6.0.1**, sass **1.101.0**, del
+**8.0.1**, and **migrated the entire `build/` toolchain from CommonJS to ESM**
+(24 modules + `gulpfile.js` → `gulpfile.mjs`). Verified: all 8 `gulp build:dev:*`
+targets, **and** the live `watch:dev:app` flow (webpack-watch + sass-watch +
+tsc-watch server restart) — edited a server file and confirmed the SSR server
+restarts, home 200 throughout.
 
-**Still deferred (the ESM-gated part):**
-- **`del` 7 → 8** is **ESM-only** (`"type": "module"`, node ≥ 18); the `build/`
-  scripts are CommonJS, so going past 6.1.1 needs an ESM migration or dynamic
-  `import()`. Intentionally not done yet.
-- **Sass:** jumping 1.32 → 1.101 pulls in years of dart-sass deprecations
-  (`@import` → `@use`/`@forward`, `/` division → `math.div`, legacy JS API)
-  that would fire across the **173 `.scss` files**; `sass@1.101` also requires
-  node ≥ 20.19. `gulp-sass` 6 pairs with it.
-- **gulp 4 → 5** changes the streaming/vinyl internals and needs a full build
-  re-validation.
+The ESM migration:
+- **Scoped ESM to `build/`** via a `build/package.json` `{"type":"module"}`, so the
+  24 `build/**/*.js` become ES modules without touching the repo's root module type.
+  `gulpfile.js` → `gulpfile.mjs`.
+- **Task names contain colons** (`build:dev:app`) which can't be ESM named exports,
+  so the gulpfile registers them with `gulp.task(name, fn)` in a loop instead of
+  `module.exports` (gulp-cli reads both).
+- **CJS-package interop:** default-import-then-destructure for named requires
+  (`import gulp from 'gulp'; const { src, dest } = gulp;`) since Node's CJS
+  named-export detection is unreliable; explicit `.js` on relative imports and on
+  `tsc-watch/client.js` (no `exports` map).
+- **del 8** is ESM with `{ deleteAsync, deleteSync }`; replaced `del(…)` →
+  `deleteAsync(…)` at all 6 call sites.
+- **`__dirname`** (project.js) rebuilt from `import.meta.url`.
+- **Two strict-mode-only breakages** ESM surfaced (CommonJS was non-strict):
+  - `buildScss.js` had a typo `steam = stream.pipe(clean())` (an implicit global);
+    strict mode throws on that, so fixed to `stream` — which also repairs a latent
+    bug where prod/stage CSS minification silently never applied.
+  - The reader targets `eval()` a `var html = …` bundle and relied on the `var`
+    leaking to the enclosing scope; under strict mode it doesn't, so capture eval's
+    completion value: `const html = eval(code + '\nhtml')`.
+- **Sass** compiles fine on 1.101; it emits dart-sass **deprecation warnings**
+  (`@import`, global built-ins) across the `.scss` files but these are warnings, not
+  errors — migrating the 173 files to `@use`/`@forward` is a separate future task.
 
 ### 9. js-cookie 2 → 3  ·  `@types/js-cookie` 2 → 3 — ✅ DONE
 

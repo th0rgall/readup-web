@@ -8,10 +8,10 @@
 //
 // You should have received a copy of the GNU Affero General Public License version 3 along with Foobar. If not, see <https://www.gnu.org/licenses/>.
 
-const path = require('path');
+import path from 'path';
 
-const project = require('../../../project'),
-	createBuild = require('../../../createBuild');
+import project from '../../../project.js';
+import createBuild from '../../../createBuild.js';
 
 const createWebAppContentScriptBuild = (params) =>
 	createBuild({
@@ -26,4 +26,4 @@ const createWebAppContentScriptBuild = (params) =>
 		onBuildComplete: params.onBuildComplete,
 	});
 
-module.exports = createWebAppContentScriptBuild;
+export default createWebAppContentScriptBuild;
