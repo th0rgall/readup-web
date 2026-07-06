@@ -19,7 +19,7 @@ export type Props =
 const className = 'how-it-works-video_7wst2o',
 	videoId = 'JwQOsdnywUs';
 
-export const HowItWorksVideo: React.SFC<Props> = (props) => {
+export const HowItWorksVideo: React.FunctionComponent<Props> = (props) => {
 	switch (props.mode) {
 		case VideoMode.Embed:
 			return (

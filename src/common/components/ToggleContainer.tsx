@@ -19,6 +19,7 @@ type Props = (
 			isVisible: boolean;
 	  }
 ) & {
+	children?: React.ReactNode;
 	unmount: boolean;
 };
 export default class ToggleContainer extends React.PureComponent<Props> {

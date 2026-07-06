@@ -25,7 +25,7 @@ import { Intent } from '../../../common/components/Toaster';
 
 interface Faq {
 	question: string;
-	answer: JSX.Element | ((arg: () => void) => JSX.Element);
+	answer: React.JSX.Element | ((arg: () => void) => React.JSX.Element);
 }
 type FaqCategory = (props: Props) => {
 	title: string;
@@ -495,7 +495,7 @@ function jumpTo(url: string) {
 	});
 }
 
-const FaqPage = (props: Props): JSX.Element => {
+const FaqPage = (props: Props): React.JSX.Element => {
 	// transforms the questions to this mapped format: { "category title 1": {"question 1": true, "question 2": false}}
 	// const [openState, setOpen] = useState(
 	// 		faqs.reduce((acc, fQ) =>

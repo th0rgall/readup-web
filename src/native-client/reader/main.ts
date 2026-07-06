@@ -13,7 +13,8 @@ import parseDocumentMetadata from '../../common/reading/parseDocumentMetadata';
 import Page from '../../common/reading/Page';
 import createPageParseResult from '../../common/reading/createPageParseResult';
 import Reader from '../../common/reading/Reader';
-import * as ReactDOM from 'react-dom';
+import { flushSync } from 'react-dom';
+import { createRoot, Root } from 'react-dom/client';
 import * as React from 'react';
 import ArticleLookupResult from '../../common/models/ArticleLookupResult';
 import UserArticle from '../../common/models/UserArticle';
@@ -352,6 +353,11 @@ function insertEmbed() {
 		});
 	});
 }
+// React 19 roots for the embed and reminder containers. Created lazily on the
+// first render() (once the container elements exist) and reused for updates.
+let embedReactRoot: Root | null = null;
+let reminderReactRoot: Root | null = null;
+
 /**
  * Renders or re-renders the reader UI embed.
  */
@@ -361,37 +367,47 @@ function render(
 	>,
 	callback?: () => void
 ) {
+	if (!embedReactRoot) {
+		embedReactRoot = createRoot(embedRootElement);
+	}
+	if (!reminderReactRoot) {
+		reminderReactRoot = createRoot(reminderRootElement);
+	}
 	Promise.all([
-		new Promise((resolve) => {
-			ReactDOM.render(
-				React.createElement(ReaderUIEmbed, {
-					...(embedProps = {
-						...embedProps,
-						...props,
-					}),
-					article: {
-						isLoading: !article,
-						value: article,
-					},
-					displayPreference,
-					user,
-				}),
-				embedRootElement,
-				callback
-			);
+		new Promise<void>((resolve) => {
+			// flushSync preserves the commit-before-callback semantics that the
+			// removed ReactDOM.render(el, container, callback) signature provided.
+			flushSync(() => {
+				embedReactRoot.render(
+					React.createElement(ReaderUIEmbed, {
+						...(embedProps = {
+							...embedProps,
+							...props,
+						}),
+						article: {
+							isLoading: !article,
+							value: article,
+						},
+						displayPreference,
+						user,
+					})
+				);
+			});
+			resolve();
 		}),
 		new Promise<void>((resolve) => {
-			ReactDOM.render(
-				React.createElement(ReaderReminder, {
-					...reminderProps,
-					isActive:
-						!initData.isAuthenticated &&
-						!reminderState.isDismissed &&
-						!reminderState.isDisabled,
-				}),
-				reminderRootElement,
-				resolve
-			);
+			flushSync(() => {
+				reminderReactRoot.render(
+					React.createElement(ReaderReminder, {
+						...reminderProps,
+						isActive:
+							!initData.isAuthenticated &&
+							!reminderState.isDismissed &&
+							!reminderState.isDisabled,
+					})
+				);
+			});
+			resolve();
 		}),
 	]).then(callback);
 }

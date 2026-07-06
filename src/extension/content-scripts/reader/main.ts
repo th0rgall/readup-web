@@ -53,7 +53,8 @@ import CommentForm from '../../../common/models/social/CommentForm';
 import CommentAddendumForm from '../../../common/models/social/CommentAddendumForm';
 import CommentRevisionForm from '../../../common/models/social/CommentRevisionForm';
 import ArticleIssueReportRequest from '../../../common/models/analytics/ArticleIssueReportRequest';
-import ReactDOM = require('react-dom');
+import { flushSync } from 'react-dom';
+import { createRoot, Root } from 'react-dom/client';
 import { mergeComment, updateComment } from '../../../common/comments';
 import { createArticleSlug } from '../../../common/routing/routes';
 import UserPage from '../../../common/models/UserPage';
@@ -97,6 +98,11 @@ let authServiceLinkCompletionHandler: (
 ) => void;
 let hasStyledArticleDocument = false;
 
+// React 19 roots for the embed and reminder containers. Created lazily on the
+// first render() (once the container elements exist) and reused for updates.
+let embedReactRoot: Root | null = null;
+let reminderReactRoot: Root | null = null;
+
 /**
  * Renders or re-renders the reader UI embed.
  */
@@ -106,35 +112,45 @@ function render(
 	>,
 	callback?: () => void
 ) {
+	if (!embedReactRoot) {
+		embedReactRoot = createRoot(embedRootElement);
+	}
+	if (!reminderReactRoot) {
+		reminderReactRoot = createRoot(reminderRootElement);
+	}
 	Promise.all([
 		new Promise<void>((resolve) => {
-			ReactDOM.render(
-				React.createElement(ReaderUIEmbed, {
-					...(embedProps = {
-						...embedProps,
-						...props,
-					}),
-					article: {
-						isLoading: !article,
-						value: article,
-					},
-					displayPreference,
-					user,
-				}),
-				embedRootElement,
-				resolve
-			);
+			// flushSync preserves the commit-before-callback semantics that the
+			// removed ReactDOM.render(el, container, callback) signature provided.
+			flushSync(() => {
+				embedReactRoot.render(
+					React.createElement(ReaderUIEmbed, {
+						...(embedProps = {
+							...embedProps,
+							...props,
+						}),
+						article: {
+							isLoading: !article,
+							value: article,
+						},
+						displayPreference,
+						user,
+					})
+				);
+			});
+			resolve();
 		}),
 		new Promise<void>((resolve) => {
-			ReactDOM.render(
-				React.createElement(ReaderReminder, {
-					...reminderProps,
-					isActive:
-						!user && !reminderState.isDismissed && !reminderState.isDisabled,
-				}),
-				reminderRootElement,
-				resolve
-			);
+			flushSync(() => {
+				reminderReactRoot.render(
+					React.createElement(ReaderReminder, {
+						...reminderProps,
+						isActive:
+							!user && !reminderState.isDismissed && !reminderState.isDisabled,
+					})
+				);
+			});
+			resolve();
 		}),
 	]).then(callback);
 }

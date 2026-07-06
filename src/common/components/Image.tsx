@@ -23,12 +23,12 @@ interface Props {
 
 // based on https://stackoverflow.com/a/63836797/4973029
 const useImageLoaded = (): [
-	React.MutableRefObject<HTMLImageElement>,
+	React.RefObject<HTMLImageElement | null>,
 	boolean,
 	React.Dispatch<React.SetStateAction<boolean>>,
 ] => {
 	const [loaded, setLoaded] = React.useState(false);
-	const ref = React.useRef<HTMLImageElement>();
+	const ref = React.useRef<HTMLImageElement | null>(null);
 
 	// check if the image is already loaded after the first render (in that case, onLoad will not fire)
 	React.useEffect(() => {

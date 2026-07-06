@@ -73,7 +73,9 @@ interface Props {
 	) => Promise<AuthServiceAccountAssociation>;
 	onGetSettings: FetchFunction<Settings>;
 	onGetTimeZones: FetchFunction<TimeZoneSelectListItem[]>;
-	onOpenDialog: (dialog: React.ReactNode) => void;
+	onOpenDialog: (
+		dialog: React.ReactNode | ((sharedState: SharedState) => React.ReactNode)
+	) => void;
 	onOpenTweetComposer: (params: TweetWebIntentParams) => void;
 	onRegisterNotificationPreferenceChangedEventHandler: (
 		handler: (preference: NotificationPreference) => void

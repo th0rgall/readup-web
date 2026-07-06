@@ -121,8 +121,4 @@ const PostHeader = (props: Props) => (
 	</div>
 );
 
-PostHeader.defaultProps = {
-	verbose: false,
-};
-
 export default PostHeader;

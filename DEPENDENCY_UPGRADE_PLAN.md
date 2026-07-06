@@ -107,12 +107,49 @@ typed). Verified against the real API (via the prod proxy):
 - 200 → resolves parsed JSON; 401 → `reject(['Unauthenticated'])`; 400 → reject
   body; else → reject `[]` — identical to the old `request` contract.
 
-### 3. React 17 → 19  ·  `react-dom` 17 → 19  ·  `@types/react(-dom)` 17 → 19  ·  `react-schemaorg` 1 → 2  ·  `schema-dts` 0 → 2
-**Why bigger:** React 19 removes/changes legacy APIs (`ReactDOM.render` →
-`createRoot`/`hydrateRoot`, the new JSX transform, changes to refs, event types,
-`PropTypes`/`defaultProps` on function components). SSR entrypoints and every
-component/type get touched. `react-schemaorg` 2 + `schema-dts` 2 are gated on
-the React and TS bumps. High blast radius across the component tree.
+### 3. React 17 → 19  ·  `react-dom` 17 → 19  ·  `@types/react(-dom)` 17 → 19  ·  `react-schemaorg` 1 → 2  ·  `schema-dts` 0 → 2 — ✅ DONE
+
+Completed on branch `chore/react-19`. Landed React **19.2.7**, react-dom
+**19.2.7**, `@types/react` **19.2.17**, `@types/react-dom` **19.2.3**,
+`react-schemaorg` **2.0.1**, `schema-dts` **2.0.0**. Verified: clean `tsc --noEmit`
+on both tsconfigs, a full `gulp build:dev:*` across all 8 targets, and an SSR
+runtime smoke (`/`, `/about`, `/faq` all 200 with real rendered markup; the
+`renderToString` server path is unchanged and still valid in React 19).
+
+Turned out moderate — only ~19 type errors and 6 entrypoints. Changes made:
+- **DOM entrypoints → `createRoot`/`hydrateRoot`** (`react-dom/client`): `app/client`
+  (hydrate→`hydrateRoot`, render→`createRoot().render`), plus the imperative
+  re-render entrypoints (`extension/content-scripts/reader`,
+  `native-client/reader`, `shadowDom/ComponentHost`, `extension/options-page`).
+  The re-render ones create the root **once** and reuse it; the removed
+  `render(el, container, callback)` commit-callback is preserved with `flushSync`.
+  (Fixed a latent bug in `native-client/reader` where a `Promise.all` never
+  resolved because `resolve` was shadowed by `callback`.)
+- **`defaultProps` on function components** (React 19 ignores these) → default
+  params, in 6 components (`FormField`, `AotdMetadata`, `AotdScore`, `Star`,
+  `StickyNote`, `PostHeader`). Class-component `defaultProps` left as-is (still
+  supported).
+- **Removed types**: `React.SFC` → `React.FunctionComponent` (6 files);
+  `React.Props<{}>` → `React.PropsWithChildren<{}>`; global `JSX.Element` →
+  `React.JSX.Element` (@types/react 19 dropped the global `JSX` namespace).
+- **Implicit `children` removed** (since React 18 types): added explicit
+  `children?: React.ReactNode` to `Dialog`, `Filter`, `ToggleContainer` — which
+  cascaded to fix all the `<Dialog>`/`<Filter>` call-site errors.
+- **`useRef` needs an initial arg** now: `useRef<T>()` → `useRef<T | null>(null)`,
+  return type `MutableRefObject<T>` → `RefObject<T | null>` (`Image.tsx`).
+- **`SettingsPage.onOpenDialog`** was narrowly typed `(dialog: ReactNode) => void`;
+  React 17's loose `ReactNode` (which included `{}`) hid a real mismatch with
+  `WriterAccountControl`, which needs the `DialogRenderer` form. Widened it to the
+  real `DialogService.openDialog` union `ReactNode | ((s: SharedState) => ReactNode)`.
+- `react-schemaorg` 2 / `schema-dts` 2: **no source changes** — the `<JsonLd<T>>`
+  call sites type-check unchanged.
+
+**⚠️ Caveat — recharts:** installed with `--legacy-peer-deps` because recharts
+1.8.5 (and react-smooth / react-resize-detector) peer-depend on react `^15||^16`.
+It **type-checks** (skipLibCheck) and **builds**, but recharts 1.x uses APIs
+React 19 removed at runtime (e.g. `findDOMNode`), so **chart screens are expected
+to break at runtime until cluster 4 (recharts 1 → 3)**. The smoke test above
+deliberately avoided chart-heavy screens. Do cluster 4 next / together.
 
 ### 4. recharts 1 → 3
 **Why bigger:** Chart component API was rewritten across two majors; props and

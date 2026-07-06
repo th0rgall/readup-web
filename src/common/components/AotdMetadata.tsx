@@ -13,7 +13,11 @@ import UserArticle from '../models/UserArticle';
 import AotdRank from './AotdRank';
 import AotdScore from './AotdScore';
 
-const AotdMetadata = (props: {
+const AotdMetadata = ({
+	showPoints = true,
+	showScout = true,
+	...props
+}: {
 	article: Pick<
 		UserArticle,
 		'aotdContenderRank' | 'aotdTimestamp' | 'firstPoster' | 'hotScore'
@@ -33,16 +37,11 @@ const AotdMetadata = (props: {
 				callout={props.pointsCallout}
 				onCreateAbsoluteUrl={props.onCreateAbsoluteUrl}
 				onViewProfile={props.onViewProfile}
-				showPoints={props.showPoints}
-				showScout={props.showScout}
+				showPoints={showPoints}
+				showScout={showScout}
 			/>
 		</div>
 	);
-};
-
-AotdMetadata.defaultProps = {
-	showPoints: true,
-	showScout: true,
 };
 
 export default AotdMetadata;

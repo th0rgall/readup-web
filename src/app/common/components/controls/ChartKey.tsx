@@ -15,7 +15,7 @@ interface Props {
 	item2: string;
 }
 
-export const ChartKey: React.SFC<Props> = (props) => (
+export const ChartKey: React.FunctionComponent<Props> = (props) => (
 	<ol className="chart-key_s05buv">
 		<li>{props.item1}</li>
 		<li>{props.item2}</li>

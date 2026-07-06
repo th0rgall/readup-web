@@ -9,7 +9,7 @@
 // You should have received a copy of the GNU Affero General Public License version 3 along with Foobar. If not, see <https://www.gnu.org/licenses/>.
 
 import * as React from 'react';
-import * as ReactDOM from 'react-dom';
+import { createRoot, hydrateRoot } from 'react-dom/client';
 import AppRoot from '../common/components/AppRoot';
 import ServerApi from './ServerApi';
 import Captcha from '../../common/captcha/Captcha';
@@ -106,12 +106,12 @@ switch (initData.clientType) {
 // Hydrate or render the root element.
 const rootContainer = document.getElementById('root');
 if (canHydrateDom) {
-	ReactDOM.hydrate(rootElement, rootContainer);
+	hydrateRoot(rootContainer, rootElement);
 } else {
 	const emptyRootContainer = document.createElement('div');
 	emptyRootContainer.id = 'root';
 	rootContainer.replaceWith(emptyRootContainer);
-	ReactDOM.render(rootElement, emptyRootContainer);
+	createRoot(emptyRootContainer).render(rootElement);
 }
 
 serverApi.initialize();

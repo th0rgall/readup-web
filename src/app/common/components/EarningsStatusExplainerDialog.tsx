@@ -53,7 +53,7 @@ const items = [
 	},
 ];
 
-export const EarningsStatusExplainerDialog: React.SFC<Props> = (props) => (
+export const EarningsStatusExplainerDialog: React.FunctionComponent<Props> = (props) => (
 	<Dialog onClose={props.onClose} title="What are writer statuses?">
 		<div className="earnings-status-explainer-dialog_l3pxm6">
 			<ul>

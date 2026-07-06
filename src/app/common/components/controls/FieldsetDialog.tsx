@@ -77,7 +77,7 @@ export default abstract class FieldsetDialog<
 			isLoading: false,
 		} as S;
 	}
-	protected abstract renderFields(): JSX.Element | JSX.Element[];
+	protected abstract renderFields(): React.JSX.Element | React.JSX.Element[];
 	protected renderFooter(): React.ReactNode {
 		return null;
 	}

@@ -9,7 +9,8 @@
 // You should have received a copy of the GNU Affero General Public License version 3 along with Foobar. If not, see <https://www.gnu.org/licenses/>.
 
 import * as React from 'react';
-import * as ReactDOM from 'react-dom';
+import { flushSync } from 'react-dom';
+import { createRoot, Root } from 'react-dom/client';
 import icons from '../svg/icons';
 
 export type DomAttachmentDelegate = (shadowHost: HTMLElement) => void;
@@ -20,6 +21,7 @@ export default abstract class ComponentHost<Services, State> {
 	private readonly _domAttachmentDelegate: DomAttachmentDelegate;
 	private _isAttached = false;
 	private readonly _reactContainer: HTMLElement;
+	private _reactRoot: Root | null = null;
 	protected abstract readonly _services: Services;
 	private readonly _shadowHost: HTMLElement;
 	private readonly _shadowRoot: ShadowRoot;
@@ -77,17 +79,23 @@ export default abstract class ComponentHost<Services, State> {
 	}
 	public setState(nextState: Partial<State>) {
 		return new Promise<void>((resolve) => {
-			ReactDOM.render(
-				React.createElement(this._component, {
-					...this._services,
-					...(this._state = {
-						...this._state,
-						...nextState,
-					}),
-				}),
-				this._reactContainer,
-				resolve
-			);
+			if (!this._reactRoot) {
+				this._reactRoot = createRoot(this._reactContainer);
+			}
+			// flushSync preserves the commit-before-callback semantics that the
+			// removed ReactDOM.render(el, container, callback) signature provided.
+			flushSync(() => {
+				this._reactRoot.render(
+					React.createElement(this._component, {
+						...this._services,
+						...(this._state = {
+							...this._state,
+							...nextState,
+						}),
+					})
+				);
+			});
+			resolve();
 		});
 	}
 }

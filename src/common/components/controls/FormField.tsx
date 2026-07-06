@@ -20,19 +20,22 @@ interface Props {
 	labelPosition?: LabelPosition;
 	subtext?: string;
 }
-const render: React.SFC<Props> = (props: Props) => (
+const render = ({
+	label,
+	children,
+	className,
+	labelPosition = 'auto',
+	subtext,
+}: Props) => (
 	<div
-		className={classNames('form-field_uv9cq4', props.className)}
-		data-label-position={props.labelPosition}
+		className={classNames('form-field_uv9cq4', className)}
+		data-label-position={labelPosition}
 	>
-		<div className={classNames('control', props.labelPosition)}>
-			<label>{props.label}</label>
-			<div className="field-container">{props.children}</div>
+		<div className={classNames('control', labelPosition)}>
+			<label>{label}</label>
+			<div className="field-container">{children}</div>
 		</div>
-		{props.subtext ? <div className="subtext">{props.subtext}</div> : null}
+		{subtext ? <div className="subtext">{subtext}</div> : null}
 	</div>
 );
-render.defaultProps = {
-	labelPosition: 'auto',
-};
 export default render;

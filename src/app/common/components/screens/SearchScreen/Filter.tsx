@@ -14,6 +14,7 @@ import Icon from '../../../../../common/components/Icon';
 import { ClassValue } from 'classnames/types';
 
 interface Props {
+	children?: React.ReactNode;
 	className: ClassValue;
 	contentHeight: number;
 	contentRef: React.RefObject<HTMLDivElement>;

@@ -21,7 +21,7 @@ interface Props {
 	onClick: () => void;
 }
 
-const Star: React.FunctionComponent<Props> = (props) => (
+const Star: React.FunctionComponent<Props> = ({ look = 'muted', ...props }) => (
 	<div
 		className={classNames(
 			'star_n3lkaj',
@@ -29,7 +29,7 @@ const Star: React.FunctionComponent<Props> = (props) => (
 				starred: props.starred,
 				busy: props.busy,
 			},
-			`look--${props.look}`,
+			`look--${look}`,
 			props.className
 		)}
 		title={props.starred ? 'Unstar Article' : 'Star Article'}
@@ -37,9 +37,5 @@ const Star: React.FunctionComponent<Props> = (props) => (
 		<Icon badge={false} name="article-details-star" onClick={props.onClick} />
 	</div>
 );
-
-Star.defaultProps = {
-	look: 'muted',
-};
 
 export default Star;

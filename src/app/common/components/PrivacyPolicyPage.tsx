@@ -17,7 +17,7 @@ import { getStoreUrl, DeviceType } from '../../../common/DeviceType';
 interface Props {
 	onNavTo: (ref: NavReference) => void;
 }
-const PrivacyPolicyPage: React.SFC<Props> = (props) => (
+const PrivacyPolicyPage: React.FunctionComponent<Props> = (props) => (
 	<div className="privacy-policy-page_75v4wh">
 		<h2>Privacy Policy and Terms of Use</h2>
 		<h3>Updated: Thursday, October 30, 2023</h3>

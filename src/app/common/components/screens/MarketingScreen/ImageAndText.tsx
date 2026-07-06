@@ -21,7 +21,7 @@ export default (props: {
 	noGoogleSnippet?: boolean;
 	onCreateStaticContentUrl: (path: string) => string;
 	heading: string;
-	paragraph: string | JSX.Element;
+	paragraph: string | React.JSX.Element;
 	imageName: string;
 	imageAlt: string;
 	type: 'wide' | 'contained';

@@ -12,6 +12,7 @@ import * as React from 'react';
 import Icon from './Icon';
 
 interface Props {
+	children?: React.ReactNode;
 	onClose?: () => void;
 	title?: string;
 }

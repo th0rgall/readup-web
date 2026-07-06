@@ -13,7 +13,11 @@ import UserArticle from '../models/UserArticle';
 import { formatTimestamp } from '../format';
 import ProfileLink from './ProfileLink';
 
-const AotdScore = (props: {
+const AotdScore = ({
+	showPoints = true,
+	showScout = true,
+	...props
+}: {
 	article: Pick<UserArticle, 'aotdTimestamp' | 'firstPoster' | 'hotScore'>;
 	callout?: React.ReactNode;
 	onCreateAbsoluteUrl: (path: string) => string;
@@ -22,7 +26,7 @@ const AotdScore = (props: {
 	showScout?: boolean;
 }) => (
 	<div className="aotd-score_ndfcug">
-		{props.showPoints ? (
+		{showPoints ? (
 			<span className="points">
 				{props.article.aotdTimestamp
 					? `AOTD on ${formatTimestamp(props.article.aotdTimestamp)}`
@@ -30,24 +34,19 @@ const AotdScore = (props: {
 				{props.callout}
 			</span>
 		) : null}
-		{props.article.firstPoster && props.showScout ? (
+		{props.article.firstPoster && showScout ? (
 			<>
-				<span> {props.showPoints ? '-' : null} Scout: </span>
+				<span> {showPoints ? '-' : null} Scout: </span>
 				<ProfileLink
 					onCreateAbsoluteUrl={props.onCreateAbsoluteUrl}
 					onViewProfile={props.onViewProfile}
 					userName={props.article.firstPoster}
 				/>
 			</>
-		) : props.showScout ? (
+		) : showScout ? (
 			<span> - Be the first to post!</span>
 		) : null}
 	</div>
 );
-
-AotdScore.defaultProps = {
-	showPoints: true,
-	showScout: true,
-};
 
 export default AotdScore;

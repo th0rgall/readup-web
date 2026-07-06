@@ -11,7 +11,7 @@
 import * as React from 'react';
 import Spinner from '../../../../common/components/Spinner';
 
-const LoadingOverlay: React.SFC = () => (
+const LoadingOverlay: React.FunctionComponent = () => (
 	<div className="loading-overlay_zfgtd1">
 		<Spinner />
 	</div>

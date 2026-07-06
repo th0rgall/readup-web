@@ -9,7 +9,7 @@
 // You should have received a copy of the GNU Affero General Public License version 3 along with Foobar. If not, see <https://www.gnu.org/licenses/>.
 
 import * as React from 'react';
-import * as ReactDOM from 'react-dom';
+import { createRoot, Root } from 'react-dom/client';
 import icons from '../../common/svg/icons';
 import insertExtensionFontStyleElement from '../content-scripts/ui/insertExtensionFontStyleElement';
 import {
@@ -47,13 +47,16 @@ function _onChangeStarOnSave(isEnabled: boolean): Promise<boolean> {
 	});
 }
 
+let reactRoot: Root | null = null;
 function render() {
-	ReactDOM.render(
+	if (!reactRoot) {
+		reactRoot = createRoot(document.getElementById('options-page-root'));
+	}
+	reactRoot.render(
 		React.createElement(OptionsPage, {
 			options,
 			onChangeStarOnSave: _onChangeStarOnSave,
-		}),
-		document.getElementById('options-page-root')
+		})
 	);
 }
 
