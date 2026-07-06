@@ -76,8 +76,7 @@ export class ArticleIssuesReport extends React.Component<Props> {
 				year: localNow.year,
 				month: localNow.month,
 				day: localNow.day,
-				zone: 'utc',
-			});
+			}, { zone: 'utc' });
 		this._initialStartDate = localNowDate
 			.minus({
 				days: 14,

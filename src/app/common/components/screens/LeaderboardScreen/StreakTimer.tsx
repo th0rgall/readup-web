@@ -31,7 +31,11 @@ export default class StreakTimer extends React.PureComponent<
 	}
 	private getInterval() {
 		const now = DateTime.utc().setZone(this.props.timeZoneName);
-		return now.until(
+		// Equivalent to now.until(end); Interval.fromDateTimes returns a plain
+		// Interval, whereas luxon 3's until() overloads widen to
+		// `Interval | DateTime<false>` when the endpoint may be invalid.
+		return Interval.fromDateTimes(
+			now,
 			now.plus({ days: 1 }).set({
 				hour: 0,
 				minute: 0,

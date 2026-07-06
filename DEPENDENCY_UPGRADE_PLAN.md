@@ -195,10 +195,29 @@ Notes:
   3 itself peers react `^19`, so the recharts-specific conflict is gone; the flag
   is only still needed for other lingering legacy peers.
 
-### 5. luxon 1 → 3  ·  `@types/luxon` 1 → 3
-**Why bigger:** Two majors of `DateTime` API changes (renamed/removed methods,
-zone behavior). Date/time handling is pervasive, so this needs a careful
-per-call-site audit and runtime testing, not just a version bump.
+### 5. luxon 1 → 3  ·  `@types/luxon` 1 → 3 — ✅ DONE
+
+Completed on branch `chore/luxon-3`. Landed luxon **3.7.2** + `@types/luxon`
+**3.7.2** (luxon still relies on the DefinitelyTyped package — it ships no bundled
+types). 15 files use luxon (`DateTime`/`Duration`/`Interval`). Verified: clean
+`tsc` on both tsconfigs, full `gulp build:dev:*`, luxon-3 runtime behavior of the
+changed calls, and app serving 200.
+
+Only **8 real breakages**, both well-known luxon-2 changes:
+- **`DateTime.fromObject` zone moved to a 2nd options arg** (6 admin reports):
+  `fromObject({ year, month, day, zone: 'utc' })` →
+  `fromObject({ year, month, day }, { zone: 'utc' })`. Under luxon 1 the zone lived
+  inside the object; luxon 3 rejects it (`'zone' does not exist in DateObjectUnits`)
+  and would otherwise silently drop it, producing local-zone instead of UTC dates
+  in the report math. Verified at runtime that the 2nd-arg form yields UTC.
+- **`DateTime.until()` overloads widened** (`StreakTimer.tsx`): luxon 3 makes
+  `DateTime`/`Interval` generic over validity, so `now.until(end)` types as
+  `Interval | DateTime<false>` when the endpoint may be invalid (here `now` is
+  `DateTime<boolean>` after `setZone`). Switched to the equivalent
+  `Interval.fromDateTimes(now, end)`, which returns a plain `Interval`.
+
+`fromString`/`toRelative` (removed/changed in luxon 2) aren't used, so nothing else
+needed touching.
 
 ### 6. immer 5 → 11
 **Why bigger:** Auto-freeze is on by default (can mutate behavior of existing
