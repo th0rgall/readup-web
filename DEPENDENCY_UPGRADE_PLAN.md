@@ -288,12 +288,21 @@ createBuild). Verified: full `gulp build:dev:*` across all 8 targets (each runs 
 - **gulp 4 → 5** changes the streaming/vinyl internals and needs a full build
   re-validation.
 
-### 9. js-cookie 2 → 3  ·  `@types/js-cookie` 2 → 3
-**Why bigger:** js-cookie 3 is authored as ESM with a default export and removed
-`getJSON`. The code uses `import * as Cookies from 'js-cookie'` and the tsconfig
-has **no `esModuleInterop`**, so the import style must change (and enabling
-`esModuleInterop` has its own repo-wide effects). Small surface but not a
-drop-in.
+### 9. js-cookie 2 → 3  ·  `@types/js-cookie` 2 → 3 — ✅ DONE
+
+Completed on branch `chore/js-cookie-3`. Landed js-cookie **3.0.8** +
+`@types/js-cookie` **3.0.6**. Verified: clean `tsc` on both tsconfigs, `gulp build`
+(server/browser/extension), app serving 200.
+
+Turned out to be a **drop-in** — the feared import-style change never materialized:
+`@types/js-cookie` 3.0.6 still declares `export = Cookies` (not `export default`),
+so the existing `import * as Cookies from 'js-cookie'` (3 files) and
+`Cookies.get/set/remove`/`Cookies.CookieAttributes` all still resolve with no
+`esModuleInterop`. `getJSON` isn't used. js-cookie 3 dropped `get()`'s implicit
+JSON parsing, but every call site here stores/reads plain strings
+(`'true'`, a version string) used only for truthiness — no impact. Webpack bundles
+the CJS `dist/js.cookie.js` via the `require` export condition, so the UMD
+`Cookies` object is intact at runtime. No source changes.
 
 ### 10. linkify-it 2 → 5  ·  `@types/linkify-it` 2 → 5
 **Why bigger:** Three majors of API/normalization changes in the markdown
