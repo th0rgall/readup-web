@@ -12,7 +12,7 @@ import * as React from 'react';
 import AsyncTracker, { CancellationToken } from '../AsyncTracker';
 import { State as SaveIndicatorState } from './SaveIndicator';
 import ToggleSwitchExpandableInput from './ToggleSwitchExpandableInput';
-import { ClassValue } from 'classnames/types';
+import { type Argument as ClassValue } from 'classnames';
 import * as classNames from 'classnames';
 
 interface Props {

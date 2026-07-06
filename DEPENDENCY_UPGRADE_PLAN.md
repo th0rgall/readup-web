@@ -321,11 +321,24 @@ config at runtime to confirm normalization is unchanged: `https://…` and fuzzy
 captured — matching what `MarkdownContent`'s AST-splicing loop expects. No source
 changes.
 
-### 11. classnames 2.2 → 2.5  ·  `@types/classnames` 2.2 → 2.3
-**Why bigger:** classnames 2.4+ bundles its own types and **drops the
-`classnames/types` subpath**, which the codebase imports `ClassValue` from in
-~30 files. The bump requires migrating every `import { ClassValue } from
-'classnames/types'` to the bundled type — a mechanical but repo-wide change.
+### 11. classnames 2.2 → 2.5  ·  `@types/classnames` 2.2 → 2.3 — ✅ DONE
+
+Completed on branch `chore/classnames-25`. Landed classnames **2.5.1** and
+**removed `@types/classnames`** entirely — classnames 2.5 bundles its own types
+(`types: ./index.d.ts`), which conflict with the DefinitelyTyped package. Verified:
+clean `tsc` on both tsconfigs, full `gulp build:dev:*` (all 8 targets), classnames
+runtime output unchanged, app serving 200.
+
+The repo-wide change: 28 files imported `ClassValue` from the now-removed
+`classnames/types` subpath. The bundled types also **don't export `ClassValue`** —
+the equivalent argument union is now `classNames.Argument`
+(`Value | Mapping | ArgumentArray | …`). Migrated all 28 to
+`import { type Argument as ClassValue } from 'classnames'`, keeping the local
+`ClassValue` name so no other code changed. Importing from `'classnames'` works
+without `esModuleInterop` because the bundled `ClassNames` interface declares a
+`default` member (which is also why the mixed function-import styles — default,
+`import * as`, and `= require` — all still compile). classnames itself is a pure
+string-joiner with no behavior change across 2.2 → 2.5.
 
 ### 12. @types/chrome 0.0.203 → 0.2.2
 **Why bigger:** The newer (Manifest V3-era) chrome types are much stricter and

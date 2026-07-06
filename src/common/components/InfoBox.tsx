@@ -11,7 +11,7 @@
 import * as React from 'react';
 import Icon, { IconName } from './Icon';
 import classNames from 'classnames';
-import { ClassValue } from 'classnames/types';
+import { type Argument as ClassValue } from 'classnames';
 
 export default (props: {
 	children: React.ReactNode;

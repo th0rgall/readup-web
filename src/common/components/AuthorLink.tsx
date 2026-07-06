@@ -11,7 +11,7 @@
 import * as React from 'react';
 import Link from './Link';
 import classNames from 'classnames';
-import { ClassValue } from 'classnames/types';
+import { type Argument as ClassValue } from 'classnames';
 import { findRouteByKey } from '../routing/Route';
 import routes from '../routing/routes';
 import ScreenKey from '../routing/ScreenKey';

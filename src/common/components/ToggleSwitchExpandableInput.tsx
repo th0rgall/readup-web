@@ -11,7 +11,7 @@
 import * as React from 'react';
 import ToggleSwitch from './ToggleSwitch';
 import SaveIndicator, { State as SaveIndicatorState } from './SaveIndicator';
-import { ClassValue } from 'classnames/types';
+import { type Argument as ClassValue } from 'classnames';
 import * as classNames from 'classnames';
 
 interface Props {

@@ -10,7 +10,7 @@
 
 import * as React from 'react';
 import classNames from 'classnames';
-import { ClassValue } from 'classnames/types';
+import { type Argument as ClassValue } from 'classnames';
 
 export type LabelPosition = 'horizontal' | 'vertical' | 'auto';
 interface Props {

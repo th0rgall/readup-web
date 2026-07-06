@@ -40,7 +40,7 @@ import { createScreenFactory as createMarketingScreenFactory } from './screens/M
 import { DateTime } from 'luxon';
 import AsyncTracker from '../../../common/AsyncTracker';
 import classNames from 'classnames';
-import { ClassValue } from 'classnames/types';
+import { type Argument as ClassValue } from 'classnames';
 import RootErrorBoundary from './RootErrorBoundary';
 import ToasterService, {
 	State as ToasterState,

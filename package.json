@@ -26,7 +26,6 @@
 		"@biomejs/biome": "2.5.2",
 		"@types/bunyan": "1.8.11",
 		"@types/chrome": "0.0.203",
-		"@types/classnames": "2.2.11",
 		"@types/commonmark": "0.27.10",
 		"@types/cookie-parser": "1.4.10",
 		"@types/express": "5.0.6",
@@ -59,7 +58,7 @@
 	},
 	"dependencies": {
 		"bunyan": "1.8.15",
-		"classnames": "2.2.6",
+		"classnames": "2.5.1",
 		"commonmark": "0.31.2",
 		"cookie-parser": "1.4.7",
 		"express": "5.2.1",

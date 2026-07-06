@@ -12,7 +12,7 @@ import * as React from 'react';
 import FormField, { LabelPosition } from './FormField';
 import InputControl, { Props } from './InputControl';
 import classNames from 'classnames';
-import { ClassValue } from 'classnames/types';
+import { type Argument as ClassValue } from 'classnames';
 
 export { LabelPosition };
 export default (
