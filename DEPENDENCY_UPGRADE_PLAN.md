@@ -304,9 +304,22 @@ JSON parsing, but every call site here stores/reads plain strings
 the CJS `dist/js.cookie.js` via the `require` export condition, so the UMD
 `Cookies` object is intact at runtime. No source changes.
 
-### 10. linkify-it 2 → 5  ·  `@types/linkify-it` 2 → 5
-**Why bigger:** Three majors of API/normalization changes in the markdown
-linkifier (`MarkdownContent.tsx`); output and options need re-verification.
+### 10. linkify-it 2 → 5  ·  `@types/linkify-it` 2 → 5 — ✅ DONE
+
+Completed on branch `chore/linkify-it-5`. Landed linkify-it **5.0.2** +
+`@types/linkify-it` **5.0.0**. Used in one file (`MarkdownContent.tsx`). Verified:
+clean `tsc` on both tsconfigs, `gulp build` (server/browser/embed/extension/
+native-client-reader), and a runtime check of the actual matcher.
+
+Drop-in again: linkify-it 5 stays `type: commonjs`, and `@types/linkify-it` 5.0.0
+keeps `export = LinkifyIt`, so the existing `import * as linkify from 'linkify-it'`
++ `new linkify({ 'ftp:': null, 'mailto:': null, '//:': null })` + `linkify.Match`
+type all compile unchanged. The used API (constructor schemas, `.match()`, and
+`Match.{index,lastIndex,url,text}`) is stable across the majors. Ran the exact
+config at runtime to confirm normalization is unchanged: `https://…` and fuzzy
+`www.…` URLs match with correct offsets/urls, plain text → `null`, multiple links
+captured — matching what `MarkdownContent`'s AST-splicing loop expects. No source
+changes.
 
 ### 11. classnames 2.2 → 2.5  ·  `@types/classnames` 2.2 → 2.3
 **Why bigger:** classnames 2.4+ bundles its own types and **drops the
