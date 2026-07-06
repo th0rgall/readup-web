@@ -283,9 +283,11 @@ chrome.runtime.onInstalled.addListener(async (details) => {
 	try {
 		const response = await serverApi.logExtensionInstallation({
 			arch: platformInfo.arch,
+			// @types/chrome now types storage values as `unknown` (was `any`);
+			// installationId is stored as a string, so assert it.
 			installationId: (await chrome.storage.local.get('installationId'))[
 				'installationId'
-			],
+			] as string,
 			os: platformInfo.os,
 		});
 		if (details.reason === 'install') {

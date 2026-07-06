@@ -340,11 +340,18 @@ without `esModuleInterop` because the bundled `ClassNames` interface declares a
 `import * as`, and `= require` — all still compile). classnames itself is a pure
 string-joiner with no behavior change across 2.2 → 2.5.
 
-### 12. @types/chrome 0.0.203 → 0.2.2
-**Why bigger:** The newer (Manifest V3-era) chrome types are much stricter and
-produce many type errors in the extension content scripts
-(`alert/main.ts`, `reader/*`, `EventPageApi.ts`, …). Needs extension code type
-fixes; best done alongside any MV3 work.
+### 12. @types/chrome 0.0.203 → 0.2.2 — ✅ DONE
+
+Completed on branch `chore/chrome-types`. Landed `@types/chrome` **0.2.2**
+(types-only; 16 files use `chrome.*`, 79 references). Verified: clean `tsc` on both
+tsconfigs, and `gulp build` (extension + browser + server).
+
+Turned out **far** smaller than feared — the huge version jump produced exactly
+**1 type error**, not the anticipated wave across the content scripts:
+- `event-page/main.ts`: `chrome.storage.local.get('installationId')` now types its
+  result values as `unknown` (was `any`), so the value no longer flowed into the
+  `string` `installationId` field. It's stored as a string, so added an
+  `as string` assertion. No other MV3 fallout in our usage.
 
 ### 13. tsc-watch 4 → 7 — ✅ DONE
 
