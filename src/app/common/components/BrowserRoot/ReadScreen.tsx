@@ -19,7 +19,7 @@ import routes, { createArticleSlug } from '../../../../common/routing/routes';
 import Fetchable from '../../../../common/Fetchable';
 import UserAccount from '../../../../common/models/UserAccount';
 import { formatList, formatCountable } from '../../../../common/format';
-import produce from 'immer';
+import { produce } from 'immer';
 import { unroutableQueryStringKeys } from '../../../../common/routing/queryString';
 import LoadingOverlay from '../controls/LoadingOverlay';
 import { DeviceType, isMobileDevice } from '../../../../common/DeviceType';

@@ -33,7 +33,7 @@ import UserAccount, {
 	hasAnyAlerts,
 } from '../../../../common/models/UserAccount';
 import AsyncTracker from '../../../../common/AsyncTracker';
-import produce from 'immer';
+import { produce } from 'immer';
 import RouteLocation from '../../../../common/routing/RouteLocation';
 import { Screen, SharedState } from '../Root';
 import { ShareEvent } from '../../../../common/sharing/ShareEvent';

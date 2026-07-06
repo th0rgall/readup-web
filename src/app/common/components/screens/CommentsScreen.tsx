@@ -37,7 +37,7 @@ import { FetchFunctionWithParams } from '../../serverApi/ServerApi';
 import AsyncTracker from '../../../../common/AsyncTracker';
 import ArticleUpdatedEvent from '../../../../common/models/ArticleUpdatedEvent';
 import { Screen, SharedState } from '../Root';
-import produce from 'immer';
+import { produce } from 'immer';
 import { mergeComment, updateComment } from '../../../../common/comments';
 
 export function getPathParams(location: RouteLocation) {

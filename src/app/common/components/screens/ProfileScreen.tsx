@@ -55,7 +55,7 @@ import AbstractFollowable, {
 	updateProfile,
 } from '../AbstractFollowable';
 import { SharedState, Screen } from '../Root';
-import produce from 'immer';
+import { produce } from 'immer';
 
 interface Props {
 	deviceType: DeviceType;

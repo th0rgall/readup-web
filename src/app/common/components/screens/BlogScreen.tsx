@@ -20,7 +20,7 @@ import Fetchable from '../../../../common/Fetchable';
 import PageResult from '../../../../common/models/PageResult';
 import LoadingOverlay from '../controls/LoadingOverlay';
 import AsyncTracker from '../../../../common/AsyncTracker';
-import produce from 'immer';
+import { produce } from 'immer';
 import List from '../controls/List';
 import PageSelector from '../controls/PageSelector';
 import ArticleDetails from '../../../../common/components/ArticleDetails';

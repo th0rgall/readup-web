@@ -13,7 +13,7 @@ import UserArticle from '../../../../../common/models/UserArticle';
 import PageResult from '../../../../../common/models/PageResult';
 import Fetchable from '../../../../../common/Fetchable';
 import CommunityReads from '../../../../../common/models/CommunityReads';
-import produce from 'immer';
+import { produce } from 'immer';
 import ShareResponse from '../../../../../common/sharing/ShareResponse';
 import { ShareEvent } from '../../../../../common/sharing/ShareEvent';
 import Post from '../../../../../common/models/social/Post';

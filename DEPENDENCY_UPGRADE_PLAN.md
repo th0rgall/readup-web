@@ -219,10 +219,25 @@ Only **8 real breakages**, both well-known luxon-2 changes:
 `fromString`/`toRelative` (removed/changed in luxon 2) aren't used, so nothing else
 needed touching.
 
-### 6. immer 5 → 11
-**Why bigger:** Auto-freeze is on by default (can mutate behavior of existing
-reducers), the default export was removed, and there are `produce`/plugin API
-changes. Every `produce()` usage and reducer needs review + runtime testing.
+### 6. immer 5 → 11 — ✅ DONE
+
+Completed on branch `chore/immer-11`. Landed immer **11.1.11**. 13 files, 18
+`produce()` usages. Verified: clean `tsc` on both tsconfigs, `gulp build`, a node
+run of the real reducer pattern under immer 11, and app serving 200.
+
+Small in practice:
+- **Default export removed** → changed all 13 `import produce from 'immer'` to
+  `import { produce } from 'immer'` (immer 8+ dropped the default export; with no
+  `esModuleInterop` the default import wouldn't even type-check).
+- **Auto-freeze** is now always on (immer 5 skipped freezing in production).
+  Audited all 18 usages: every one is the curried-producer form
+  `setState(produce((prevState) => { ...mutate draft... }))` — none assign a
+  `produce()` result to a variable and mutate it afterward, so nothing trips over
+  the frozen output. Confirmed with a node repro of the actual
+  merge + `articles.splice()`/`forEach` reducer: produces correctly, freezes the
+  result, leaves the base untouched.
+- No plugins/advanced APIs used (`enableMapSet`/patches/`immerable`/`original`/
+  `current`/`Draft`), so no plugin-enable calls were needed.
 
 ### 7. express 4 → 5  ·  `@types/express` 4 → 5
 **Why bigger:** Path-matching (`path-to-regexp`) syntax changed, async error

@@ -32,7 +32,7 @@ import ArticleUpdatedEvent from '../../../../common/models/ArticleUpdatedEvent';
 import Alert from '../../../../common/models/notifications/Alert';
 import UpdateBanner from '../../../../common/components/UpdateBanner';
 import { formatCountable } from '../../../../common/format';
-import produce from 'immer';
+import { produce } from 'immer';
 import StickyNote from '../../../../common/components/StickyNote';
 import CenteringContainer from '../../../../common/components/CenteringContainer';
 import NotificationPostsQuery from '../../../../common/models/social/NotificationPostsQuery';

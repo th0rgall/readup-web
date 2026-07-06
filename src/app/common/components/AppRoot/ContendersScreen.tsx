@@ -19,7 +19,7 @@ import { FetchFunctionWithParams } from '../../serverApi/ServerApi';
 import AsyncTracker from '../../../../common/AsyncTracker';
 import { Screen, SharedState, NavReference, NavOptions } from '../Root';
 import AsyncLink from '../controls/AsyncLink';
-import produce from 'immer';
+import { produce } from 'immer';
 import CommunityReadSort from '../../../../common/models/CommunityReadSort';
 import ShareResponse from '../../../../common/sharing/ShareResponse';
 import { ShareEvent } from '../../../../common/sharing/ShareEvent';

@@ -25,7 +25,7 @@ import ShareResponse from '../../../common/sharing/ShareResponse';
 import { FetchFunction, FetchFunctionWithParams } from '../serverApi/ServerApi';
 import FollowingListDialog from './FollowingListDialog';
 import GetFollowersDialog from './screens/ProfileScreen/GetFollowersDialog';
-import produce from 'immer';
+import { produce } from 'immer';
 import FolloweeCountChange from '../../../common/models/social/FolloweeCountChange';
 
 type AbstractProps = {
